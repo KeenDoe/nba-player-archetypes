@@ -1,8 +1,9 @@
-"""Fetch and cache real 2025-26 NBA regular-season player totals."""
+"""Fetch and cache real NBA regular-season player totals, 1979-80 through 2025-26."""
 
 from __future__ import annotations
 
 import json
+import time
 from datetime import datetime, timezone
 from typing import Any
 
@@ -11,15 +12,16 @@ import requests
 from bs4 import BeautifulSoup
 
 from src.config import (
-    BR_TOTALS_URL,
     COMBINED_TEAM_CODES,
     DATA_DIR,
-    NBA_API_HEADERS,
+    FETCH_DELAY_SECONDS,
     RAW_META_JSON,
-    RAW_TOTALS_CSV,
     REQUEST_HEADERS,
-    SEASON,
+    SEASON_CACHE_DIR,
     SEASON_TYPE,
+    br_totals_url,
+    season_label,
+    season_years,
 )
 
 BR_COLUMN_MAP = {
@@ -83,21 +85,17 @@ def _player_id_from_href(href: str | None) -> str | None:
     return slug.replace(".html", "") or None
 
 
-def fetch_basketball_reference_totals(timeout: int = 45) -> pd.DataFrame:
-    """Download the Basketball-Reference season totals table, including 2TM/3TM rows."""
-    response = requests.get(BR_TOTALS_URL, headers=REQUEST_HEADERS, timeout=timeout)
-    response.raise_for_status()
-    response.encoding = "utf-8"
-    soup = BeautifulSoup(response.text, "lxml")
+def parse_totals_html(html: str, season: str) -> pd.DataFrame:
+    """Parse a Basketball-Reference season totals page into a raw player table."""
+    soup = BeautifulSoup(html, "lxml")
     table = soup.find("table", id="totals_stats")
     if table is None:
-        raise RuntimeError("Basketball-Reference totals table #totals_stats was not found.")
-
-    rows: list[dict[str, Any]] = []
+        raise RuntimeError(f"Basketball-Reference totals table missing for {season}.")
     body = table.find("tbody")
     if body is None:
-        raise RuntimeError("Basketball-Reference totals table has no tbody.")
+        raise RuntimeError(f"Basketball-Reference totals table has no tbody for {season}.")
 
+    rows: list[dict[str, Any]] = []
     for tr in body.find_all("tr"):
         classes = tr.get("class") or []
         if "thead" in classes:
@@ -114,165 +112,135 @@ def fetch_basketball_reference_totals(timeout: int = 45) -> pd.DataFrame:
         record = {BR_COLUMN_MAP[src]: cells.get(src, "") for src in BR_COLUMN_MAP}
         record["PLAYER_NAME"] = name
         record["PLAYER_ID"] = _player_id_from_href(href)
+        record["SEASON"] = season
         record["SOURCE_ROW"] = "basketball-reference"
         rows.append(record)
 
     if not rows:
-        raise RuntimeError("Basketball-Reference totals table parsed to zero player rows.")
+        raise RuntimeError(f"Basketball-Reference totals parsed to zero rows for {season}.")
 
     frame = pd.DataFrame(rows)
     for col in NUMERIC_COLUMNS:
         frame[col] = pd.to_numeric(frame[col], errors="coerce")
+    required = ["PLAYER_NAME", "GP", "MIN", "FGA", "FG3A", "STL", "BLK", "TOV"]
+    missing_required = [c for c in required if frame[c].isna().all()]
+    if missing_required:
+        raise RuntimeError(f"{season} is missing required columns: {missing_required}")
     frame = frame.dropna(subset=["PLAYER_NAME", "GP", "MIN"]).reset_index(drop=True)
     return frame
 
 
-def fetch_nba_api_totals(timeout: int = 20) -> pd.DataFrame:
-    """Attempt the official NBA Stats endpoint via nba_api (may be blocked)."""
-    from nba_api.stats.endpoints import leaguedashplayerstats
-
-    stats = leaguedashplayerstats.LeagueDashPlayerStats(
-        season=SEASON,
-        per_mode_detailed="Totals",
-        measure_type_detailed_defense="Base",
-        season_type_all_star=SEASON_TYPE,
-        headers=NBA_API_HEADERS,
-        timeout=timeout,
-    )
-    frame = stats.get_data_frames()[0].copy()
-    if frame.empty:
-        raise RuntimeError("nba_api LeagueDashPlayerStats returned no rows.")
-    keep = [
-        "PLAYER_ID",
-        "PLAYER_NAME",
-        "TEAM_ABBREVIATION",
-        "AGE",
-        "GP",
-        "MIN",
-        "FGM",
-        "FGA",
-        "FG_PCT",
-        "FG3M",
-        "FG3A",
-        "FG3_PCT",
-        "FTM",
-        "FTA",
-        "FT_PCT",
-        "OREB",
-        "DREB",
-        "REB",
-        "AST",
-        "STL",
-        "BLK",
-        "TOV",
-        "PF",
-        "PTS",
-    ]
-    missing = [c for c in keep if c not in frame.columns]
-    if missing:
-        raise RuntimeError(f"nba_api response missing columns: {missing}")
-    out = frame[keep].copy()
-    out["POS"] = pd.NA
-    out["GS"] = pd.NA
-    out["SOURCE_ROW"] = "nba_api"
-    return out
-
-
-def fetch_raw_totals(force: bool = False) -> tuple[pd.DataFrame, dict[str, Any]]:
-    """Load cached raw totals or download a complete 2025-26 regular-season table."""
-    DATA_DIR.mkdir(parents=True, exist_ok=True)
-    if RAW_TOTALS_CSV.exists() and RAW_META_JSON.exists() and not force:
-        frame = pd.read_csv(RAW_TOTALS_CSV)
-        meta = json.loads(RAW_META_JSON.read_text(encoding="utf-8"))
-        return frame, meta
-
-    errors: list[str] = []
-    frame: pd.DataFrame | None = None
-    source = None
-    source_url = None
-
-    # Prefer Basketball-Reference: complete season, traditional positions, and
-    # combined 2TM/3TM/4TM lines for traded players. nba_api is tried as a
-    # secondary official source if Basketball-Reference is unavailable.
-    try:
-        frame = fetch_basketball_reference_totals()
-        source = "Basketball-Reference"
-        source_url = BR_TOTALS_URL
-    except Exception as exc:  # noqa: BLE001 — fallback path is intentional
-        errors.append(f"Basketball-Reference: {type(exc).__name__}: {exc}")
-
-    if frame is None:
+def fetch_season_totals(br_year: int, timeout: int = 45, retries: int = 5) -> pd.DataFrame:
+    """Download one Basketball-Reference season totals table."""
+    season = season_label(br_year)
+    url = br_totals_url(br_year)
+    last_error: Exception | None = None
+    for attempt in range(1, retries + 1):
         try:
-            frame = fetch_nba_api_totals()
-            source = "nba_api / stats.nba.com"
-            source_url = "https://stats.nba.com/stats/leaguedashplayerstats"
+            response = requests.get(url, headers=REQUEST_HEADERS, timeout=timeout)
+            if response.status_code == 429:
+                wait = min(60, 8 * attempt)
+                time.sleep(wait)
+                continue
+            response.raise_for_status()
+            response.encoding = "utf-8"
+            return parse_totals_html(response.text, season)
         except Exception as exc:  # noqa: BLE001
-            errors.append(f"nba_api: {type(exc).__name__}: {exc}")
+            last_error = exc
+            time.sleep(min(30, 3 * attempt))
+    raise RuntimeError(f"Failed to download {season} from {url}: {last_error}")
 
-    if frame is None or source is None:
-        raise RuntimeError(
-            "Unable to download real 2025-26 NBA player stats. " + " | ".join(errors)
-        )
 
+def season_cache_path(br_year: int):
+    return SEASON_CACHE_DIR / f"nba_{br_year}_totals_raw.csv"
+
+
+def fetch_all_seasons(force: bool = False) -> tuple[pd.DataFrame, dict[str, Any]]:
+    """Load cached season tables or download the full 1979-80 to 2025-26 span."""
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    SEASON_CACHE_DIR.mkdir(parents=True, exist_ok=True)
+
+    frames: list[pd.DataFrame] = []
+    season_rows: dict[str, int] = {}
+    downloaded = 0
+    years = season_years()
+
+    for i, year in enumerate(years):
+        cache_path = season_cache_path(year)
+        season = season_label(year)
+        if cache_path.exists() and not force:
+            frame = pd.read_csv(cache_path)
+        else:
+            if downloaded:
+                time.sleep(FETCH_DELAY_SECONDS)
+            frame = fetch_season_totals(year)
+            frame.to_csv(cache_path, index=False)
+            downloaded += 1
+            print(f"Downloaded {season}: {len(frame)} raw rows")
+        if "SEASON" not in frame.columns:
+            frame["SEASON"] = season
+        season_rows[season] = int(len(frame))
+        frames.append(frame)
+
+    combined = pd.concat(frames, ignore_index=True)
     meta = {
-        "season": SEASON,
+        "season_start": season_label(years[0]),
+        "season_end": season_label(years[-1]),
+        "n_seasons": len(years),
         "season_type": SEASON_TYPE,
-        "source": source,
-        "source_url": source_url,
+        "source": "Basketball-Reference",
+        "source_url_template": "https://www.basketball-reference.com/leagues/NBA_{year}_totals.html",
         "fetched_at_utc": datetime.now(timezone.utc).isoformat(),
-        "raw_rows": int(len(frame)),
+        "raw_rows": int(len(combined)),
+        "season_raw_rows": season_rows,
         "notes": (
-            "Raw table includes per-team split rows for traded players plus "
-            "combined 2TM/3TM/4TM (or TOT) season lines when the source provides them."
+            "Each season table includes per-team split rows for traded players plus "
+            "combined 2TM/3TM/4TM/TOT lines. 1979-80 is the first NBA season with the "
+            "three-point line; Basketball-Reference season totals for 1979-80 through "
+            "2025-26 include 3PA, STL, BLK, and TOV."
         ),
-        "fallback_errors": errors,
     }
-    frame.to_csv(RAW_TOTALS_CSV, index=False)
     RAW_META_JSON.write_text(json.dumps(meta, indent=2), encoding="utf-8")
-    return frame, meta
+    return combined, meta
 
 
 def collapse_traded_players(raw: pd.DataFrame) -> pd.DataFrame:
-    """Keep one season line per player, preferring combined TOT/2TM/3TM/4TM rows."""
+    """Keep one season line per (player, season), preferring combined team rows."""
     frame = raw.copy()
     frame["PLAYER_NAME"] = frame["PLAYER_NAME"].astype(str).str.strip()
     frame["TEAM_ABBREVIATION"] = frame["TEAM_ABBREVIATION"].astype(str).str.strip()
+    frame["SEASON"] = frame["SEASON"].astype(str)
     frame = frame[frame["PLAYER_NAME"].ne("") & frame["PLAYER_NAME"].ne("League Average")]
 
     if "PLAYER_ID" not in frame.columns:
         frame["PLAYER_ID"] = pd.NA
     frame["PLAYER_ID"] = frame["PLAYER_ID"].astype("string")
-
     key = frame["PLAYER_ID"].fillna(frame["PLAYER_NAME"])
-    frame = frame.assign(_player_key=key)
+    frame = frame.assign(_player_key=key, _season_key=frame["SEASON"] + "||" + key)
 
     combined_mask = frame["TEAM_ABBREVIATION"].isin(COMBINED_TEAM_CODES)
     combined = frame[combined_mask].copy()
     splits = frame[~combined_mask].copy()
 
     team_lists = (
-        splits.groupby("_player_key")["TEAM_ABBREVIATION"]
+        splits.groupby("_season_key")["TEAM_ABBREVIATION"]
         .apply(lambda s: "/".join(dict.fromkeys(s.tolist())))
         .to_dict()
     )
 
-    traded_keys = set(combined["_player_key"])
-    kept_splits = splits[~splits["_player_key"].isin(traded_keys)].copy()
+    traded_keys = set(combined["_season_key"])
+    kept_splits = splits[~splits["_season_key"].isin(traded_keys)].copy()
 
-    combined["TEAM_ABBREVIATION"] = combined["_player_key"].map(
+    combined["TEAM_ABBREVIATION"] = combined["_season_key"].map(
         lambda k: team_lists.get(k, "TOT")
     )
     combined["TRADED"] = True
     kept_splits["TRADED"] = False
 
     collapsed = pd.concat([combined, kept_splits], ignore_index=True)
-    collapsed = collapsed.drop_duplicates(subset=["_player_key"], keep="first")
-    collapsed = collapsed.drop(columns=["_player_key"]).reset_index(drop=True)
-
-    if collapsed["PLAYER_NAME"].duplicated().any() and collapsed["PLAYER_ID"].notna().all():
-        collapsed = collapsed.drop_duplicates(subset=["PLAYER_ID"], keep="first")
-
-    return collapsed.reset_index(drop=True)
+    collapsed = collapsed.drop_duplicates(subset=["_season_key"], keep="first")
+    collapsed = collapsed.drop(columns=["_player_key", "_season_key"]).reset_index(drop=True)
+    return collapsed
 
 
 def filter_qualifying_players(
@@ -280,8 +248,9 @@ def filter_qualifying_players(
     min_games: int,
     min_mpg: float,
 ) -> pd.DataFrame:
-    """Keep rotation players meeting games-played and minutes-per-game cutoffs."""
+    """Keep rotation player-seasons meeting games and minutes cutoffs."""
     frame = players.copy()
     frame["MPG"] = frame["MIN"] / frame["GP"]
     qualified = frame[(frame["GP"] >= min_games) & (frame["MPG"] >= min_mpg)].copy()
+    qualified = qualified[qualified["MIN"] > 0].copy()
     return qualified.reset_index(drop=True)

@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Statistical Twins · NBA Player Archetype Explorer</title>
+  <meta name="description" content="Find Statistical Twins for any qualifying NBA player-season from 1979-80 through 2025-26." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b14'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%233ee0ff' stroke-width='3'/%3E%3Cpath d='M32 14v36M14 32h36M20 20c8 8 16 8 24 0M20 44c8-8 16-8 24 0' fill='none' stroke='%23ff4fd8' stroke-width='2.2'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #070b14; --bg-2: #0b1220; --panel: #10192c; --line: #243049;
+      --text: #e8eefc; --muted: #93a4c3; --cyan: #3ee0ff; --magenta: #ff4fd8;
+      --amber: #ffc857; --shadow: 0 18px 50px rgba(0,0,0,.35);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); }
+    body {
+      font-family: "Segoe UI", "Trebuchet MS", sans-serif; line-height: 1.45; min-height: 100vh;
+      background:
+        radial-gradient(1200px 500px at 10% -10%, rgba(62,224,255,.12), transparent 55%),
+        radial-gradient(900px 420px at 100% 0%, rgba(255,79,216,.1), transparent 50%),
+        var(--bg);
+    }
+    button, input, select { font: inherit; }
+    a { color: var(--cyan); }
+    .wrap { width: min(1180px, calc(100% - 24px)); margin: 0 auto; padding: 20px 0 48px; }
+    .topnav { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+    .topnav a {
+      color: var(--text); text-decoration: none; border: 1px solid var(--line);
+      background: var(--bg-2); border-radius: 999px; padding: 8px 14px; font-size: .88rem;
+    }
+    .topnav a.active { border-color: var(--cyan); box-shadow: 0 0 0 1px var(--cyan) inset; color: var(--cyan); }
+    header.hero, .card {
+      background: rgba(16,25,44,.94); border: 1px solid var(--line); border-radius: 18px;
+      padding: 16px; box-shadow: var(--shadow); min-width: 0;
+    }
+    header.hero { display: grid; gap: 12px; padding: 22px; }
+    .kicker { color: var(--cyan); letter-spacing: .16em; text-transform: uppercase; font-size: .72rem; font-weight: 700; }
+    h1 { margin: 0; font-size: clamp(1.5rem, 4vw, 2.3rem); line-height: 1.1; }
+    h2 { margin: 0 0 10px; font-size: 1.05rem; }
+    .lede, .meta, .hint { color: var(--muted); }
+    .lede { margin: 0; max-width: 74ch; }
+    .layout { display: grid; grid-template-columns: 1.05fr .95fr; gap: 16px; margin-top: 16px; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    input[type="search"], select {
+      background: var(--bg-2); color: var(--text); border: 1px solid var(--line);
+      border-radius: 12px; padding: 10px 12px; min-width: 0;
+    }
+    #playerSearch { flex: 1; min-width: 180px; }
+    #searchResults {
+      display: none; background: var(--bg-2); border: 1px solid var(--line);
+      border-radius: 12px; max-height: 240px; overflow: auto; margin-top: 8px;
+    }
+    #searchResults button, .chip, .toggle, .twin {
+      background: var(--bg-2); color: var(--text); border: 1px solid var(--line); cursor: pointer;
+    }
+    #searchResults button {
+      display: block; width: 100%; text-align: left; border: 0; border-bottom: 1px solid var(--line); padding: 8px 12px;
+    }
+    .chip, .toggle { border-radius: 999px; padding: 6px 10px; font-size: .82rem; }
+    .chip.active, .toggle.active { border-color: var(--cyan); box-shadow: 0 0 0 1px var(--cyan) inset; }
+    .examples { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .filters { display: grid; gap: 10px; margin-top: 14px; }
+    .check { display: flex; gap: 8px; align-items: center; color: var(--muted); font-size: .88rem; }
+    .player-head { display: flex; justify-content: space-between; gap: 10px; align-items: start; }
+    .player-head h2 { margin: 0; font-size: 1.25rem; }
+    .pill { display: inline-block; border-radius: 999px; padding: 4px 10px; font-size: .78rem; font-weight: 700; color: #071018; }
+    .boxline { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 8px; margin: 12px 0; }
+    .boxline div { background: var(--bg-2); border-radius: 10px; padding: 8px; text-align: center; }
+    .boxline b { display: block; }
+    .boxline span { color: var(--muted); font-size: .72rem; }
+    .twins { display: grid; gap: 8px; }
+    .twin { width: 100%; text-align: left; border-radius: 12px; padding: 10px; display: grid; gap: 6px; }
+    .twin:hover, .twin.active { border-color: var(--cyan); }
+    .twin-top { display: flex; justify-content: space-between; gap: 10px; align-items: start; }
+    .twin small { color: var(--muted); display: block; }
+    .score { color: var(--cyan); font-weight: 700; white-space: nowrap; }
+    .keys { display: flex; flex-wrap: wrap; gap: 8px; color: var(--muted); font-size: .75rem; }
+    .compare { display: grid; gap: 8px; margin-top: 10px; }
+    .compare-row, .cmp-bar { display: grid; grid-template-columns: 78px 1fr 1fr; gap: 8px; font-size: .78rem; align-items: center; }
+    .track { position: relative; height: 10px; background: #0a1220; border-radius: 999px; overflow: hidden; }
+    .track .mid { position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: #4b5d7c; }
+    .fill { position: absolute; top: 0; bottom: 0; border-radius: 999px; }
+    .radar-wrap { display: flex; justify-content: center; margin-top: 8px; }
+    canvas#radar { width: min(100%, 360px); height: 360px; background: #0a1220; border: 1px solid var(--line); border-radius: 14px; }
+    .empty { color: var(--muted); }
+    footer { margin-top: 18px; color: var(--muted); font-size: .8rem; }
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 420px) {
+      .wrap { width: calc(100% - 16px); padding-top: 12px; }
+      header.hero, .card { padding: 12px; border-radius: 14px; }
+      .boxline { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .compare-row, .cmp-bar { grid-template-columns: 70px 1fr 1fr; }
+      canvas#radar { height: 300px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="topnav" aria-label="Explorer pages">
+      <a href="./index.html">Archetype Explorer</a>
+      <a class="active" href="./twins.html">Statistical Twins</a>
+    </nav>
+    <header class="hero">
+      <div class="kicker">Statistical Twins · 1979-80 to 2025-26</div>
+      <h1>Find a player's statistical twin</h1>
+      <p class="lede">
+        Search any qualifying player, pick a season, and rank the closest historical matches.
+        Era-adjusted mode compares within-season z-scores so a 1990s season can match a 2020s season.
+      </p>
+    </header>
+
+    <div class="layout">
+      <section class="card">
+        <h2>Choose a player-season</h2>
+        <div class="row">
+          <input id="playerSearch" type="search" placeholder='Search "Stephen Curry" or "Nikola Jokic"' autocomplete="off" />
+          <select id="seasonPicker" aria-label="Season" disabled>
+            <option value="">Season</option>
+          </select>
+        </div>
+        <div id="searchResults"></div>
+        <div class="examples" id="exampleChips"></div>
+        <div class="filters">
+          <div class="row" id="scopeFilters">
+            <button class="toggle active" data-scope="all">All-Time (Cross-Era)</button>
+            <button class="toggle" data-scope="season">Same Season</button>
+            <button class="toggle" data-scope="decade">Decade</button>
+            <select id="decadeSelect" aria-label="Decade"></select>
+          </div>
+          <label class="check">
+            <input id="excludeSame" type="checkbox" checked />
+            Exclude same player's other seasons
+          </label>
+          <div class="row" id="metricFilters">
+            <button class="toggle active" data-metric="era">Era-Adjusted (Within-Season Z-Scores)</button>
+            <button class="toggle" data-metric="raw">Raw Per-36 / Efficiency</button>
+          </div>
+          <p class="hint" id="metricHint">Default matching uses within-season z-scores, so pace and 3-point volume do not trap twins inside one era.</p>
+        </div>
+        <div id="queryCard" style="margin-top:16px;"></div>
+      </section>
+
+      <section class="card">
+        <h2>Top 10 Statistical Twins</h2>
+        <p class="meta" id="resultBlurb">Pick a player and season to rank twins.</p>
+        <div class="twins" id="twinList"></div>
+      </section>
+    </div>
+
+    <section class="card" style="margin-top:16px;" id="compareCard">
+      <h2>Side-by-side comparison</h2>
+      <p class="empty">Click a twin to compare raw per-36 / efficiency stats, era-adjusted z-score bars, and a radar overlay.</p>
+    </section>
+    <footer id="footerNote"></footer>
+  </div>
+  <script src="explorer_bundle.js"></script>
+  <script>
+    const COLORS = ["#3ee0ff","#ff4fd8","#ffc857","#7cffb2","#9b8cff","#ff7a59","#5aa7ff","#f472b6","#34d399","#fbbf24"];
+    const data = window.EXPLORER_DATA;
+    if (!data) {
+      document.body.innerHTML = "<p style='padding:24px;color:#fff'>Explorer data failed to load.</p>";
+      throw new Error("EXPLORER_DATA missing");
+    }
+    const players = data.players.map(row => Array.isArray(row) ? ({
+      id: row[0], n: row[1], s: row[2], t: row[3], p: row[4], a: row[5], gp: row[6],
+      mpg: row[7], ppg: row[8], rpg: row[9], apg: row[10], tr: row[11], c: row[12],
+      pca: [row[13], row[14]], f: row.slice(15, 30), z: row.slice(30, 45),
+      d: `${Math.max(1980, Math.floor(Number(row[2].slice(0,4)) / 10) * 10)}s`
+    }) : row);
+    const archetypeName = Object.fromEntries(data.archetypes.map(a => [a.cluster, a.name]));
+    const fold = (s) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+    const colorFor = (cluster) => COLORS[cluster % COLORS.length];
+    const people = [];
+    const byId = new Map();
+    for (const player of players) {
+      if (!byId.has(player.id)) {
+        const person = { id: player.id, n: player.n, seasons: [] };
+        byId.set(player.id, person);
+        people.push(person);
+      }
+      byId.get(player.id).seasons.push(player);
+    }
+    for (const person of people) person.seasons.sort((a, b) => a.s.localeCompare(b.s));
+
+    const rawMeans = data.features.map((_, i) => players.reduce((s, p) => s + p.f[i], 0) / players.length);
+    const rawStds = data.features.map((_, i) => {
+      const mean = rawMeans[i];
+      const variance = players.reduce((s, p) => s + (p.f[i] - mean) ** 2, 0) / players.length;
+      return Math.sqrt(variance) || 1;
+    });
+    const rawVector = (player) => player.f.map((value, i) => (value - rawMeans[i]) / rawStds[i]);
+
+    const state = {
+      person: null,
+      player: null,
+      twin: null,
+      scope: "all",
+      decade: "2010s",
+      excludeSame: true,
+      metric: "era"
+    };
+
+    const EXAMPLES = [
+      ["Nikola Jokić", "2025-26"],
+      ["Stephen Curry", "2015-16"],
+      ["Michael Jordan", "1995-96"],
+      ["LeBron James", "2012-13"]
+    ];
+
+    function cosine(a, b) {
+      let dot = 0, na = 0, nb = 0;
+      for (let i = 0; i < a.length; i++) { dot += a[i]*b[i]; na += a[i]*a[i]; nb += b[i]*b[i]; }
+      return dot / (Math.sqrt(na) * Math.sqrt(nb) || 1);
+    }
+    function euclidean(a, b) {
+      let s = 0;
+      for (let i = 0; i < a.length; i++) { const d = a[i]-b[i]; s += d*d; }
+      return Math.sqrt(s);
+    }
+    function similarityScore(cos, dist) {
+      const cosinePct = Math.max(0, Math.min(1, (cos + 1) / 2)) * 100;
+      const distancePct = 100 / (1 + Math.max(dist, 0));
+      return Math.round((0.7 * cosinePct + 0.3 * distancePct) * 10) / 10;
+    }
+    function vectorFor(player) {
+      return state.metric === "raw" ? rawVector(player) : player.z;
+    }
+    function miniBar(z) {
+      const clamped = Math.max(-2.5, Math.min(2.5, z));
+      const pct = (Math.abs(clamped) / 2.5) * 50;
+      const left = z >= 0 ? 50 : 50 - pct;
+      const color = z >= 0 ? "#3ee0ff" : "#ff7a59";
+      return `<div class="track" title="${z >= 0 ? "+" : ""}${z.toFixed(2)}"><div class="mid"></div><div class="fill" style="left:${left}%;width:${pct}%;background:${color}"></div></div>`;
+    }
+
+    function findTwins(player) {
+      const query = vectorFor(player);
+      const scored = [];
+      for (const other of players) {
+        if (other.id === player.id && other.s === player.s) continue;
+        if (state.excludeSame && other.id === player.id) continue;
+        if (state.scope === "season" && other.s !== player.s) continue;
+        if (state.scope === "decade" && other.d !== state.decade) continue;
+        const vec = vectorFor(other);
+        const cos = cosine(query, vec);
+        const dist = euclidean(query, vec);
+        scored.push({ other, cos, dist, score: similarityScore(cos, dist) });
+      }
+      scored.sort((a, b) => b.score - a.score || b.cos - a.cos || a.dist - b.dist);
+      return scored.slice(0, 10);
+    }
+
+    function playerHits(query) {
+      const q = fold(query.trim());
+      if (!q) return [];
+      const scored = [];
+      for (const person of people) {
+        const name = fold(person.n);
+        const seasonHit = person.seasons.find(p => fold(`${p.n} ${p.s}`).includes(q) || q.includes(p.s) && name.includes(q.replace(p.s, "").trim()));
+        if (!(name.includes(q) || fold(`${person.n} ${person.seasons.map(p => p.s).join(" ")}`).includes(q))) continue;
+        let score = person.seasons.length / 100;
+        if (name === q) score += 100;
+        if (name.startsWith(q)) score += 40;
+        if (seasonHit) score += 20;
+        scored.push({ person, score });
+      }
+      scored.sort((a, b) => b.score - a.score || a.person.n.localeCompare(b.person.n));
+      return scored.slice(0, 12).map(item => item.person);
+    }
+
+    function fillSeasonPicker(person, preferred) {
+      const sel = document.getElementById("seasonPicker");
+      sel.disabled = !person;
+      sel.innerHTML = person
+        ? person.seasons.map(p => `<option value="${p.s}">${p.s} · ${p.t}</option>`).join("")
+        : `<option value="">Season</option>`;
+      if (person) {
+        const season = preferred && person.seasons.some(p => p.s === preferred)
+          ? preferred
+          : person.seasons[person.seasons.length - 1].s;
+        sel.value = season;
+      }
+    }
+
+    function selectPerson(person, season) {
+      state.person = person;
+      document.getElementById("playerSearch").value = person.n;
+      document.getElementById("searchResults").style.display = "none";
+      fillSeasonPicker(person, season);
+      const chosen = person.seasons.find(p => p.s === document.getElementById("seasonPicker").value) || person.seasons[person.seasons.length - 1];
+      state.player = chosen;
+      state.twin = null;
+      if (!state.decade) state.decade = chosen.d;
+      renderAll();
+    }
+
+    function renderQuery() {
+      const card = document.getElementById("queryCard");
+      const player = state.player;
+      if (!player) {
+        card.innerHTML = `<p class="empty">Search a player to load that player's qualifying seasons.</p>`;
+        return;
+      }
+      card.innerHTML = `
+        <div class="player-head">
+          <div>
+            <h2>${player.n}</h2>
+            <div class="meta">${player.s} · ${player.t} · ${player.p || "N/A"} · ${player.gp} GP · ${player.mpg.toFixed(1)} MPG</div>
+          </div>
+          <span class="pill" style="background:${colorFor(player.c)}">${archetypeName[player.c]}</span>
+        </div>
+        <div class="boxline">
+          <div><b>${player.ppg.toFixed(1)}</b><span>PPG</span></div>
+          <div><b>${player.rpg.toFixed(1)}</b><span>RPG</span></div>
+          <div><b>${player.apg.toFixed(1)}</b><span>APG</span></div>
+          <div><b>${(player.f[6] * 100).toFixed(1)}%</b><span>TS%</span></div>
+        </div>`;
+    }
+
+    function renderTwins() {
+      const list = document.getElementById("twinList");
+      const blurb = document.getElementById("resultBlurb");
+      if (!state.player) {
+        list.innerHTML = "";
+        blurb.textContent = "Pick a player and season to rank twins.";
+        return;
+      }
+      const twins = findTwins(state.player);
+      if (!state.twin && twins[0]) state.twin = twins[0].other;
+      const mode = state.metric === "raw" ? "raw per-36 / efficiency" : "era-adjusted z-scores";
+      const scope = state.scope === "all" ? "all seasons" : state.scope === "season" ? state.player.s : state.decade;
+      blurb.textContent = `${twins.length} twins for ${state.player.n} ${state.player.s} · ${scope} · ${mode}`;
+      list.innerHTML = twins.map((t, i) => `
+        <button class="twin ${state.twin && state.twin.id === t.other.id && state.twin.s === t.other.s ? "active" : ""}" data-id="${t.other.id}" data-season="${t.other.s}">
+          <div class="twin-top">
+            <span><b>${i + 1}. ${t.other.n}</b> · ${t.other.s}<small>${t.other.t} · ${t.other.p || "N/A"}</small></span>
+            <span class="score">${t.score.toFixed(1)}%</span>
+          </div>
+          <div><span class="pill" style="background:${colorFor(t.other.c)}">${archetypeName[t.other.c]}</span></div>
+          <div class="keys">
+            <span>PTS/36 ${t.other.f[0].toFixed(1)}</span>
+            <span>3PA/36 ${t.other.f[2].toFixed(1)}</span>
+            <span>AST/36 ${t.other.f[7].toFixed(1)}</span>
+            <span>TRB/36 ${(t.other.f[10] + t.other.f[11]).toFixed(1)}</span>
+            <span>TS% ${(t.other.f[6] * 100).toFixed(1)}%</span>
+          </div>
+        </button>`).join("");
+      list.querySelectorAll(".twin").forEach(btn => btn.addEventListener("click", () => {
+        state.twin = players.find(p => p.id === btn.dataset.id && p.s === btn.dataset.season) || null;
+        renderTwins();
+        renderCompare();
+      }));
+    }
+
+    function drawRadar(player, twin) {
+      const canvas = document.getElementById("radar");
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.max(260, Math.floor(rect.width * dpr));
+      canvas.height = Math.max(260, Math.floor(rect.height * dpr));
+      const ctx = canvas.getContext("2d");
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const width = rect.width, height = rect.height;
+      const cx = width / 2, cy = height / 2 + 6, radius = Math.min(width, height) * 0.32;
+      const n = player.z.length;
+      ctx.clearRect(0, 0, width, height);
+      ctx.fillStyle = "#0a1220";
+      ctx.fillRect(0, 0, width, height);
+      for (let ring = 1; ring <= 4; ring++) {
+        ctx.beginPath();
+        for (let i = 0; i <= n; i++) {
+          const ang = -Math.PI / 2 + (i % n) * 2 * Math.PI / n;
+          const r = radius * ring / 4;
+          const x = cx + Math.cos(ang) * r, y = cy + Math.sin(ang) * r;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = "#243049";
+        ctx.stroke();
+      }
+      const point = (i, z) => {
+        const ang = -Math.PI / 2 + i * 2 * Math.PI / n;
+        const mag = (Math.max(-2.5, Math.min(2.5, z)) + 2.5) / 5;
+        return [cx + Math.cos(ang) * radius * mag, cy + Math.sin(ang) * radius * mag];
+      };
+      const drawPoly = (values, stroke, fill) => {
+        ctx.beginPath();
+        values.forEach((z, i) => {
+          const [x, y] = point(i, z);
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        });
+        ctx.closePath();
+        ctx.fillStyle = fill;
+        ctx.strokeStyle = stroke;
+        ctx.lineWidth = 2;
+        ctx.fill();
+        ctx.stroke();
+      };
+      drawPoly(player.z, "#3ee0ff", "rgba(62,224,255,.18)");
+      drawPoly(twin.z, "#ff4fd8", "rgba(255,79,216,.16)");
+      ctx.fillStyle = "#93a4c3";
+      ctx.font = "10px Segoe UI, sans-serif";
+      data.features.forEach((feat, i) => {
+        const ang = -Math.PI / 2 + i * 2 * Math.PI / n;
+        const x = cx + Math.cos(ang) * (radius + 16);
+        const y = cy + Math.sin(ang) * (radius + 16);
+        ctx.textAlign = x < cx - 8 ? "right" : x > cx + 8 ? "left" : "center";
+        ctx.fillText(data.feature_labels[feat], x, y);
+      });
+    }
+
+    function renderCompare() {
+      const card = document.getElementById("compareCard");
+      const player = state.player, twin = state.twin;
+      if (!player || !twin) {
+        card.innerHTML = `<h2>Side-by-side comparison</h2><p class="empty">Click a twin to compare raw per-36 / efficiency stats, era-adjusted z-score bars, and a radar overlay.</p>`;
+        return;
+      }
+      const score = similarityScore(cosine(vectorFor(player), vectorFor(twin)), euclidean(vectorFor(player), vectorFor(twin)));
+      card.innerHTML = `
+        <h2>Side-by-side comparison</h2>
+        <p class="meta">${player.n} ${player.s} vs ${twin.n} ${twin.s} · ${score.toFixed(1)}% similar · ${archetypeName[twin.c]}</p>
+        <div class="compare">
+          <div class="compare-row"><span></span><b>${player.n}</b><b>${twin.n}</b></div>
+          ${data.features.map((f, i) => `<div class="compare-row"><span>${data.feature_labels[f]}</span><span>${player.f[i].toFixed(2)}</span><span>${twin.f[i].toFixed(2)}</span></div>`).join("")}
+        </div>
+        <h2 style="margin-top:14px;">Era-adjusted z-score bars</h2>
+        <div class="compare">
+          <div class="cmp-bar"><span></span><b>${player.n}</b><b>${twin.n}</b></div>
+          ${data.features.map((f, i) => `<div class="cmp-bar"><span>${data.feature_labels[f]}</span>${miniBar(player.z[i])}${miniBar(twin.z[i])}</div>`).join("")}
+        </div>
+        <h2 style="margin-top:14px;">Era-adjusted radar</h2>
+        <p class="hint">Cyan is the selected player-season. Magenta is the twin. The radar uses within-season z-scores.</p>
+        <div class="radar-wrap"><canvas id="radar" width="360" height="360"></canvas></div>`;
+      drawRadar(player, twin);
+    }
+
+    function renderAll() {
+      document.querySelectorAll("#scopeFilters [data-scope]").forEach(btn => btn.classList.toggle("active", btn.dataset.scope === state.scope));
+      document.querySelectorAll("#metricFilters [data-metric]").forEach(btn => btn.classList.toggle("active", btn.dataset.metric === state.metric));
+      document.getElementById("excludeSame").checked = state.excludeSame;
+      document.getElementById("decadeSelect").value = state.decade;
+      document.getElementById("metricHint").textContent = state.metric === "raw"
+        ? "Raw mode compares globally standardized per-36 / efficiency rates. Cross-era matches can shift because pace and 3-point volume are not removed."
+        : "Default matching uses within-season z-scores, so pace and 3-point volume do not trap twins inside one era.";
+      document.querySelectorAll("#exampleChips .chip").forEach(btn => {
+        btn.classList.toggle("active", state.player && state.player.n === btn.dataset.name && state.player.s === btn.dataset.season);
+      });
+      renderQuery();
+      renderTwins();
+      renderCompare();
+    }
+
+    function setupSearch() {
+      const input = document.getElementById("playerSearch");
+      const box = document.getElementById("searchResults");
+      input.addEventListener("focus", () => input.select());
+      input.addEventListener("input", () => {
+        const hits = playerHits(input.value);
+        box.innerHTML = hits.map(person => {
+          const latest = person.seasons[person.seasons.length - 1];
+          return `<button type="button" data-id="${person.id}">${person.n} · ${person.seasons.length} qualifying season${person.seasons.length === 1 ? "" : "s"} · latest ${latest.s}</button>`;
+        }).join("");
+        box.style.display = hits.length ? "block" : "none";
+        box.querySelectorAll("button").forEach(btn => btn.addEventListener("click", () => selectPerson(byId.get(btn.dataset.id))));
+      });
+      input.addEventListener("keydown", (ev) => {
+        if (ev.key !== "Enter") return;
+        const hit = playerHits(input.value)[0];
+        if (!hit) return;
+        const seasonMatch = hit.seasons.find(p => fold(input.value).includes(p.s));
+        selectPerson(hit, seasonMatch ? seasonMatch.s : null);
+      });
+    }
+
+    document.getElementById("seasonPicker").addEventListener("change", () => {
+      if (!state.person) return;
+      const season = document.getElementById("seasonPicker").value;
+      state.player = state.person.seasons.find(p => p.s === season) || state.player;
+      state.twin = null;
+      renderAll();
+    });
+    document.querySelectorAll("#scopeFilters [data-scope]").forEach(btn => btn.addEventListener("click", () => {
+      state.scope = btn.dataset.scope;
+      if (state.scope === "decade" && state.player) state.decade = document.getElementById("decadeSelect").value || state.player.d;
+      state.twin = null;
+      renderAll();
+    }));
+    document.getElementById("decadeSelect").innerHTML = data.decades.map(d => `<option value="${d}">${d}</option>`).join("");
+    document.getElementById("decadeSelect").addEventListener("change", () => {
+      state.decade = document.getElementById("decadeSelect").value;
+      state.scope = "decade";
+      state.twin = null;
+      renderAll();
+    });
+    document.getElementById("excludeSame").addEventListener("change", (ev) => {
+      state.excludeSame = ev.target.checked;
+      state.twin = null;
+      renderAll();
+    });
+    document.querySelectorAll("#metricFilters [data-metric]").forEach(btn => btn.addEventListener("click", () => {
+      state.metric = btn.dataset.metric;
+      state.twin = null;
+      renderAll();
+    }));
+    document.getElementById("exampleChips").innerHTML = EXAMPLES.map(([name, season]) =>
+      `<button class="chip" data-name="${name}" data-season="${season}">${season} ${name}</button>`
+    ).join("");
+    document.querySelectorAll("#exampleChips .chip").forEach(btn => btn.addEventListener("click", () => {
+      const player = players.find(p => p.n === btn.dataset.name && p.s === btn.dataset.season);
+      if (player) selectPerson(byId.get(player.id), player.s);
+    }));
+
+    document.getElementById("footerNote").textContent =
+      `${data.meta.season_start} to ${data.meta.season_end} · ${data.meta.qualifying_player_seasons} qualifying player-seasons · ` +
+      `Filter: ${data.meta.filter}. Data: ${data.meta.source}.`;
+    setupSearch();
+    window.addEventListener("resize", () => { if (state.player && state.twin) drawRadar(state.player, state.twin); });
+    const starter = players.find(p => p.n === "Nikola Jokić" && p.s === "2025-26");
+    if (starter) selectPerson(byId.get(starter.id), starter.s);
+  </script>
+</body>
+</html>

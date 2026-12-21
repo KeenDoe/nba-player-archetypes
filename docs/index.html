@@ -4,274 +4,141 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>NBA Player Archetype Explorer</title>
-  <meta name="description" content="Unsupervised clustering of 2025-26 NBA rotation players into data-driven archetypes." />
+  <meta name="description" content="Era-adjusted NBA archetypes and Statistical Twins from 1979-80 through 2025-26." />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b14'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%233ee0ff' stroke-width='3'/%3E%3Cpath d='M32 14v36M14 32h36M20 20c8 8 16 8 24 0M20 44c8-8 16-8 24 0' fill='none' stroke='%23ff4fd8' stroke-width='2.2'/%3E%3C/svg%3E" />
   <style>
     :root {
-      --bg: #070b14;
-      --bg-2: #0b1220;
-      --panel: #10192c;
-      --panel-2: #152038;
-      --line: #243049;
-      --text: #e8eefc;
-      --muted: #93a4c3;
-      --cyan: #3ee0ff;
-      --magenta: #ff4fd8;
-      --amber: #ffc857;
-      --good: #7cffb2;
-      --shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+      --bg: #070b14; --bg-2: #0b1220; --panel: #10192c; --panel-2: #152038;
+      --line: #243049; --text: #e8eefc; --muted: #93a4c3; --cyan: #3ee0ff;
+      --magenta: #ff4fd8; --amber: #ffc857; --shadow: 0 18px 50px rgba(0,0,0,.35);
     }
     * { box-sizing: border-box; }
     html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); }
     body {
-      font-family: "Segoe UI", "Trebuchet MS", sans-serif;
-      line-height: 1.45;
-      min-height: 100vh;
+      font-family: "Segoe UI", "Trebuchet MS", sans-serif; line-height: 1.45; min-height: 100vh;
       background:
-        radial-gradient(1200px 500px at 10% -10%, rgba(62, 224, 255, 0.12), transparent 55%),
-        radial-gradient(900px 420px at 100% 0%, rgba(255, 79, 216, 0.1), transparent 50%),
+        radial-gradient(1200px 500px at 10% -10%, rgba(62,224,255,.12), transparent 55%),
+        radial-gradient(900px 420px at 100% 0%, rgba(255,79,216,.1), transparent 50%),
         var(--bg);
     }
     img { max-width: 100%; height: auto; display: block; }
-    button, input { font: inherit; }
+    button, input, select { font: inherit; }
     .wrap { width: min(1180px, calc(100% - 24px)); margin: 0 auto; padding: 20px 0 48px; }
-    header.hero {
-      display: grid;
-      gap: 14px;
-      padding: 22px;
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      background: linear-gradient(180deg, rgba(21, 32, 56, 0.95), rgba(16, 25, 44, 0.92));
-      box-shadow: var(--shadow);
+    header.hero, .card {
+      background: rgba(16,25,44,.94); border: 1px solid var(--line); border-radius: 18px;
+      padding: 16px; box-shadow: var(--shadow); min-width: 0;
     }
-    .kicker {
-      color: var(--cyan);
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      font-size: 0.72rem;
-      font-weight: 700;
-    }
-    h1 { margin: 0; font-size: clamp(1.6rem, 4vw, 2.5rem); line-height: 1.1; }
-    .lede { margin: 0; color: var(--muted); max-width: 70ch; }
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 10px;
-    }
-    .stat {
-      background: var(--bg-2);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 10px 12px;
-    }
-    .stat b { display: block; font-size: 1.15rem; }
-    .stat span { color: var(--muted); font-size: 0.78rem; }
-    .layout {
-      display: grid;
-      grid-template-columns: 1.35fr 0.95fr;
-      gap: 16px;
-      margin-top: 16px;
-    }
-    .card {
-      background: rgba(16, 25, 44, 0.94);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 16px;
-      box-shadow: var(--shadow);
-      min-width: 0;
-    }
+    header.hero { display: grid; gap: 14px; padding: 22px; }
+    .kicker { color: var(--cyan); letter-spacing: .16em; text-transform: uppercase; font-size: .72rem; font-weight: 700; }
+    h1 { margin: 0; font-size: clamp(1.5rem, 4vw, 2.4rem); line-height: 1.1; }
     h2 { margin: 0 0 10px; font-size: 1.05rem; }
+    .lede, .meta, .hint { color: var(--muted); }
+    .lede { margin: 0; max-width: 74ch; }
+    .stats { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; }
+    .stat { background: var(--bg-2); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; }
+    .stat b { display: block; font-size: 1.1rem; }
+    .stat span { color: var(--muted); font-size: .78rem; }
+    .layout { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; margin-top: 16px; }
     .toolbar { display: grid; gap: 10px; margin-bottom: 12px; }
-    .search-row { display: flex; gap: 8px; }
-    #playerSearch {
-      flex: 1;
-      min-width: 0;
-      background: var(--bg-2);
-      color: var(--text);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 10px 12px;
+    .row { display: flex; gap: 8px; flex-wrap: wrap; }
+    input[type="search"], select {
+      background: var(--bg-2); color: var(--text); border: 1px solid var(--line);
+      border-radius: 12px; padding: 10px 12px; min-width: 0;
     }
+    #playerSearch { flex: 1; }
     #searchResults {
-      display: none;
-      background: var(--bg-2);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      max-height: 220px;
-      overflow: auto;
+      display: none; background: var(--bg-2); border: 1px solid var(--line);
+      border-radius: 12px; max-height: 220px; overflow: auto;
+    }
+    #searchResults button, .chip, .twin, .toggle {
+      background: var(--bg-2); color: var(--text); border: 1px solid var(--line); cursor: pointer;
     }
     #searchResults button {
-      display: block;
-      width: 100%;
-      text-align: left;
-      background: transparent;
-      color: var(--text);
-      border: 0;
-      border-bottom: 1px solid var(--line);
-      padding: 8px 12px;
-      cursor: pointer;
+      display: block; width: 100%; text-align: left; border: 0; border-bottom: 1px solid var(--line); padding: 8px 12px;
     }
-    #searchResults button:hover, #searchResults button:focus { background: var(--panel-2); }
     .filters { display: flex; flex-wrap: wrap; gap: 8px; }
-    .chip {
-      border: 1px solid var(--line);
-      background: var(--bg-2);
-      color: var(--text);
-      border-radius: 999px;
-      padding: 6px 10px;
-      cursor: pointer;
-      font-size: 0.82rem;
-    }
-    .chip.active { border-color: var(--cyan); box-shadow: 0 0 0 1px var(--cyan) inset; }
-    .chip .dot {
-      display: inline-block;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      margin-right: 6px;
-    }
+    .chip, .toggle { border-radius: 999px; padding: 6px 10px; font-size: .82rem; }
+    .chip.active, .toggle.active { border-color: var(--cyan); box-shadow: 0 0 0 1px var(--cyan) inset; }
+    .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
     #pcaCanvas {
-      width: 100%;
-      height: 420px;
-      background: #0a1220;
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      cursor: crosshair;
-      touch-action: none;
+      width: 100%; height: 420px; background: #0a1220; border: 1px solid var(--line);
+      border-radius: 14px; cursor: crosshair; touch-action: none;
     }
-    .hint { color: var(--muted); font-size: 0.8rem; margin: 8px 0 0; }
     .player-head { display: flex; justify-content: space-between; gap: 10px; align-items: start; }
-    .player-head h2 { margin: 0; font-size: 1.3rem; }
-    .meta { color: var(--muted); font-size: 0.88rem; }
-    .pill {
-      display: inline-block;
-      border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: #071018;
-    }
-    .boxline {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 8px;
-      margin: 12px 0;
-    }
-    .boxline div {
-      background: var(--bg-2);
-      border-radius: 10px;
-      padding: 8px;
-      text-align: center;
-    }
+    .player-head h2 { margin: 0; font-size: 1.25rem; }
+    .pill { display: inline-block; border-radius: 999px; padding: 4px 10px; font-size: .78rem; font-weight: 700; color: #071018; }
+    .boxline { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 8px; margin: 12px 0; }
+    .boxline div { background: var(--bg-2); border-radius: 10px; padding: 8px; text-align: center; }
     .boxline b { display: block; }
-    .boxline span { color: var(--muted); font-size: 0.72rem; }
+    .boxline span { color: var(--muted); font-size: .72rem; }
     .bars { display: grid; gap: 7px; }
-    .bar-row { display: grid; grid-template-columns: 78px 1fr 42px; gap: 8px; align-items: center; font-size: 0.78rem; }
-    .track {
-      position: relative;
-      height: 10px;
-      background: #0a1220;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-    .track .mid {
-      position: absolute;
-      left: 50%;
-      top: 0;
-      bottom: 0;
-      width: 1px;
-      background: #4b5d7c;
-    }
-    .fill {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      border-radius: 999px;
-    }
-    .neighbors { display: grid; gap: 8px; margin-top: 8px; }
-    .neighbor {
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-      width: 100%;
-      text-align: left;
-      background: var(--bg-2);
-      color: var(--text);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 9px 10px;
-      cursor: pointer;
-    }
-    .neighbor:hover { border-color: var(--cyan); }
-    .neighbor small { color: var(--muted); display: block; }
+    .bar-row { display: grid; grid-template-columns: 78px 1fr 42px; gap: 8px; align-items: center; font-size: .78rem; }
+    .track { position: relative; height: 10px; background: #0a1220; border-radius: 999px; overflow: hidden; }
+    .track .mid { position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: #4b5d7c; }
+    .fill { position: absolute; top: 0; bottom: 0; border-radius: 999px; }
+    .twins { display: grid; gap: 8px; margin-top: 8px; }
+    .twin { width: 100%; text-align: left; border-radius: 12px; padding: 9px 10px; display: flex; justify-content: space-between; gap: 10px; align-items: center; }
+    .twin:hover { border-color: var(--cyan); }
+    .twin small { color: var(--muted); display: block; }
+    .twin .score { color: var(--cyan); font-weight: 700; white-space: nowrap; }
+    .cmp-bars { display: grid; gap: 6px; margin-top: 8px; }
+    .cmp-bar { display: grid; grid-template-columns: 78px 1fr 1fr; gap: 8px; align-items: center; font-size: .74rem; }
+    .compare { display: grid; gap: 8px; margin-top: 10px; }
+    .compare-row { display: grid; grid-template-columns: 78px 1fr 1fr; gap: 8px; font-size: .78rem; }
     .section { margin-top: 16px; }
-    .charts {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-    .charts figure {
-      margin: 0;
-      background: var(--bg-2);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 8px;
-    }
-    .charts figcaption { color: var(--muted); font-size: 0.78rem; padding: 6px 4px 2px; }
-    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    .charts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .charts figure { margin: 0; background: var(--bg-2); border: 1px solid var(--line); border-radius: 14px; padding: 8px; }
+    .charts figcaption { color: var(--muted); font-size: .78rem; padding: 6px 4px 2px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: .82rem; }
     th, td { padding: 8px 7px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
-    th { color: var(--muted); font-weight: 600; }
+    th { color: var(--muted); }
     tr.selected td { color: var(--cyan); }
-    .archetype-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
-    .arch {
-      background: var(--bg-2);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 10px;
-    }
-    .arch h3 { margin: 0 0 4px; font-size: 0.95rem; }
-    .arch p { margin: 0; color: var(--muted); font-size: 0.8rem; }
-    footer { margin-top: 18px; color: var(--muted); font-size: 0.8rem; }
+    .archetype-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+    .arch { background: var(--bg-2); border: 1px solid var(--line); border-radius: 12px; padding: 10px; }
+    .arch h3 { margin: 0 0 4px; font-size: .95rem; }
+    .arch p { margin: 0; color: var(--muted); font-size: .8rem; }
+    footer { margin-top: 18px; color: var(--muted); font-size: .8rem; }
     #tooltip {
-      position: fixed;
-      display: none;
-      pointer-events: none;
-      background: #0b1220;
-      border: 1px solid var(--cyan);
-      color: var(--text);
-      border-radius: 10px;
-      padding: 7px 9px;
-      font-size: 0.78rem;
-      z-index: 20;
-      max-width: 220px;
+      position: fixed; display: none; pointer-events: none; background: #0b1220;
+      border: 1px solid var(--cyan); color: var(--text); border-radius: 10px;
+      padding: 7px 9px; font-size: .78rem; z-index: 20; max-width: 240px;
     }
+    .topnav {
+      display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+      margin-bottom: 14px;
+    }
+    .topnav a {
+      color: var(--text); text-decoration: none; border: 1px solid var(--line);
+      background: var(--bg-2); border-radius: 999px; padding: 8px 14px; font-size: .88rem;
+    }
+    .topnav a.active { border-color: var(--cyan); box-shadow: 0 0 0 1px var(--cyan) inset; color: var(--cyan); }
     @media (max-width: 900px) {
       .layout, .charts, .archetype-grid, .stats { grid-template-columns: 1fr; }
       #pcaCanvas { height: 340px; }
-      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stats { grid-template-columns: repeat(2, minmax(0,1fr)); }
     }
     @media (max-width: 420px) {
       .wrap { width: calc(100% - 16px); padding-top: 12px; }
       header.hero, .card { padding: 12px; border-radius: 14px; }
-      .boxline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .bar-row { grid-template-columns: 70px 1fr 38px; }
-      h1 { font-size: 1.45rem; }
+      .boxline { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .bar-row, .compare-row, .cmp-bar { grid-template-columns: 70px 1fr 38px; }
+      .compare-row, .cmp-bar { grid-template-columns: 70px 1fr 1fr; }
     }
   </style>
 </head>
 <body>
   <div class="wrap">
+    <nav class="topnav" aria-label="Explorer pages">
+      <a class="active" href="./index.html">Archetype Explorer</a>
+      <a href="./twins.html">Statistical Twins</a>
+    </nav>
     <header class="hero">
-      <div class="kicker">Unsupervised ML · 2025-26 NBA</div>
+      <div class="kicker">Unsupervised ML · 1979-80 to 2025-26</div>
       <h1>NBA Player Archetype Explorer</h1>
       <p class="lede">
-        Rotation players clustered by <em>how</em> they play: per-36 rates, shooting profile,
-        playmaking, and defensive activity. No minutes-played volume features, no fake stats.
+        Historical rotation player-seasons clustered on era-adjusted style features.
+        Search any season, switch the map, and find Statistical Twins across eras.
       </p>
       <div class="stats" id="heroStats"></div>
     </header>
@@ -280,19 +147,20 @@
       <section class="card">
         <h2>PCA cluster map</h2>
         <div class="toolbar">
-          <div class="search-row">
-            <input id="playerSearch" type="search" placeholder="Search a player, e.g. Nikola Jokic, Stephen Curry, Victor Wembanyama" autocomplete="off" />
+          <div class="row">
+            <input id="playerSearch" type="search" placeholder='Search "Michael Jordan 1995-96" or "Nikola Jokic 2025-26"' autocomplete="off" />
+            <select id="seasonSelect" aria-label="Season"></select>
           </div>
           <div id="searchResults"></div>
           <div class="filters" id="filters"></div>
         </div>
         <canvas id="pcaCanvas" width="800" height="420"></canvas>
-        <p class="hint">Hover a point for a tooltip. Click a player to open the archetype card. Filter chips isolate one discovered role.</p>
+        <p class="hint">The map shows the selected season so the canvas stays fast. Search covers every qualifying player-season.</p>
       </section>
 
       <section class="card" id="playerCard">
-        <h2>Player archetype card</h2>
-        <p class="meta">Search or click a player to see z-score bars versus the qualifying-player average and the five nearest statistical neighbors.</p>
+        <h2>Player-season card</h2>
+        <p class="meta">Search or click a point to see era-adjusted z-scores and Statistical Twins.</p>
       </section>
     </div>
 
@@ -307,14 +175,7 @@
       <div class="table-wrap">
         <table id="metricsTable">
           <thead>
-            <tr>
-              <th>Algorithm</th>
-              <th>K</th>
-              <th>Silhouette</th>
-              <th>Calinski-Harabasz</th>
-              <th>Davies-Bouldin</th>
-              <th>Min size</th>
-            </tr>
+            <tr><th>Algorithm</th><th>K</th><th>Silhouette</th><th>Calinski-Harabasz</th><th>Davies-Bouldin</th><th>Min size</th></tr>
           </thead>
           <tbody></tbody>
         </table>
@@ -324,25 +185,12 @@
     <section class="card section">
       <h2>Portfolio charts</h2>
       <div class="charts">
-        <figure>
-          <img src="figures/cluster_selection.png" alt="Silhouette scores and K-Means elbow curve for K equals 4 through 10" />
-          <figcaption>Cluster selection: silhouette scores and K-Means inertia.</figcaption>
-        </figure>
-        <figure>
-          <img src="figures/pca_archetypes.png" alt="Two-dimensional PCA scatter plot of player archetypes" />
-          <figcaption>2D PCA map of discovered archetypes.</figcaption>
-        </figure>
-        <figure>
-          <img src="figures/archetype_heatmap.png" alt="Z-score heatmap of archetype feature profiles" />
-          <figcaption>Centroid z-score heatmap across style features.</figcaption>
-        </figure>
-        <figure>
-          <img src="figures/position_vs_archetype.png" alt="Stacked bar chart of traditional positions versus ML archetypes" />
-          <figcaption>Traditional positions versus modern ML archetypes.</figcaption>
-        </figure>
+        <figure><img src="figures/cluster_selection.png" alt="Silhouette scores and K-Means elbow curve" /><figcaption>Cluster selection on era-adjusted features.</figcaption></figure>
+        <figure><img src="figures/pca_archetypes.png" alt="PCA scatter of 2025-26 player archetypes" /><figcaption>2025-26 PCA map using all-era archetype labels.</figcaption></figure>
+        <figure><img src="figures/archetype_heatmap.png" alt="Archetype z-score heatmap" /><figcaption>Era-adjusted centroid heatmap.</figcaption></figure>
+        <figure><img src="figures/position_vs_archetype.png" alt="Positions versus archetypes" /><figcaption>Traditional positions versus ML archetypes.</figcaption></figure>
       </div>
     </section>
-
     <footer id="footerNote"></footer>
   </div>
   <div id="tooltip"></div>
@@ -354,74 +202,73 @@
       document.body.innerHTML = "<p style='padding:24px;color:#fff'>Explorer data failed to load.</p>";
       throw new Error("EXPLORER_DATA missing");
     }
-
-    const players = data.players;
-    const byName = new Map(players.map(p => [p.name, p]));
-    const state = { selected: null, filter: "all", hover: null };
-
+    const players = data.players.map(row => Array.isArray(row) ? ({
+      id: row[0], n: row[1], s: row[2], t: row[3], p: row[4], a: row[5], gp: row[6],
+      mpg: row[7], ppg: row[8], rpg: row[9], apg: row[10], tr: row[11], c: row[12],
+      pca: [row[13], row[14]], f: row.slice(15, 30), z: row.slice(30, 45),
+      d: `${Math.max(1980, Math.floor(Number(row[2].slice(0,4)) / 10) * 10)}s`
+    }) : row);
+    const archetypeName = Object.fromEntries(data.archetypes.map(a => [a.cluster, a.name]));
+    const state = {
+      selected: null, twin: null, filter: "all", season: data.meta.season || "2025-26",
+      scope: "all", decade: null, includeSame: false
+    };
     const fold = (s) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
-
-    function colorFor(cluster) {
-      return COLORS[cluster % COLORS.length];
-    }
+    const colorFor = (cluster) => COLORS[cluster % COLORS.length];
+    const keyOf = (p) => `${p.id}||${p.s}`;
 
     function renderHero() {
-      const m = data.selected_model;
-      const meta = data.meta;
+      const m = data.selected_model, meta = data.meta;
       document.getElementById("heroStats").innerHTML = `
-        <div class="stat"><b>${meta.qualifying_players}</b><span>Qualifying rotation players</span></div>
-        <div class="stat"><b>${m.algorithm} · K=${m.k}</b><span>Selected clustering model</span></div>
-        <div class="stat"><b>${m.silhouette.toFixed(3)}</b><span>Silhouette score</span></div>
-        <div class="stat"><b>${(data.pca.cumulative_2d * 100).toFixed(1)}%</b><span>PCA 2D variance explained</span></div>
-      `;
+        <div class="stat"><b>${meta.qualifying_player_seasons || meta.qualifying_players}</b><span>Qualifying player-seasons</span></div>
+        <div class="stat"><b>${meta.season_start} – ${meta.season_end}</b><span>Season range</span></div>
+        <div class="stat"><b>${m.algorithm} · K=${m.k}</b><span>Selected model</span></div>
+        <div class="stat"><b>${m.silhouette.toFixed(3)}</b><span>Silhouette score</span></div>`;
       document.getElementById("modelBlurb").textContent =
-        `Selected ${m.algorithm} with K=${m.k}. Silhouette ${m.silhouette.toFixed(4)}, ` +
+        `Selected ${m.algorithm} with K=${m.k} on era-adjusted features. Silhouette ${m.silhouette.toFixed(4)}, ` +
         `Calinski-Harabasz ${m.calinski_harabasz.toFixed(2)}, Davies-Bouldin ${m.davies_bouldin.toFixed(4)}. ` +
-        `Filter: ${meta.filter}. Source: ${meta.source}, ${meta.season} ${meta.season_type}.`;
+        `Filter: ${meta.filter}.`;
       document.getElementById("footerNote").textContent =
-        `${meta.season} regular season · ${meta.raw_rows} raw rows · ${meta.unique_players} unique players after combining traded-player lines · ` +
-        `${meta.qualifying_players} kept with ${meta.filter}. Data: ${meta.source}.`;
+        `${meta.season_start} to ${meta.season_end} · ${meta.raw_rows} raw rows · ` +
+        `${meta.unique_player_seasons} unique player-seasons · ${meta.qualifying_player_seasons} kept with ${meta.filter}. ` +
+        `Era adjustment: within-season z-scores. Data: ${meta.source}.`;
+    }
+
+    function renderSeasonSelect() {
+      const sel = document.getElementById("seasonSelect");
+      sel.innerHTML = data.seasons.map(s => `<option value="${s}">${s}</option>`).join("");
+      sel.value = state.season;
+      sel.addEventListener("change", () => { state.season = sel.value; drawMap(); });
     }
 
     function renderFilters() {
       const wrap = document.getElementById("filters");
-      const chips = [`<button class="chip active" data-filter="all">All archetypes</button>`]
-        .concat(data.archetypes.map(a =>
-          `<button class="chip" data-filter="${a.cluster}"><span class="dot" style="background:${colorFor(a.cluster)}"></span>${a.name}</button>`
-        ));
-      wrap.innerHTML = chips.join("");
-      wrap.querySelectorAll(".chip").forEach(btn => {
-        btn.addEventListener("click", () => {
-          state.filter = btn.dataset.filter;
-          wrap.querySelectorAll(".chip").forEach(c => c.classList.toggle("active", c === btn));
-          drawMap();
-        });
-      });
+      wrap.innerHTML = [`<button class="chip active" data-filter="all">All archetypes</button>`]
+        .concat(data.archetypes.map(a => `<button class="chip" data-filter="${a.cluster}"><span class="dot" style="background:${colorFor(a.cluster)}"></span>${a.name}</button>`))
+        .join("");
+      wrap.querySelectorAll(".chip").forEach(btn => btn.addEventListener("click", () => {
+        state.filter = btn.dataset.filter;
+        wrap.querySelectorAll(".chip").forEach(c => c.classList.toggle("active", c === btn));
+        drawMap();
+      }));
     }
 
     function renderArchetypes() {
       document.getElementById("archetypeGrid").innerHTML = data.archetypes.map(a => `
         <article class="arch">
-          <h3><span class="dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${colorFor(a.cluster)};margin-right:6px;"></span>${a.name} · ${a.count}</h3>
+          <h3><span class="dot" style="background:${colorFor(a.cluster)}"></span>${a.name} · ${a.count}</h3>
           <p>${a.blurb}</p>
-          <p>Exemplars: ${a.exemplars.slice(0,3).map(e => e.player).join(", ")}</p>
-        </article>
-      `).join("");
+          <p>Exemplars: ${a.exemplars.slice(0,3).map(e => `${e.player}${e.season ? " " + e.season : ""}`).join(", ")}</p>
+        </article>`).join("");
     }
 
     function renderTable() {
-      const tbody = document.querySelector("#metricsTable tbody");
       const selected = data.selected_model;
-      tbody.innerHTML = data.evaluations.map(row => {
+      document.querySelector("#metricsTable tbody").innerHTML = data.evaluations.map(row => {
         const sel = row.algorithm === selected.algorithm && row.k === selected.k;
-        return `<tr class="${sel ? "selected" : ""}">
-          <td>${row.algorithm}${sel ? " ★" : ""}</td>
-          <td>${row.k}</td>
-          <td>${row.silhouette.toFixed(4)}</td>
-          <td>${row.calinski_harabasz.toFixed(2)}</td>
-          <td>${row.davies_bouldin.toFixed(4)}</td>
-          <td>${row.min_cluster_size}</td>
-        </tr>`;
+        return `<tr class="${sel ? "selected" : ""}"><td>${row.algorithm}${sel ? " ★" : ""}</td><td>${row.k}</td>
+          <td>${row.silhouette.toFixed(4)}</td><td>${row.calinski_harabasz.toFixed(2)}</td>
+          <td>${row.davies_bouldin.toFixed(4)}</td><td>${row.min_cluster_size}</td></tr>`;
       }).join("");
     }
 
@@ -432,70 +279,170 @@
       const color = z >= 0 ? "#3ee0ff" : "#ff7a59";
       return `<div class="bar-row"><span>${label}</span><div class="track"><div class="mid"></div><div class="fill" style="left:${left}%;width:${pct}%;background:${color}"></div></div><span>${z >= 0 ? "+" : ""}${z.toFixed(2)}</span></div>`;
     }
+    function miniBar(z) {
+      const clamped = Math.max(-2.5, Math.min(2.5, z));
+      const pct = (Math.abs(clamped) / 2.5) * 50;
+      const left = z >= 0 ? 50 : 50 - pct;
+      const color = z >= 0 ? "#3ee0ff" : "#ff7a59";
+      return `<div class="track" title="${z >= 0 ? "+" : ""}${z.toFixed(2)}"><div class="mid"></div><div class="fill" style="left:${left}%;width:${pct}%;background:${color}"></div></div>`;
+    }
+    function searchHits(query) {
+      const q = fold(query.trim());
+      if (!q) return [];
+      const scored = [];
+      for (const p of players) {
+        const name = fold(p.n);
+        const full = fold(`${p.n} ${p.s}`);
+        if (!(full.includes(q) || name.includes(q))) continue;
+        let score = Number(p.s.slice(0, 4)) / 10000;
+        if (full === q) score += 100;
+        if (name === q) score += 80;
+        if (full.startsWith(q) || name.startsWith(q)) score += 40;
+        if (q.includes(p.s)) score += 30;
+        scored.push({ p, score });
+      }
+      scored.sort((a, b) => b.score - a.score || b.p.s.localeCompare(a.p.s) || a.p.n.localeCompare(b.p.n));
+      return scored.slice(0, 12).map(item => item.p);
+    }
 
-    function renderPlayer(player) {
+    function cosine(a, b) {
+      let dot = 0, na = 0, nb = 0;
+      for (let i = 0; i < a.length; i++) { dot += a[i]*b[i]; na += a[i]*a[i]; nb += b[i]*b[i]; }
+      return dot / (Math.sqrt(na) * Math.sqrt(nb) || 1);
+    }
+    function euclidean(a, b) {
+      let s = 0;
+      for (let i = 0; i < a.length; i++) { const d = a[i]-b[i]; s += d*d; }
+      return Math.sqrt(s);
+    }
+    function similarityScore(cos, dist) {
+      const cosinePct = Math.max(0, Math.min(1, (cos + 1) / 2)) * 100;
+      const distancePct = 100 / (1 + Math.max(dist, 0));
+      return Math.round((0.7 * cosinePct + 0.3 * distancePct) * 10) / 10;
+    }
+
+    function findTwins(player) {
+      const scored = [];
+      for (const other of players) {
+        if (other === player) continue;
+        if (!state.includeSame && other.id === player.id) continue;
+        if (state.scope === "season" && other.s !== player.s) continue;
+        if (state.scope === "decade") {
+          const decade = state.decade || player.d;
+          if (other.d !== decade) continue;
+        }
+        const cos = cosine(player.z, other.z);
+        const dist = euclidean(player.z, other.z);
+        scored.push({ other, cos, dist, score: similarityScore(cos, dist) });
+      }
+      scored.sort((a, b) => b.score - a.score || b.cos - a.cos || a.dist - b.dist);
+      return scored.slice(0, 5);
+    }
+
+    function renderPlayer(player, twin) {
       state.selected = player;
-      const card = document.getElementById("playerCard");
+      state.twin = twin || null;
+      state.season = player.s;
+      document.getElementById("seasonSelect").value = player.s;
       const labels = data.feature_labels;
+      const twins = findTwins(player);
+      const compare = twin || (twins[0] && twins[0].other);
+      const card = document.getElementById("playerCard");
       card.innerHTML = `
         <div class="player-head">
           <div>
-            <h2>${player.name}</h2>
-            <div class="meta">${player.team} · ${player.pos || "N/A"} · Age ${player.age ?? "—"} · ${player.gp} GP · ${player.mpg.toFixed(1)} MPG${player.traded ? " · traded season line" : ""}</div>
+            <h2>${player.n}</h2>
+            <div class="meta">${player.s} · ${player.t} · ${player.p || "N/A"} · Age ${player.a ?? "—"} · ${player.gp} GP · ${player.mpg.toFixed(1)} MPG${player.tr ? " · traded season line" : ""}</div>
           </div>
-          <span class="pill" style="background:${colorFor(player.cluster)}">${player.archetype}</span>
+          <span class="pill" style="background:${colorFor(player.c)}">${archetypeName[player.c]}</span>
         </div>
         <div class="boxline">
           <div><b>${player.ppg.toFixed(1)}</b><span>PPG</span></div>
           <div><b>${player.rpg.toFixed(1)}</b><span>RPG</span></div>
           <div><b>${player.apg.toFixed(1)}</b><span>APG</span></div>
-          <div><b>${(player.features.TS_pct * 100).toFixed(1)}%</b><span>TS%</span></div>
+          <div><b>${(player.f[6] * 100).toFixed(1)}%</b><span>TS%</span></div>
         </div>
-        <h2>Z-score profile vs. qualifying average</h2>
-        <div class="bars">
-          ${data.features.map(f => barRow(labels[f], player.zscores[f])).join("")}
+        <h2>Era-adjusted z-scores vs. that season</h2>
+        <div class="bars">${data.features.map((f, i) => barRow(labels[f], player.z[i])).join("")}</div>
+        <h2 style="margin-top:14px;">Statistical Twins</h2>
+        <p class="hint"><a href="./twins.html" style="color:var(--cyan)">Open the dedicated Statistical Twins page</a> for top-10 search, season picking, and raw vs. era-adjusted matching.</p>
+        <div class="row" style="margin-bottom:8px;">
+          <button class="toggle ${state.scope==="all"?"active":""}" data-scope="all">All-Time</button>
+          <button class="toggle ${state.scope==="season"?"active":""}" data-scope="season">Same Season</button>
+          <button class="toggle ${state.scope==="decade"?"active":""}" data-scope="decade">Decade</button>
+          <label class="meta" for="decadeSelect">Era</label>
+          <select id="decadeSelect" aria-label="Decade filter">${data.decades.map(d => `<option value="${d}">${d}</option>`).join("")}</select>
+          <button class="toggle ${state.includeSame?"active":""}" id="sameToggle">${state.includeSame ? "Including own seasons" : "Excluding own seasons"}</button>
         </div>
-        <h2 style="margin-top:14px;">Top 5 most similar players</h2>
-        <div class="neighbors">
-          ${player.neighbors.map(n => `
-            <button class="neighbor" data-player="${n.player.replace(/"/g, "&quot;")}">
-              <span><b>${n.player}</b><small>${n.archetype}</small></span>
-              <span class="meta">d=${n.euclidean.toFixed(2)} · cos=${n.cosine.toFixed(2)}</span>
-            </button>
-          `).join("")}
+        <div class="twins">
+          ${twins.map(t => `
+            <button class="twin" data-key="${t.other.id}||${t.other.s}">
+              <span><b>${t.other.n}</b> · ${t.other.s}<small><span class="pill" style="background:${colorFor(t.other.c)}">${archetypeName[t.other.c]}</span> · ${t.other.t}</small></span>
+              <span class="score">${t.score.toFixed(1)}%</span>
+            </button>`).join("")}
         </div>
+        ${compare ? `
+          <h2 style="margin-top:14px;">Side-by-side vs ${compare.n} ${compare.s}</h2>
+          <p class="meta">${similarityScore(cosine(player.z, compare.z), euclidean(player.z, compare.z)).toFixed(1)}% similar · ${archetypeName[compare.c]}</p>
+          <div class="compare">
+            <div class="compare-row"><span></span><b>${player.n}</b><b>${compare.n}</b></div>
+            ${data.features.map((f, i) => `<div class="compare-row"><span>${labels[f]}</span><span>${player.f[i].toFixed(2)}</span><span>${compare.f[i].toFixed(2)}</span></div>`).join("")}
+          </div>
+          <h2 style="margin-top:14px;">Era-adjusted z-score bars</h2>
+          <div class="cmp-bars">
+            ${data.features.map((f, i) => `<div class="cmp-bar"><span>${labels[f]}</span>${miniBar(player.z[i])}${miniBar(compare.z[i])}</div>`).join("")}
+          </div>` : ""}
       `;
-      card.querySelectorAll(".neighbor").forEach(btn => {
-        btn.addEventListener("click", () => selectPlayer(btn.dataset.player));
+      card.querySelectorAll("[data-scope]").forEach(btn => btn.addEventListener("click", () => {
+        state.scope = btn.dataset.scope;
+        renderPlayer(player, null);
+      }));
+      const decadeSelect = card.querySelector("#decadeSelect");
+      decadeSelect.value = state.decade || player.d;
+      decadeSelect.addEventListener("change", () => {
+        state.decade = decadeSelect.value;
+        state.scope = "decade";
+        renderPlayer(player, null);
       });
+      card.querySelector("#sameToggle").addEventListener("click", () => {
+        state.includeSame = !state.includeSame;
+        renderPlayer(player, null);
+      });
+      card.querySelectorAll(".twin").forEach(btn => btn.addEventListener("click", () => {
+        const [id, season] = btn.dataset.key.split("||");
+        const next = players.find(p => p.id === id && p.s === season);
+        if (next) renderPlayer(player, next);
+      }));
       drawMap();
     }
 
-    function selectPlayer(name) {
-      const player = byName.get(name);
+    function selectPlayer(name, season, id) {
+      const player = (id && players.find(p => p.id === id && (!season || p.s === season)))
+        || players.find(p => p.n === name && (!season || p.s === season))
+        || players.find(p => fold(p.n) === fold(name) && (!season || p.s === season));
       if (!player) return;
-      document.getElementById("playerSearch").value = player.name;
+      document.getElementById("playerSearch").value = `${player.n} ${player.s}`;
       document.getElementById("searchResults").style.display = "none";
-      renderPlayer(player);
+      renderPlayer(player, null);
     }
 
     function setupSearch() {
       const input = document.getElementById("playerSearch");
       const box = document.getElementById("searchResults");
+      input.addEventListener("focus", () => input.select());
       input.addEventListener("input", () => {
         const q = fold(input.value.trim());
         if (!q) { box.style.display = "none"; box.innerHTML = ""; return; }
-        const hits = players.filter(p => fold(p.name).includes(q)).slice(0, 8);
-        box.innerHTML = hits.map(p => `<button type="button" data-player="${p.name.replace(/"/g, "&quot;")}">${p.name} · ${p.team} · ${p.archetype}</button>`).join("");
+        const hits = searchHits(input.value);
+        box.innerHTML = hits.map(p => `<button type="button" data-id="${p.id}" data-name="${p.n.replace(/"/g,"&quot;")}" data-season="${p.s}">${p.n} · ${p.s} · ${p.t} · ${archetypeName[p.c]}</button>`).join("");
         box.style.display = hits.length ? "block" : "none";
-        box.querySelectorAll("button").forEach(btn => btn.addEventListener("click", () => selectPlayer(btn.dataset.player)));
+        box.querySelectorAll("button").forEach(btn => btn.addEventListener("click", () => selectPlayer(btn.dataset.name, btn.dataset.season, btn.dataset.id)));
       });
       input.addEventListener("keydown", (ev) => {
-        if (ev.key === "Enter") {
-          const q = fold(input.value.trim());
-          const hit = players.find(p => fold(p.name).includes(q));
-          if (hit) selectPlayer(hit.name);
-        }
+        if (ev.key !== "Enter") return;
+        const q = fold(input.value.trim());
+        const hit = searchHits(input.value)[0];
+        if (hit) selectPlayer(hit.n, hit.s, hit.id);
       });
     }
 
@@ -503,6 +450,14 @@
     const ctx = canvas.getContext("2d");
     const tooltip = document.getElementById("tooltip");
 
+    function seasonPlayers() {
+      return players.filter(p => p.s === state.season);
+    }
+    function visiblePlayers() {
+      const base = seasonPlayers();
+      if (state.filter === "all") return base;
+      return base.filter(p => String(p.c) === String(state.filter));
+    }
     function resizeCanvas() {
       const rect = canvas.getBoundingClientRect();
       const dpr = window.devicePixelRatio || 1;
@@ -511,10 +466,8 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       drawMap();
     }
-
-    function project(player, width, height) {
-      const xs = players.map(p => p.pca[0]);
-      const ys = players.map(p => p.pca[1]);
+    function project(player, width, height, pool) {
+      const xs = pool.map(p => p.pca[0]), ys = pool.map(p => p.pca[1]);
       const minX = Math.min(...xs), maxX = Math.max(...xs);
       const minY = Math.min(...ys), maxY = Math.max(...ys);
       const pad = 28;
@@ -522,93 +475,70 @@
       const y = height - pad - ((player.pca[1] - minY) / (maxY - minY || 1)) * (height - pad * 2);
       return [x, y];
     }
-
-    function visiblePlayers() {
-      if (state.filter === "all") return players;
-      return players.filter(p => String(p.cluster) === String(state.filter));
-    }
-
     function drawMap() {
       const rect = canvas.getBoundingClientRect();
-      const width = rect.width;
-      const height = rect.height;
+      const width = rect.width, height = rect.height;
+      const pool = seasonPlayers();
       ctx.clearRect(0, 0, width, height);
       ctx.fillStyle = "#0a1220";
       ctx.fillRect(0, 0, width, height);
       ctx.strokeStyle = "#243049";
-      ctx.lineWidth = 1;
       for (let i = 1; i < 5; i++) {
-        ctx.beginPath();
-        ctx.moveTo((width / 5) * i, 0);
-        ctx.lineTo((width / 5) * i, height);
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.moveTo(0, (height / 5) * i);
-        ctx.lineTo(width, (height / 5) * i);
-        ctx.stroke();
+        ctx.beginPath(); ctx.moveTo((width/5)*i, 0); ctx.lineTo((width/5)*i, height); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(0, (height/5)*i); ctx.lineTo(width, (height/5)*i); ctx.stroke();
       }
-      const shown = new Set(visiblePlayers().map(p => p.name));
-      players.forEach(p => {
-        const [x, y] = project(p, width, height);
-        const active = shown.has(p.name);
+      const shown = new Set(visiblePlayers().map(keyOf));
+      pool.forEach(p => {
+        const [x, y] = project(p, width, height, pool);
         ctx.beginPath();
-        ctx.fillStyle = active ? colorFor(p.cluster) : "rgba(147,164,195,0.18)";
-        ctx.arc(x, y, state.selected && state.selected.name === p.name ? 7 : 4.2, 0, Math.PI * 2);
+        ctx.fillStyle = shown.has(keyOf(p)) ? colorFor(p.c) : "rgba(147,164,195,0.18)";
+        ctx.arc(x, y, state.selected && keyOf(state.selected) === keyOf(p) ? 7 : 4.2, 0, Math.PI * 2);
         ctx.fill();
-        if (state.selected && state.selected.name === p.name) {
-          ctx.strokeStyle = "#ffffff";
-          ctx.lineWidth = 1.5;
-          ctx.stroke();
+        if (state.selected && keyOf(state.selected) === keyOf(p)) {
+          ctx.strokeStyle = "#fff"; ctx.lineWidth = 1.5; ctx.stroke();
         }
       });
       ctx.fillStyle = "#93a4c3";
       ctx.font = "12px Segoe UI, sans-serif";
-      ctx.fillText("PC1 →", width - 52, height - 8);
-      ctx.save();
-      ctx.translate(12, 48);
-      ctx.rotate(-Math.PI / 2);
-      ctx.fillText("PC2 →", 0, 0);
-      ctx.restore();
+      ctx.fillText(`${state.season} · PC1 →`, width - 120, height - 8);
     }
-
     function nearestAt(mx, my) {
       const rect = canvas.getBoundingClientRect();
-      let best = null;
-      let bestD = 14;
+      const pool = seasonPlayers();
+      let best = null, bestD = 14;
       visiblePlayers().forEach(p => {
-        const [x, y] = project(p, rect.width, rect.height);
+        const [x, y] = project(p, rect.width, rect.height, pool);
         const d = Math.hypot(mx - x, my - y);
         if (d < bestD) { bestD = d; best = p; }
       });
       return best;
     }
-
     canvas.addEventListener("mousemove", (ev) => {
       const rect = canvas.getBoundingClientRect();
       const hit = nearestAt(ev.clientX - rect.left, ev.clientY - rect.top);
-      state.hover = hit;
       if (!hit) { tooltip.style.display = "none"; return; }
       tooltip.style.display = "block";
       tooltip.style.left = `${ev.clientX + 12}px`;
       tooltip.style.top = `${ev.clientY + 12}px`;
-      tooltip.innerHTML = `<b>${hit.name}</b><br>${hit.team} · ${hit.archetype}<br>${hit.ppg.toFixed(1)} PPG · ${hit.apg.toFixed(1)} APG`;
+      tooltip.innerHTML = `<b>${hit.n}</b><br>${hit.s} · ${hit.t} · ${archetypeName[hit.c]}<br>${hit.ppg.toFixed(1)} PPG · ${hit.apg.toFixed(1)} APG`;
     });
     canvas.addEventListener("mouseleave", () => { tooltip.style.display = "none"; });
     canvas.addEventListener("click", (ev) => {
       const rect = canvas.getBoundingClientRect();
       const hit = nearestAt(ev.clientX - rect.left, ev.clientY - rect.top);
-      if (hit) selectPlayer(hit.name);
+      if (hit) selectPlayer(hit.n, hit.s, hit.id);
     });
 
     renderHero();
+    renderSeasonSelect();
     renderFilters();
     renderArchetypes();
     renderTable();
     setupSearch();
     window.addEventListener("resize", resizeCanvas);
     resizeCanvas();
-    const starter = byName.get("Nikola Jokić") || players[0];
-    selectPlayer(starter.name);
+    const starter = players.find(p => p.n === "Nikola Jokić" && p.s === "2025-26") || players[players.length - 1];
+    selectPlayer(starter.n, starter.s, starter.id);
   </script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-"""Per-36 and rate features that describe playing style rather than volume."""
+"""Per-36 / rate features plus within-season era adjustment."""
 
 from __future__ import annotations
 
@@ -52,7 +52,6 @@ def engineer_features(players: pd.DataFrame) -> pd.DataFrame:
 
     tov = pd.to_numeric(frame["TOV"], errors="coerce")
     ast = pd.to_numeric(frame["AST"], errors="coerce")
-    # Zero-turnover seasons are rare among rotation players; treat AST/TOV as AST.
     frame["AST_to_TOV"] = np.where(tov > 0, ast / tov, ast)
 
     frame["MPG"] = pd.to_numeric(frame["MIN"], errors="coerce") / pd.to_numeric(
@@ -75,6 +74,22 @@ def engineer_features(players: pd.DataFrame) -> pd.DataFrame:
     if np.isinf(feature_block.to_numpy(dtype=float)).any():
         raise ValueError("Feature engineering produced infinite values.")
     return frame
+
+
+def era_adjust_features(frame: pd.DataFrame) -> tuple[pd.DataFrame, np.ndarray]:
+    """Z-score each feature within its season's qualifying-player distribution."""
+    if "SEASON" not in frame.columns:
+        raise ValueError("Era adjustment requires a SEASON column.")
+    adjusted = frame.copy()
+    z_cols = [f"Z_{col}" for col in FEATURE_COLUMNS]
+    for col in FEATURE_COLUMNS:
+        adjusted[f"Z_{col}"] = adjusted.groupby("SEASON")[col].transform(
+            lambda s: (s - s.mean()) / (s.std(ddof=0) if s.std(ddof=0) > 0 else 1.0)
+        )
+    matrix = adjusted[z_cols].to_numpy(dtype=float)
+    if not np.isfinite(matrix).all():
+        raise ValueError("Era-adjusted features contain NaN or inf values.")
+    return adjusted, matrix
 
 
 def build_scaler_pipeline() -> Pipeline:

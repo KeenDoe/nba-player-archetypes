@@ -361,6 +361,21 @@ def _profile_scores(centroid: pd.Series) -> dict[str, float]:
             - 1.1 * z["PTS_per36"]
             - 0.8 * z["FGA_per36"]
         ),
+        "Low-Usage Role Players": (
+            -1.0 * z["PTS_per36"]
+            - 0.8 * z["FGA_per36"]
+            - 0.7 * z["AST_per36"]
+            - 0.4 * z["TS_pct"]
+            + 0.2 * z["PF_per36"]
+        ),
+        "Scoring Bigs": (
+            1.1 * z["PTS_per36"]
+            + 1.0 * z["FTA_per36"]
+            + 0.9 * z["DREB_per36"]
+            + 0.6 * z["OREB_per36"]
+            - 0.8 * z["three_point_rate"]
+            - 0.3 * z["AST_per36"]
+        ),
         "Rim-Protecting Bigs": (
             1.3 * z["BLK_per36"]
             + 1.2 * z["OREB_per36"]
@@ -401,6 +416,8 @@ def name_archetypes(centroids: pd.DataFrame) -> dict[int, dict[str, Any]]:
         "Secondary Playmakers": "Connectors and table-setters with strong assist rates and only average scoring load.",
         "Floor Spacers": "Off-ball shooters with high three-point rates, modest free-throw volume, and below-average creation.",
         "Defensive Specialists": "Low-usage defenders whose steal rates and physicality outrun their scoring.",
+        "Low-Usage Role Players": "Below-average usage wings and forwards whose scoring, creation, and efficiency sit under the season mean.",
+        "Scoring Bigs": "Frontcourt scorers who rebound, draw fouls, and finish inside more than they space the floor.",
         "Rim-Protecting Bigs": "Interior bigs who finish at the rim, crash the offensive glass, and protect the paint.",
         "Two-Way Frontcourt": "Versatile bigs and forwards who rebound, protect the rim, and score at a near-average clip.",
         "Stretch Forwards": "Frontcourt spacers who take threes without abandoning the glass.",
@@ -470,6 +487,7 @@ def exemplar_players(
             chosen.append(
                 {
                     "player": names[player_i],
+                    "season": str(frame.iloc[player_i].get("SEASON", "")),
                     "distance_to_centroid": float(dist[rank]),
                     "minutes": float(minutes[player_i]),
                     "team": str(frame.iloc[player_i]["TEAM_ABBREVIATION"]),

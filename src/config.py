@@ -4,23 +4,27 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = ROOT / "data"
+SEASON_CACHE_DIR = DATA_DIR / "seasons"
 REPORTS_DIR = ROOT / "reports"
 FIGURES_DIR = REPORTS_DIR / "figures"
 DOCS_DIR = ROOT / "docs"
 DOCS_FIGURES_DIR = DOCS_DIR / "figures"
 
+# Full 3-point era: 3PA plus STL/BLK/TOV are available on Basketball-Reference
+# season totals starting in 1979-80.
+FIRST_BR_YEAR = 1980  # 1979-80
+LAST_BR_YEAR = 2026  # 2025-26
 SEASON = "2025-26"
-SEASON_BR_YEAR = 2026  # Basketball-Reference uses the season ending year
 SEASON_TYPE = "Regular Season"
 
-# Qualifying rotation-player cutoff (documented in README).
+# Qualifying rotation player-season cutoff.
 MIN_GAMES = 25
 MIN_MPG = 15.0
 
 RANDOM_SEED = 42
 K_RANGE = range(4, 11)
-KMEANS_N_INIT = 25
-GMM_N_INIT = 8
+KMEANS_N_INIT = 15
+GMM_N_INIT = 4
 
 FEATURE_COLUMNS = [
     "PTS_per36",
@@ -58,10 +62,7 @@ FEATURE_LABELS = {
     "PF_per36": "PF / 36",
 }
 
-RAW_TOTALS_CSV = DATA_DIR / "nba_2025_26_player_totals_raw.csv"
 RAW_META_JSON = DATA_DIR / "fetch_meta.json"
-BR_TOTALS_URL = "https://www.basketball-reference.com/leagues/NBA_2026_totals.html"
-
 COMBINED_TEAM_CODES = {"TOT", "2TM", "3TM", "4TM", "5TM"}
 
 REQUEST_HEADERS = {
@@ -74,14 +75,26 @@ REQUEST_HEADERS = {
     "Accept-Language": "en-US,en;q=0.9",
 }
 
-NBA_API_HEADERS = {
-    "Host": "stats.nba.com",
-    "User-Agent": REQUEST_HEADERS["User-Agent"],
-    "Accept": "application/json, text/plain, */*",
-    "Accept-Language": "en-US,en;q=0.9",
-    "Referer": "https://www.nba.com/",
-    "Origin": "https://www.nba.com",
-    "x-nba-stats-origin": "stats",
-    "x-nba-stats-token": "true",
-    "Connection": "keep-alive",
-}
+FETCH_DELAY_SECONDS = 3.2
+
+
+def season_label(br_year: int) -> str:
+    """Convert a Basketball-Reference ending year to a season label."""
+    return f"{br_year - 1}-{str(br_year)[-2:]}"
+
+
+def season_years() -> list[int]:
+    return list(range(FIRST_BR_YEAR, LAST_BR_YEAR + 1))
+
+
+def br_totals_url(br_year: int) -> str:
+    return f"https://www.basketball-reference.com/leagues/NBA_{br_year}_totals.html"
+
+
+def decade_label(season: str) -> str:
+    start = int(season[:4])
+    # 1979-80 is the opening season of the 3-point era and is grouped with the 1980s.
+    if start < 1980:
+        return "1980s"
+    decade = (start // 10) * 10
+    return f"{decade}s"

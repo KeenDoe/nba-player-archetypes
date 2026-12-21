@@ -117,7 +117,7 @@ def plot_cluster_selection(evaluations: list[dict], path: Path) -> None:
     ax.legend(frameon=True)
 
     fig.suptitle(
-        "NBA Player Archetypes · Cluster Selection (K = 4–10)",
+        "NBA Player Archetypes · Era-Adjusted Cluster Selection (K = 4–10)",
         fontsize=16,
         color=TEXT,
         y=1.02,
@@ -186,7 +186,7 @@ def plot_pca_archetypes(
 
     ax.set_xlabel(f"PC1 ({explained[0] * 100:.1f}% variance)")
     ax.set_ylabel(f"PC2 ({explained[1] * 100:.1f}% variance)")
-    ax.set_title("PCA map of 2025-26 rotation-player archetypes")
+    ax.set_title("PCA map of 2025-26 rotation players (era-adjusted archetypes)")
     ax.grid(True, linestyle="--", linewidth=0.55)
     legend = ax.legend(
         loc="upper left",
@@ -224,7 +224,7 @@ def plot_archetype_heatmap(
     ax.set_xticklabels([FEATURE_LABELS[c] for c in FEATURE_COLUMNS], rotation=40, ha="right")
     ax.set_yticks(range(len(data.index)))
     ax.set_yticklabels(list(data.index))
-    ax.set_title("Archetype z-score profiles (standardized feature centroids)")
+    ax.set_title("Archetype era-adjusted z-score profiles (1979-80 to 2025-26)")
 
     for i in range(data.shape[0]):
         for j in range(data.shape[1]):
@@ -245,7 +245,7 @@ def plot_archetype_heatmap(
     cbar.ax.yaxis.set_tick_params(color=MUTED)
     cbar.outline.set_edgecolor(GRID)
     plt.setp(cbar.ax.get_yticklabels(), color=MUTED)
-    cbar.set_label("Z-score vs. qualifying-player mean", color=TEXT)
+    cbar.set_label("Mean era-adjusted z-score", color=TEXT)
     fig.tight_layout()
     path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(path, dpi=180, bbox_inches="tight")
@@ -308,8 +308,8 @@ def plot_position_vs_archetype(
 
     ax.set_xticks(x)
     ax.set_xticklabels(list(table.index), rotation=18, ha="right")
-    ax.set_ylabel("Qualifying players")
-    ax.set_title("Traditional positions vs. discovered ML archetypes")
+    ax.set_ylabel("Qualifying player-seasons")
+    ax.set_title("Traditional positions vs. ML archetypes, 1979-80 to 2025-26")
     ax.legend(title="Listed position", ncol=5, loc="upper right", frameon=True)
     ax.grid(True, axis="y", linestyle="--", linewidth=0.55)
     fig.tight_layout()
