@@ -1,0 +1,5289 @@
+{
+  "dataset": {
+    "season": "2025-26",
+    "season_type": "Regular Season",
+    "source": "Basketball-Reference",
+    "source_url": "https://www.basketball-reference.com/leagues/NBA_2026_totals.html",
+    "raw_rows": 733,
+    "unique_players": 582,
+    "qualifying_players": 339,
+    "min_games": 25,
+    "min_mpg": 15.0,
+    "filter": "GP >= 25 and MPG >= 15.0",
+    "traded_players_qualifying": 45
+  },
+  "features": [
+    "PTS_per36",
+    "FGA_per36",
+    "FG3A_per36",
+    "three_point_rate",
+    "FTA_per36",
+    "FT_rate",
+    "TS_pct",
+    "AST_per36",
+    "TOV_per36",
+    "AST_to_TOV",
+    "OREB_per36",
+    "DREB_per36",
+    "STL_per36",
+    "BLK_per36",
+    "PF_per36"
+  ],
+  "scaler": {
+    "mean": {
+      "PTS_per36": 17.051105886356527,
+      "FGA_per36": 13.152392208297462,
+      "FG3A_per36": 5.5636939322701995,
+      "three_point_rate": 0.42475723269836385,
+      "FTA_per36": 3.4189635216188923,
+      "FT_rate": 0.25585555357960166,
+      "TS_pct": 0.582044949780599,
+      "AST_per36": 3.9683518706769156,
+      "TOV_per36": 2.050815714683309,
+      "AST_to_TOV": 1.9692460715028228,
+      "OREB_per36": 1.703349971445288,
+      "DREB_per36": 4.785286394968616,
+      "STL_per36": 1.2647217770461807,
+      "BLK_per36": 0.7108290412735337,
+      "PF_per36": 2.9613500577729206
+    },
+    "scale": {
+      "PTS_per36": 5.093560525909143,
+      "FGA_per36": 3.5670367907455294,
+      "FG3A_per36": 2.672104508813184,
+      "three_point_rate": 0.2014157371516727,
+      "FTA_per36": 1.9803107979082832,
+      "FT_rate": 0.11585352002541542,
+      "TS_pct": 0.050528293184581026,
+      "AST_per36": 2.001766683656924,
+      "TOV_per36": 0.7693861780635756,
+      "AST_to_TOV": 0.7391329824973656,
+      "OREB_per36": 1.263519242517511,
+      "DREB_per36": 1.814577223100842,
+      "STL_per36": 0.4707942552805922,
+      "BLK_per36": 0.5798289855410028,
+      "PF_per36": 0.7730180995220288
+    }
+  },
+  "evaluations": [
+    {
+      "algorithm": "kmeans",
+      "k": 4,
+      "silhouette": 0.1560867699591748,
+      "calinski_harabasz": 74.2173666988409,
+      "davies_bouldin": 1.8294396812818374,
+      "n_clusters_found": 4,
+      "min_cluster_size": 47,
+      "max_cluster_size": 147,
+      "inertia": 3054.7271313156525,
+      "n_iter": 10
+    },
+    {
+      "algorithm": "kmeans",
+      "k": 5,
+      "silhouette": 0.13127385038104036,
+      "calinski_harabasz": 65.6654352065649,
+      "davies_bouldin": 1.8572382042694038,
+      "n_clusters_found": 5,
+      "min_cluster_size": 43,
+      "max_cluster_size": 87,
+      "inertia": 2846.487186606037,
+      "n_iter": 21
+    },
+    {
+      "algorithm": "kmeans",
+      "k": 6,
+      "silhouette": 0.1363365002237384,
+      "calinski_harabasz": 60.584160546016165,
+      "davies_bouldin": 1.724025932337345,
+      "n_clusters_found": 6,
+      "min_cluster_size": 42,
+      "max_cluster_size": 75,
+      "inertia": 2662.760822936516,
+      "n_iter": 18
+    },
+    {
+      "algorithm": "kmeans",
+      "k": 7,
+      "silhouette": 0.1393462175015066,
+      "calinski_harabasz": 55.329711637337816,
+      "davies_bouldin": 1.7093231800155368,
+      "n_clusters_found": 7,
+      "min_cluster_size": 23,
+      "max_cluster_size": 71,
+      "inertia": 2542.5832090068643,
+      "n_iter": 12
+    },
+    {
+      "algorithm": "kmeans",
+      "k": 8,
+      "silhouette": 0.13403255562151117,
+      "calinski_harabasz": 51.3860421909258,
+      "davies_bouldin": 1.7824023183634394,
+      "n_clusters_found": 8,
+      "min_cluster_size": 20,
+      "max_cluster_size": 74,
+      "inertia": 2436.845818182852,
+      "n_iter": 14
+    },
+    {
+      "algorithm": "kmeans",
+      "k": 9,
+      "silhouette": 0.12517232960997823,
+      "calinski_harabasz": 47.90647879613215,
+      "davies_bouldin": 1.7144390388747999,
+      "n_clusters_found": 9,
+      "min_cluster_size": 9,
+      "max_cluster_size": 61,
+      "inertia": 2352.6753504883795,
+      "n_iter": 18
+    },
+    {
+      "algorithm": "kmeans",
+      "k": 10,
+      "silhouette": 0.12812770614867308,
+      "calinski_harabasz": 45.35811246756106,
+      "davies_bouldin": 1.660537823439268,
+      "n_clusters_found": 10,
+      "min_cluster_size": 16,
+      "max_cluster_size": 55,
+      "inertia": 2269.2794070403725,
+      "n_iter": 16
+    },
+    {
+      "algorithm": "agglomerative",
+      "k": 4,
+      "silhouette": 0.12344939635981887,
+      "calinski_harabasz": 64.60266969566612,
+      "davies_bouldin": 2.12868025708189,
+      "n_clusters_found": 4,
+      "min_cluster_size": 45,
+      "max_cluster_size": 132
+    },
+    {
+      "algorithm": "agglomerative",
+      "k": 5,
+      "silhouette": 0.1168290536484587,
+      "calinski_harabasz": 57.050209291178845,
+      "davies_bouldin": 1.9198407517312408,
+      "n_clusters_found": 5,
+      "min_cluster_size": 44,
+      "max_cluster_size": 132
+    },
+    {
+      "algorithm": "agglomerative",
+      "k": 6,
+      "silhouette": 0.11127816090107734,
+      "calinski_harabasz": 52.820212016590865,
+      "davies_bouldin": 1.881154268492206,
+      "n_clusters_found": 6,
+      "min_cluster_size": 44,
+      "max_cluster_size": 72
+    },
+    {
+      "algorithm": "agglomerative",
+      "k": 7,
+      "silhouette": 0.09948530890085219,
+      "calinski_harabasz": 48.33466814946267,
+      "davies_bouldin": 1.8649530913528864,
+      "n_clusters_found": 7,
+      "min_cluster_size": 20,
+      "max_cluster_size": 72
+    },
+    {
+      "algorithm": "agglomerative",
+      "k": 8,
+      "silhouette": 0.10066041116577909,
+      "calinski_harabasz": 44.503700186774054,
+      "davies_bouldin": 1.818276368728545,
+      "n_clusters_found": 8,
+      "min_cluster_size": 13,
+      "max_cluster_size": 60
+    },
+    {
+      "algorithm": "agglomerative",
+      "k": 9,
+      "silhouette": 0.10176670618386599,
+      "calinski_harabasz": 41.5495616072972,
+      "davies_bouldin": 1.784462763868807,
+      "n_clusters_found": 9,
+      "min_cluster_size": 10,
+      "max_cluster_size": 60
+    },
+    {
+      "algorithm": "agglomerative",
+      "k": 10,
+      "silhouette": 0.09711851298889129,
+      "calinski_harabasz": 39.3210159762872,
+      "davies_bouldin": 1.8709411678336487,
+      "n_clusters_found": 10,
+      "min_cluster_size": 10,
+      "max_cluster_size": 60
+    },
+    {
+      "algorithm": "gmm",
+      "k": 4,
+      "silhouette": 0.08949870118255823,
+      "calinski_harabasz": 58.87398196610261,
+      "davies_bouldin": 2.3166535390285485,
+      "n_clusters_found": 4,
+      "min_cluster_size": 45,
+      "max_cluster_size": 113,
+      "bic": 7976.8295600333595,
+      "aic": 5899.311501725775,
+      "converged": true
+    },
+    {
+      "algorithm": "gmm",
+      "k": 5,
+      "silhouette": 0.08583802611198794,
+      "calinski_harabasz": 50.8454116989863,
+      "davies_bouldin": 2.2823948015267788,
+      "n_clusters_found": 5,
+      "min_cluster_size": 34,
+      "max_cluster_size": 93,
+      "bic": 8356.525660368457,
+      "aic": 5758.671587457131,
+      "converged": true
+    },
+    {
+      "algorithm": "gmm",
+      "k": 6,
+      "silhouette": 0.07526507292511646,
+      "calinski_harabasz": 47.072217895363714,
+      "davies_bouldin": 2.2321306346291174,
+      "n_clusters_found": 6,
+      "min_cluster_size": 33,
+      "max_cluster_size": 80,
+      "bic": 8562.095740440724,
+      "aic": 5443.905652925656,
+      "converged": true
+    },
+    {
+      "algorithm": "gmm",
+      "k": 7,
+      "silhouette": 0.10660443247577676,
+      "calinski_harabasz": 47.12279644967395,
+      "davies_bouldin": 2.13273111650175,
+      "n_clusters_found": 7,
+      "min_cluster_size": 20,
+      "max_cluster_size": 89,
+      "bic": 9256.936945859286,
+      "aic": 5618.410843740478,
+      "converged": true
+    },
+    {
+      "algorithm": "gmm",
+      "k": 8,
+      "silhouette": 0.08807316927038145,
+      "calinski_harabasz": 42.35607143049291,
+      "davies_bouldin": 2.207423654189407,
+      "n_clusters_found": 8,
+      "min_cluster_size": 10,
+      "max_cluster_size": 75,
+      "bic": 9505.620905420266,
+      "aic": 5346.758788697716,
+      "converged": true
+    },
+    {
+      "algorithm": "gmm",
+      "k": 9,
+      "silhouette": 0.10505587405307473,
+      "calinski_harabasz": 40.28420524660071,
+      "davies_bouldin": 1.9442778386727413,
+      "n_clusters_found": 9,
+      "min_cluster_size": 6,
+      "max_cluster_size": 69,
+      "bic": 9328.088767541773,
+      "aic": 4648.890636215483,
+      "converged": true
+    },
+    {
+      "algorithm": "gmm",
+      "k": 10,
+      "silhouette": 0.091163426909372,
+      "calinski_harabasz": 37.43897935013082,
+      "davies_bouldin": 1.8274588032867256,
+      "n_clusters_found": 10,
+      "min_cluster_size": 1,
+      "max_cluster_size": 73,
+      "bic": 10662.78863929485,
+      "aic": 5463.254493364819,
+      "converged": true
+    }
+  ],
+  "selected_model": {
+    "algorithm": "kmeans",
+    "k": 7,
+    "silhouette": 0.1393462175015066,
+    "calinski_harabasz": 55.329711637337816,
+    "davies_bouldin": 1.7093231800155368,
+    "n_clusters_found": 7,
+    "min_cluster_size": 23,
+    "max_cluster_size": 71,
+    "inertia": 2542.5832090068643,
+    "n_iter": 12,
+    "selection_score": 0.10209893571041642,
+    "selection_rule": "Maximize a composite of silhouette, Calinski-Harabasz, and Davies-Bouldin, with a preference for K=6–8 and a penalty for clusters smaller than 8 players."
+  },
+  "competing_best_by_algorithm": {
+    "kmeans": {
+      "k": 4,
+      "silhouette": 0.1560867699591748,
+      "calinski_harabasz": 74.2173666988409,
+      "davies_bouldin": 1.8294396812818374,
+      "inertia": 3054.7271313156525
+    },
+    "agglomerative": {
+      "k": 4,
+      "silhouette": 0.12344939635981887,
+      "calinski_harabasz": 64.60266969566612,
+      "davies_bouldin": 2.12868025708189,
+      "inertia": null
+    },
+    "gmm": {
+      "k": 7,
+      "silhouette": 0.10660443247577676,
+      "calinski_harabasz": 47.12279644967395,
+      "davies_bouldin": 2.13273111650175,
+      "inertia": null
+    }
+  },
+  "archetypes": {
+    "5": {
+      "name": "Rim-Protecting Bigs",
+      "blurb": "Interior bigs who finish at the rim, crash the offensive glass, and protect the paint.",
+      "match_score": 9.025650960852788,
+      "count": 33,
+      "exemplars": [
+        {
+          "player": "Rudy Gobert",
+          "distance_to_centroid": 2.626673727990772,
+          "minutes": 2380.0,
+          "team": "MIN",
+          "pos": "C"
+        },
+        {
+          "player": "Deandre Ayton",
+          "distance_to_centroid": 2.7801213439801176,
+          "minutes": 1958.0,
+          "team": "LAL",
+          "pos": "C"
+        },
+        {
+          "player": "Neemias Queta",
+          "distance_to_centroid": 1.0645962685696948,
+          "minutes": 1926.0,
+          "team": "BOS",
+          "pos": "C"
+        },
+        {
+          "player": "Nic Claxton",
+          "distance_to_centroid": 2.947735779790273,
+          "minutes": 1920.0,
+          "team": "BRK",
+          "pos": "C"
+        },
+        {
+          "player": "Moussa Diabaté",
+          "distance_to_centroid": 1.7301538704684107,
+          "minutes": 1899.0,
+          "team": "CHO",
+          "pos": "C"
+        }
+      ],
+      "centroid_zscores": {
+        "PTS_per36": -0.5318469341755575,
+        "FGA_per36": -1.0613626535892389,
+        "FG3A_per36": -1.838450492828869,
+        "three_point_rate": -1.8064007654447392,
+        "FTA_per36": 0.11325941520117618,
+        "FT_rate": 1.2015936240843714,
+        "TS_pct": 1.448713399889345,
+        "AST_per36": -0.7230685407619255,
+        "TOV_per36": -0.39381676005100974,
+        "AST_to_TOV": -0.6269912687775085,
+        "OREB_per36": 2.290485036475156,
+        "DREB_per36": 1.221345299341952,
+        "STL_per36": -0.391245943682824,
+        "BLK_per36": 1.560954971829254,
+        "PF_per36": 1.0605583166080659
+      }
+    },
+    "6": {
+      "name": "Primary Shot Creators",
+      "blurb": "High-usage engines who create shots, draw fouls, and live with the ball.",
+      "match_score": 8.418374797799117,
+      "count": 23,
+      "exemplars": [
+        {
+          "player": "Julius Randle",
+          "distance_to_centroid": 1.8101491360740423,
+          "minutes": 2610.0,
+          "team": "MIN",
+          "pos": "PF"
+        },
+        {
+          "player": "Jalen Johnson",
+          "distance_to_centroid": 2.70541971360352,
+          "minutes": 2532.0,
+          "team": "ATL",
+          "pos": "SF"
+        },
+        {
+          "player": "Paolo Banchero",
+          "distance_to_centroid": 2.2094589233258244,
+          "minutes": 2502.0,
+          "team": "ORL",
+          "pos": "PF"
+        },
+        {
+          "player": "Jaylen Brown",
+          "distance_to_centroid": 2.4804283635503293,
+          "minutes": 2443.0,
+          "team": "BOS",
+          "pos": "SF"
+        },
+        {
+          "player": "James Harden",
+          "distance_to_centroid": 2.4568283220411886,
+          "minutes": 2438.0,
+          "team": "LAC/CLE",
+          "pos": "PG"
+        }
+      ],
+      "centroid_zscores": {
+        "PTS_per36": 1.7609049431972472,
+        "FGA_per36": 1.344747173230722,
+        "FG3A_per36": -0.17598945049682604,
+        "three_point_rate": -0.7044727752452716,
+        "FTA_per36": 2.3021561563149815,
+        "FT_rate": 1.6477527437365742,
+        "TS_pct": 0.45222061769831223,
+        "AST_per36": 1.498651792550391,
+        "TOV_per36": 1.7079794355699516,
+        "AST_to_TOV": 0.1543862763388531,
+        "OREB_per36": -0.11642216634632374,
+        "DREB_per36": 0.7221435560784998,
+        "STL_per36": -0.08900120276862955,
+        "BLK_per36": 0.04423799644046751,
+        "PF_per36": -0.5147413669410988
+      }
+    },
+    "4": {
+      "name": "High-Volume Scorers",
+      "blurb": "Shot-heavy perimeter scorers who generate points more than they run the offense.",
+      "match_score": 3.817146791927229,
+      "count": 47,
+      "exemplars": [
+        {
+          "player": "Kevin Durant",
+          "distance_to_centroid": 2.525770561946613,
+          "minutes": 2840.0,
+          "team": "HOU",
+          "pos": "SF"
+        },
+        {
+          "player": "Desmond Bane",
+          "distance_to_centroid": 1.8833851203385432,
+          "minutes": 2756.0,
+          "team": "ORL",
+          "pos": "SG"
+        },
+        {
+          "player": "Tyrese Maxey",
+          "distance_to_centroid": 2.4606906667000326,
+          "minutes": 2661.0,
+          "team": "PHI",
+          "pos": "PG"
+        },
+        {
+          "player": "Brandon Ingram",
+          "distance_to_centroid": 1.9745825058823525,
+          "minutes": 2604.0,
+          "team": "TOR",
+          "pos": "SF"
+        },
+        {
+          "player": "Nickeil Alexander-Walker",
+          "distance_to_centroid": 1.4010854515605762,
+          "minutes": 2603.0,
+          "team": "ATL",
+          "pos": "SG"
+        }
+      ],
+      "centroid_zscores": {
+        "PTS_per36": 1.285689410060004,
+        "FGA_per36": 1.3738451434506875,
+        "FG3A_per36": 0.8758967424625799,
+        "three_point_rate": 0.07149887595461758,
+        "FTA_per36": 0.808822194984068,
+        "FT_rate": 0.20859707362996643,
+        "TS_pct": 0.00517045851343803,
+        "AST_per36": 0.18574008473687598,
+        "TOV_per36": 0.6176260084329052,
+        "AST_to_TOV": -0.2851694412501972,
+        "OREB_per36": -0.6027198518271364,
+        "DREB_per36": -0.3489266322632033,
+        "STL_per36": -0.1521042459369764,
+        "BLK_per36": -0.4881270567667647,
+        "PF_per36": -0.5145351096296502
+      }
+    },
+    "2": {
+      "name": "Defensive Specialists",
+      "blurb": "Low-usage defenders whose steal rates and physicality outrun their scoring.",
+      "match_score": 3.5110553675834626,
+      "count": 56,
+      "exemplars": [
+        {
+          "player": "Kris Dunn",
+          "distance_to_centroid": 2.368635054189536,
+          "minutes": 2230.0,
+          "team": "LAC",
+          "pos": "PG"
+        },
+        {
+          "player": "Jake LaRavia",
+          "distance_to_centroid": 0.87186694989645,
+          "minutes": 2061.0,
+          "team": "LAL",
+          "pos": "PF"
+        },
+        {
+          "player": "Bruce Brown",
+          "distance_to_centroid": 1.4490979356181508,
+          "minutes": 1998.0,
+          "team": "DEN",
+          "pos": "SG"
+        },
+        {
+          "player": "Nique Clifford",
+          "distance_to_centroid": 2.1034868038420655,
+          "minutes": 1882.0,
+          "team": "SAC",
+          "pos": "SG"
+        },
+        {
+          "player": "Marcus Smart",
+          "distance_to_centroid": 1.629731542754097,
+          "minutes": 1769.0,
+          "team": "LAL",
+          "pos": "SG"
+        }
+      ],
+      "centroid_zscores": {
+        "PTS_per36": -0.9485036650778758,
+        "FGA_per36": -0.8860650338137083,
+        "FG3A_per36": -0.32247417562193226,
+        "three_point_rate": 0.23927682400526745,
+        "FTA_per36": -0.5943871364106598,
+        "FT_rate": -0.2650807097618733,
+        "TS_pct": -0.48149621447639956,
+        "AST_per36": -0.5722143485764508,
+        "TOV_per36": -0.6790768219947093,
+        "AST_to_TOV": -0.10709803250245924,
+        "OREB_per36": 0.001868974242004656,
+        "DREB_per36": -0.44407850778102376,
+        "STL_per36": 1.028651056713834,
+        "BLK_per36": -0.08323021138933549,
+        "PF_per36": 0.6374756590949298
+      }
+    },
+    "0": {
+      "name": "Floor Spacers",
+      "blurb": "Off-ball shooters with high three-point rates, modest free-throw volume, and below-average creation.",
+      "match_score": 3.2047826319076793,
+      "count": 71,
+      "exemplars": [
+        {
+          "player": "Toumani Camara",
+          "distance_to_centroid": 1.582279281339249,
+          "minutes": 2731.0,
+          "team": "POR",
+          "pos": "PF"
+        },
+        {
+          "player": "Donte DiVincenzo",
+          "distance_to_centroid": 1.7444412688854851,
+          "minutes": 2494.0,
+          "team": "MIN",
+          "pos": "SG"
+        },
+        {
+          "player": "Julian Champagnie",
+          "distance_to_centroid": 2.0796047361166523,
+          "minutes": 2266.0,
+          "team": "SAS",
+          "pos": "SF"
+        },
+        {
+          "player": "Max Christie",
+          "distance_to_centroid": 1.9438869294344974,
+          "minutes": 2244.0,
+          "team": "DAL",
+          "pos": "SG"
+        },
+        {
+          "player": "Royce O'Neale",
+          "distance_to_centroid": 1.994630373824106,
+          "minutes": 2213.0,
+          "team": "PHO",
+          "pos": "SF"
+        }
+      ],
+      "centroid_zscores": {
+        "PTS_per36": -0.431250176577454,
+        "FGA_per36": -0.2877030673237646,
+        "FG3A_per36": 0.7410349623453617,
+        "three_point_rate": 1.0284423167793495,
+        "FTA_per36": -0.8253808132757727,
+        "FT_rate": -0.934010783530341,
+        "TS_pct": -0.08902986929728904,
+        "AST_per36": -0.4577958502877996,
+        "TOV_per36": -0.7657129001017083,
+        "AST_to_TOV": 0.3015920595957301,
+        "OREB_per36": -0.5220733663531166,
+        "DREB_per36": -0.5731369825113927,
+        "STL_per36": -0.4320142537386672,
+        "BLK_per36": -0.44538937294104575,
+        "PF_per36": -0.5031717311979002
+      }
+    },
+    "1": {
+      "name": "Secondary Playmakers",
+      "blurb": "Connectors and table-setters with strong assist rates and only average scoring load.",
+      "match_score": 2.914052107361007,
+      "count": 56,
+      "exemplars": [
+        {
+          "player": "VJ Edgecombe",
+          "distance_to_centroid": 1.7210294698654385,
+          "minutes": 2623.0,
+          "team": "PHI",
+          "pos": "SG"
+        },
+        {
+          "player": "Ryan Rollins",
+          "distance_to_centroid": 1.9441815889468013,
+          "minutes": 2376.0,
+          "team": "MIL",
+          "pos": "PG"
+        },
+        {
+          "player": "Brandin Podziemski",
+          "distance_to_centroid": 1.9055309521845414,
+          "minutes": 2333.0,
+          "team": "GSW",
+          "pos": "SG"
+        },
+        {
+          "player": "Bub Carrington",
+          "distance_to_centroid": 2.28876407248823,
+          "minutes": 2271.0,
+          "team": "WAS",
+          "pos": "PG"
+        },
+        {
+          "player": "De'Aaron Fox",
+          "distance_to_centroid": 1.7825652713261182,
+          "minutes": 2231.0,
+          "team": "SAS",
+          "pos": "PG"
+        }
+      ],
+      "centroid_zscores": {
+        "PTS_per36": -0.16353423608406029,
+        "FGA_per36": 0.02660900328267259,
+        "FG3A_per36": -0.14764788260867762,
+        "three_point_rate": -0.13689010661333845,
+        "FTA_per36": -0.11694872685975474,
+        "FT_rate": -0.14466697682082388,
+        "TS_pct": -0.5951436822051823,
+        "AST_per36": 1.2016252552050748,
+        "TOV_per36": 0.6659401927913009,
+        "AST_to_TOV": 0.8261819019699398,
+        "OREB_per36": -0.48432353033094183,
+        "DREB_per36": -0.4682794523325474,
+        "STL_per36": 0.27232872130096525,
+        "BLK_per36": -0.5063001755711578,
+        "PF_per36": -0.33227638115504027
+      }
+    },
+    "3": {
+      "name": "Two-Way Frontcourt",
+      "blurb": "Versatile bigs and forwards who rebound, protect the rim, and score at a near-average clip.",
+      "match_score": 1.6323163948715829,
+      "count": 53,
+      "exemplars": [
+        {
+          "player": "Jabari Smith Jr.",
+          "distance_to_centroid": 2.04477121130018,
+          "minutes": 2705.0,
+          "team": "HOU",
+          "pos": "PF"
+        },
+        {
+          "player": "Jaden McDaniels",
+          "distance_to_centroid": 2.2323929205290978,
+          "minutes": 2316.0,
+          "team": "MIN",
+          "pos": "PF"
+        },
+        {
+          "player": "Onyeka Okongwu",
+          "distance_to_centroid": 1.0824027080117733,
+          "minutes": 2297.0,
+          "team": "ATL",
+          "pos": "C"
+        },
+        {
+          "player": "Wendell Carter Jr.",
+          "distance_to_centroid": 2.4935148688577513,
+          "minutes": 2288.0,
+          "team": "ORL",
+          "pos": "C"
+        },
+        {
+          "player": "Matas Buzelis",
+          "distance_to_centroid": 2.35406009837856,
+          "minutes": 2248.0,
+          "team": "CHI",
+          "pos": "PF"
+        }
+      ],
+      "centroid_zscores": {
+        "PTS_per36": 0.17953995968875522,
+        "FGA_per36": 0.15248144022039964,
+        "FG3A_per36": -0.05164472333147341,
+        "three_point_rate": -0.11885676877040109,
+        "FTA_per36": 0.07047265329412115,
+        "FT_rate": 0.03595605505568656,
+        "TS_pct": 0.15398730152331144,
+        "AST_per36": -0.4166229956022234,
+        "TOV_per36": -0.004051494153962369,
+        "AST_to_TOV": -0.5875272012991041,
+        "OREB_per36": 0.36800378887193314,
+        "DREB_per36": 0.9673703126971598,
+        "STL_per36": -0.3787700413044134,
+        "BLK_per36": 0.6613081288328985,
+        "PF_per36": 0.3709020848035803
+      }
+    }
+  },
+  "pca": {
+    "explained_variance_ratio": [
+      0.2861731779105531,
+      0.25830830918590636,
+      0.11415569830860188
+    ],
+    "cumulative_2d": 0.5444814870964594,
+    "cumulative_3d": 0.6586371854050612,
+    "loadings": {
+      "PTS_per36": {
+        "PC1": -0.0596201153940997,
+        "PC2": 0.46259587912119626,
+        "PC3": -0.22210141791287183
+      },
+      "FGA_per36": {
+        "PC1": 0.05979887557142223,
+        "PC2": 0.454063430876348,
+        "PC3": -0.19066880212469112
+      },
+      "FG3A_per36": {
+        "PC1": 0.36584389936551426,
+        "PC2": 0.1463629149662769,
+        "PC3": -0.3365920205044482
+      },
+      "three_point_rate": {
+        "PC1": 0.39849940973516407,
+        "PC2": -0.08733870683670801,
+        "PC3": -0.2400680248747313
+      },
+      "FTA_per36": {
+        "PC1": -0.21630734043948152,
+        "PC2": 0.4130516313752696,
+        "PC3": -0.047585973451355734
+      },
+      "FT_rate": {
+        "PC1": -0.3478170266814016,
+        "PC2": 0.21119011191255874,
+        "PC3": 0.06451012877756221
+      },
+      "TS_pct": {
+        "PC1": -0.2625262616799564,
+        "PC2": -0.00047053277496256224,
+        "PC3": -0.22418877221031372
+      },
+      "AST_per36": {
+        "PC1": 0.09368821128505332,
+        "PC2": 0.31695066388743603,
+        "PC3": 0.5074530868168291
+      },
+      "TOV_per36": {
+        "PC1": -0.045559459568988124,
+        "PC2": 0.39336330706604394,
+        "PC3": 0.20377502466917718
+      },
+      "AST_to_TOV": {
+        "PC1": 0.19311905725433967,
+        "PC2": 0.015812033138795045,
+        "PC3": 0.4693506509339624
+      },
+      "OREB_per36": {
+        "PC1": -0.39271405516021285,
+        "PC2": -0.17027215060330386,
+        "PC3": 0.032636990089973325
+      },
+      "DREB_per36": {
+        "PC1": -0.3404589075363292,
+        "PC2": 0.030410151868269897,
+        "PC3": -0.07114022234068668
+      },
+      "STL_per36": {
+        "PC1": 0.04185934331302239,
+        "PC2": -0.03125472605624798,
+        "PC3": 0.38126024305246875
+      },
+      "BLK_per36": {
+        "PC1": -0.32185393111246025,
+        "PC2": -0.11208104560116859,
+        "PC3": -0.09495835532592842
+      },
+      "PF_per36": {
+        "PC1": -0.1997837340932311,
+        "PC2": -0.19149237439338887,
+        "PC3": 0.08293033212939428
+      }
+    }
+  },
+  "player_assignments": [
+    {
+      "player": "A.J. Green",
+      "player_id": "greenaj01",
+      "team": "MIL",
+      "pos": "SG",
+      "cluster": 0,
+      "archetype": "Floor Spacers",
+      "pca": [
+        2.8960334732261437,
+        -1.9934098907204347,
+        -1.818126328316365
+      ]
+    },
+    {
+      "player": "Aaron Gordon",
+      "player_id": "gordoaa01",
+      "team": "DEN",
+      "pos": "PF",
+      "cluster": 4,
+      "archetype": "High-Volume Scorers",
+      "pca": [
+        -0.6973483989832954,
+        1.1454685005452192,
+        -0.7658472879932958
+      ]
+    },
+    {
+      "player": "Aaron Nesmith",
+      "player_id": "nesmiaa01",
+      "team": "IND",
+      "pos": "SF",
+      "cluster": 0,
+      "archetype": "Floor Spacers",
+      "pca": [
+        0.8256844610347989,
+        -0.506228880331329,
+        -1.5511956149118422
+      ]
+    },
+    {
+      "player": "Aaron Wiggins",
+      "player_id": "wiggiaa01",
+      "team": "OKC",
+      "pos": "SG",
+      "cluster": 0,
+      "archetype": "Floor Spacers",
+      "pca": [
+        1.4976292497402255,
+        -0.5153545269203096,
+        -0.6162600003553902
+      ]
+    },
+    {
+      "player": "Ace Bailey",
+      "player_id": "baileac01",
+      "team": "UTA",
+      "pos": "SF",
+      "cluster": 0,
+      "archetype": "Floor Spacers",
+      "pca": [
+        0.8854197542167712,
+        -0.6449966017797703,
+        -1.2335678268642483
+      ]
+    },
+    {
+      "player": "Adem Bona",
+      "player_id": "bonaad01",
+      "team": "PHI",
+      "pos": "C",
+      "cluster": 5,
+      "archetype": "Rim-Protecting Bigs",
+      "pca": [
+        -5.156563936821256,
+        -2.8346102891708846,
+        -0.44376489739559294
+      ]
+    },
+    {
+      "player": "Ajay Mitchell",
+      "player_id": "mitchaj01",
+      "team": "OKC",
+      "pos": "SG",
+      "cluster": 1,
+      "archetype": "Secondary Playmakers",
+      "pca": [
+        0.29021481908057073,
+        0.7212203476165016,
+        1.2047292351184131
+      ]
+    },
+    {
+      "player": "Al Horford",
+      "player_id": "horfoal01",
+      "team": "GSW",
+      "pos": "C",
+      "cluster": 0,
+      "archetype": "Floor Spacers",
+      "pca": [
+        1.206446146025252,
+        -1.3410412865173413,
+        -0.261555571301265
+      ]
+    },
+    {
+      "player": "Alex Caruso",
+      "player_id": "carusal01",
+      "team": "OKC",
+      "pos": "SG",
+      "cluster": 2,
+      "archetype": "Defensive Specialists",
+      "pca": [
+        1.8345038806054261,
+        -1.3076192531066555,
+        1.2810548339571615
+      ]
+    },
+    {
+      "player": "Alex Sarr",
+      "player_id": "sarral01",
+      "team": "WAS",
+      "pos": "C",
+      "cluster": 3,
+      "archetype": "Two-Way Frontcourt",
+      "pca": [
+        -2.278013945206971,
+        0.6893293506449356,
+        -0.7210651977216652
+      ]
+    },
+    {
+      "player": "Alperen Şengün",
+      "player_id": "sengual01",
+      "team": "HOU",
+      "pos": "C",
+      "cluster": 6,
+      "archetype": "Primary Shot Creators",
+      "pca": [
+        -2.642794574363486,
+        2.17298644892261,
+        1.4748932381416295
+      ]
+    },
+    {
+      "player": "Amen Thompson",
+      "player_id": "thompam01",
+      "team": "HOU",
+      "pos": "PG",
+      "cluster": 1,
+      "archetype": "Secondary Playmakers",
+      "pca": [
+        -1.6896543710067438,
+        0.7777444643802554,
+        1.5125409442042081
+      ]
+    },
+    {
+      "player": "Andre Drummond",
+      "player_id": "drumman01",
+      "team": "PHI",
+      "pos": "C",
+      "cluster": 5,
+      "archetype": "Rim-Protecting Bigs",
+      "pca": [
+        -3.3960713147521577,
+        -2.388411334667698,
+        0.019007283670198116
+      ]
+    },
+    {
+      "player": "Andrew Nembhard",
+      "player_id": "nembhan01",
+      "team": "IND",
+      "pos": "PG",
+      "cluster": 1,
+      "archetype": "Secondary Playmakers",
+      "pca": [
+        1.4402483412687461,
+        2.3936297486996603,
+        1.9446766705309875
+      ]
+    },
+    {
+      "player": "Andrew Wiggins",
+      "player_id": "wiggian01",
+      "team": "MIA",
+      "pos": "SF",
+      "cluster": 3,
+      "archetype": "Two-Way Frontcourt",
+      "pca": [
+        0.04523459600875477,
+        -0.3093753961585887,
+        -0.5607952647493555
+      ]
+    },
+    {
+      "player": "Anfernee Simons",
+      "player_id": "simonan01",
+      "team": "BOS/CHI",
+      "pos": "SG",
+      "cluster": 0,
+      "archetype": "Floor Spacers",
+      "pca": [
+        2.5510894298841467,
+        0.5752783921470026,
+        -1.665629637178636
+      ]
+    },
+    {
+      "player": "Anthony Black",
+      "player_id": "blackan01",
+      "team": "ORL",
+      "pos": "PG",
+      "cluster": 1,
+      "archetype": "Secondary Playmakers",
+      "pca": [
+        0.1979678302801662,
+        0.8372362875221568,
+        0.5727198138028884
+      ]
+    },
+    {
+      "player": "Anthony Edwards",
+      "player_id": "edwaran01",
+      "team": "MIN",
+      "pos": "SG",
+      "cluster": 4,
+      "archetype": "High-Volume Scorers",
+      "pca": [
+        -0.15833558624668512,
+        4.043647672134292,
+        -1.7944186058640628
+      ]
+    },
+    {
+      "player": "Anthony Gill",
+      "player_id": "gillan01",
+      "team": "WAS",
+      "pos": "PF",
+      "cluster": 2,
+      "archetype": "Defensive Specialists",
+      "pca": [
+        -1.3023615603224568,
+        -2.3808522844073092,
+        0.2104809209996517
+      ]
+    },
+    {
+      "player": "Ausar Thompson",
+      "player_id": "thompau01",
+      "team": "DET",
+      "pos": "SF",
+      "cluster": 2,
+      "archetype": "Defensive Specialists",
+      "pca": [
+        -2.288556474613507,
+        -1.0020246330005254,
+        2.956855223977193
+      ]
+    },
+    {
+      "player": "Austin Reaves",
+      "player_id": "reaveau01",
+      "team": "LAL",
+      "pos": "SG",
+      "cluster": 6,
+      "archetype": "Primary Shot Creators",
+      "pca": [
+        -0.5770520269752295,
+        3.4863611115221214,
+        -0.3125178701757112
+      ]
+    },
+    {
+      "player": "Ayo Dosunmu",
+      "player_id": "dosunay01",
+      "team": "CHI/MIN",
+      "pos": "SG",
+      "cluster": 1,
+      "archetype": "Secondary Playmakers",
+      "pca": [
+        0.8587294101280131,
+        0.45445764477050715,
+        0.1323453916698918
+      ]
+    },
+    {
+      "player": "Bam Adebayo",
+      "player_id": "adebaba01",
+      "team": "MIA",
+      "pos": "C",
+      "cluster": 3,
+      "archetype": "Two-Way Frontcourt",
+      "pca": [
+        -1.268707489313904,
+        1.9956671334882925,
+        -0.7360916871862596
+      ]
+    },
+    {
+      "player": "Baylor Scheierman",
+      "player_id": "scheiba01",
+      "team": "BOS",
+      "pos": "SG",
+      "cluster": 0,
+      "archetype": "Floor Spacers",
+      "pca": [
+        1.7559973668256392,
+        -2.5098772945139434,
+        -0.3630013804569138
+      ]
+    },
+    {
+      "player": "Ben Saraf",
+      "player_id": "sarafbe01",
+      "team": "BRK",
+      "pos": "SG",
+      "cluster": 1,
+      "archetype": "Secondary Playmakers",
+      "pca": [
+        0.5630891241655751,
+        0.7958294839040561,
+        2.026502682144614
+      ]
+    },
+    {
+      "player": "Ben Sheppard",
+      "player_id": "sheppbe01",
+      "team": "IND",
+      "pos": "SG",
+      "cluster": 0,
+      "archetype": "Floor Spacers",
+      "pca": [
+        1.981505017193124,
+        -2.0396724781163007,
+        0.10246988065432602
+      ]
+    },
+    {
+      "player": "Bennedict Mathurin",
+      "player_id": "mathube01",
+      "team": "IND/LAC",
+      "pos": "SF",
+      "cluster": 4,
+      "archetype": "High-Volume Scorers",
+      "pca": [
+        -1.4007680102158018,
+        2.160644656852916,
+        -0.9773591551261098
+      ]
+    },
+    {
+      "player": "Bilal Coulibaly",
+      "player_id": "coulibi01",
+      "team": "WAS",
+      "pos": "SG",
+      "cluster": 2,
+      "archetype": "Defensive Specialists",
+      "pca": [
+        -0.4528463841173546,
+        -0.002153166929097814,
+        0.5475365484867158
+      ]
+    },
+    {
+      "player": "Bobby Portis",
+      "player_id": "portibo01",
+      "team": "MIL",
+      "pos": "PF",
+      "cluster": 3,
+      "archetype": "Two-Way Frontcourt",
+      "pca": [
+        0.38629810612053167,
+        -0.20122320326043228,
+        -1.6689344067721092
+      ]
+    },
+    {
+      "player": "Bones Hyland",
+      "player_id": "hylanbo01",
+      "team": "MIN",
+      "pos": "PG",
+      "cluster": 0,
+      "archetype": "Floor Spacers",
+      "pca": [
+        1.9767183491247813,
+        0.3506387189336412,
+        0.21132969632628892
+      ]
+    },
+    {
+      "player": "Brandin Podziemski",
+      "player_id": "podzibr01",
+      "team": "GSW",
+      "pos": "SG",
+      "cluster": 1,
+      "archetype": "Secondary Playmakers",
+      "pca": [
+        0.8060644509645692,
+        0.6873168485610811,
+        0.2334086406331664
+      ]
+    },
+    {
+      "player": "Brandon Ingram",
+      "player_id": "ingrabr01",
+      "team": "TOR",
+      "pos": "SF",
+      "cluster": 4,
+      "archetype": "High-Volume Scorers",
+      "pca": [
+        -0.3385813384526888,
+        2.1225267936366445,
+        -0.8900955171695283
+      ]
+    },
+    {
+      "player": "Brandon Miller",
+      "player_id": "millebr02",
+      "team": "CHO",
+      "pos": "SF",
+      "cluster": 4,
+      "archetype": "High-Volume Scorers",
+      "pca": [
+        0.6682595212692152,
+        2.0582533631491002,
+        -1.4394556283792945
+      ]
+    },
+    {
+      "player": "Brandon Williams",
+      "player_id": "willibr03",
+      "team": "DAL",
+      "pos": "PG",
+      "cluster": 6,
+      "archetype": "Primary Shot Creators",
+      "pca": [
+        -0.9212954097051271,
+        3.0297569898230914,
+        1.3401047443728613
+      ]
+    },
+    {
+      "player": "Brice Sensabaugh",
+      "player_id": "sensabr01",
+      "team": "UTA",
+      "pos": "SF",
+      "cluster": 4,
+      "archetype": "High-Volume Scorers",
+      "pca": [
+        0.9713318115620815,
+        1.5610749317421708,
+        -1.7748135630480164
+      ]
+    },
+    {
+      "player": "Brook Lopez",
+      "player_id": "lopezbr01",
+      "team": "LAC",
+      "pos": "C",
+      "cluster": 0,
+      "archetype": "Floor Spacers",
+      "pca": [
+        0.4626212807749072,
+        -1.9061372944848145,
+        -1.3487130126719526
+      ]
+    },
+    {
+      "player": "Bruce Brown",
+      "player_id": "brownbr01",
+      "team": "DEN",
+      "pos": "SG",
+      "cluster": 2,
+      "archetype": "Defensive Specialists",
+      "pca": [
+        -0.19337430755284749,
+        -1.7435713783666893,
+        1.0706570662265813
+      ]
+    },
+    {
+      "player": "Bryce McGowens",
+      "player_id": "mcgowbr01",
+      "team": "NOP",
+      "pos": "SG",
+      "cluster": 2,
+      "archetype": "Defensive Specialists",
+      "pca": [
+        0.22020380619336957,
+        -1.2681305129656972,
+        0.9079325154234877
+      ]
+    },
+    {
+      "player": "Bub Carrington",
+      "player_id": "carrica01",
+      "team": "WAS",
+      "pos": "PG",
+      "cluster": 1,
+      "archetype": "Secondary Playmakers",
+      "pca": [
+        1.8559030510425092,
+        0.09089336869357234,
+        0.5404580486828406
+      ]
+    },
+    {
+      "player": "Buddy Hield",
+      "player_id": "hieldbu01",
+      "team": "GSW/ATL",
+      "pos": "SG",
+      "cluster": 0,
+      "archetype": "Floor Spacers",
+      "pca": [
+        2.158698830243872,
+        -0.27685989808592965,
+        -0.9057433362365963
+      ]
+    },
+    {
+      "player": "CJ McCollum",
+      "player_id": "mccolcj01",
+      "team": "WAS/ATL",
+      "pos": "PG",
+      "cluster": 4,
+      "archetype": "High-Volume Scorers",
+      "pca": [
+        1.4721785692331022,
+        1.7248760353184756,
+        -0.6955319678968424
+      ]
+    },
+    {
+      "player": "Cade Cunningham",
+      "player_id": "cunnica01",
+      "team": "DET",
+      "pos": "PG",
+      "cluster": 6,
+      "archetype": "Primary Shot Creators",
+      "pca": [
+        -0.13243026371147004,
+        4.381070877404108,
+        2.199619658907337
+      ]
+    },
+    {
+      "player": "Caleb Love",
+      "player_id": "loveca01",
+      "team": "POR",
+      "pos": "SG",
+      "cluster": 0,
+      "archetype": "Floor Spacers",
+      "pca": [
+        3.3317115728633504,
+        0.8587895063870753,
+        -0.8490550260856394
+      ]
+    },
+    {
+      "player": "Cam Spencer",
+      "player_id": "spencca01",
+      "team": "MEM",
+      "pos": "PG",
+      "cluster": 1,
+      "archetype": "Secondary Playmakers",
+      "pca": [
+        2.1136201795356,
+        0.7223298769394838,
+        1.931464814200145
+      ]
+    },
+    {
+      "player": "Cam Thomas",
+      "player_id": "thomaca02",
+      "team": "BRK/MIL",
+      "pos": "SG",
+      "cluster": 4,
+      "archetype": "High-Volume Scorers",
+      "pca": [
+        0.8347756649495259,
+        3.4569492800639967,
+        -1.1119538463082148
+      ]
+    },
+    {
+      "player": "Cameron Johnson",
+      "player_id": "johnsca02",
+      "team": "DEN",
+      "pos": "SF",
+      "cluster": 0,
+      "archetype": "Floor Spacers",
+      "pca": [
+        0.9947811471294723,
+        -1.3413458761244035,
+        -0.3597242299182319
+      ]
+    },
+    {
+      "player": "Caris LeVert",
+      "player_id": "leverca01",
+      "team": "DET",
+      "pos": "SG",
+      "cluster": 1,
+      "archetype": "Secondary Playmakers",
+      "pca": [
+        1.0524845645824945,
+        -0.25197154286765705,
+        0.9971897595880249
+      ]
+    },
+    {
+      "player": "Cason Wallace",
+      "player_id": "wallaca01",
+      "team": "OKC",
+      "pos": "SG",
+      "cluster": 2,
+      "archetype": "Defensive Specialists",
+      "pca": [
+        2.0144182977304115,
+        -2.0158612209939952,
+        1.8909763330701872
+      ]
+    },
+    {
+      "player": "Cedric Coward",
+      "player_id": "cowarce01",
+      "team": "MEM",
+      "pos": "SG",
+      "cluster": 3,
+      "archetype": "Two-Way Frontcourt",
+      "pca": [
+        -0.36023761235902674,
+        0.6755046487219389,
+        -0.7692452257520627
+      ]
+    },
+    {
+      "player": "Chet Holmgren",
+      "player_id": "holmgch01",
+      "team": "OKC",
+      "pos": "PF",
+      "cluster": 3,
+      "archetype": "Two-Way Frontcourt",
+      "pca": [
+        -3.489250814902084,
+        0.3746442938252075,
+        -2.1434339355779644
+      ]
+    },
+    {
+      "player": "Christian Braun",
+      "player_id": "braunch01",
+      "team": "DEN",
+      "pos": "SG",
+      "cluster": 0,
+      "archetype": "Floor Spacers",
+      "pca": [
+        0.27139912651902454,
+        -1.376759625290954,
+        0.25339527616936164
+      ]
+    },
+    {
+      "player": "Coby White",
+      "player_id": "whiteco01",
+      "team": "CHI/CHO",
+      "pos": "SG",
+      "cluster": 4,
+      "archetype": "High-Volume Scorers",
+      "pca": [
+        0.335540518104288,
+        3.8270675027315955,
+        -0.9386180805965588
+      ]
+    },
+    {
+      "player": "Cody Williams",
+      "player_id": "willico04",
+      "team": "UTA",
+      "pos": "SG",
+      "cluster": 2,
+      "archetype": "Defensive Specialists",
+      "pca": [
+        0.3063840329560922,
+        -1.1481302539273113,
+        0.6079740054586641
+      ]
+    },
+    {
+      "player": "Cole Anthony",
+      "player_id": "anthoco01",
+      "team": "MIL",
+      "pos": "PG",
+      "cluster": 1,
+      "archetype": "Secondary Playmakers",
+      "pca": [
+        0.5429447199922051,
+        1.1151145947068974,
+        2.451393211963926
+      ]
+    },
+    {
+      "player": "Collin Gillespie",
+      "player_id": "gilleco01",
+      "team": "PHO",
+      "pos": "PG",
+      "cluster": 0,
+      "archetype": "Floor Spacers",
+      "pca": [
+        2.894795195709928,
+        -0.10869842889253087,
+        0.6186716583831633
+      ]
+    },
+    {
+      "player": "Collin Murray-Boyles",
+      "player_id": "murraco01",
+      "team": "TOR",
+      "pos": "PF",
+      "cluster": 5,
+      "archetype": "Rim-Protecting Bigs",
+      "pca": [
+        -2.909865932422503,
+        -1.8650669893553042,
+        0.861783757591347
+      ]
+    },
+    {
+      "player": "Collin Sexton",
+      "player_id": "sextoco01",
+      "team": "CHO/CHI",
+      "pos": "SG",
+      "cluster": 4,
+      "archetype": "High-Volume Scorers",
+      "pca": [
+        0.08680167458342634,
+        2.4839016687751254,
+        0.1870286283384687
+      ]
+    },
+    {
+      "player": "Cooper Flagg",
+      "player_id": "flaggco01",
+      "team": "DAL",
+      "pos": "SF",
+      "cluster": 4,
+      "archetype": "High-Volume Scorers",
+      "pca": [
+        -0.7877732157667052,
+        2.16458387219363,
+        0.2693805392416367
+      ]
+    },
+    {
+      "player": "Corey Kispert",
+      "player_id": "kispeco01",
+      "team": "WAS/ATL",
+      "pos": "SF",
+      "cluster": 0,
+      "archetype": "Floor Spacers",
+      "pca": [
+        1.4821701073796514,
+        0.0843274573870711,
+        -1.5800797323904165
+      ]
+    },
+    {
+      "player": "Craig Porter Jr.",
+      "player_id": "portecr01",
+      "team": "CLE",
+      "pos": "PG",
+      "cluster": 1,
+      "archetype": "Secondary Playmakers",
+      "pca": [
+        0.6605160963907711,
+        -1.8792824604381386,
+        3.116320121916899
+      ]
+    },
+    {
+      "player": "D'Angelo Russell",
+      "player_id": "russeda01",
+      "team": "DAL",
+      "pos": "PG",
+      "cluster": 1,
+      "archetype": "Secondary Playmakers",
+      "pca": [
+        1.8863073748493107,
+        2.7976987846333805,
+        0.7162891882300632
+      ]
+    },
+    {
+      "player": "Daeqwon Plowden",
+      "player_id": "plowdda01",
+      "team": "SAC",
+      "pos": "SG",
+      "cluster": 0,
+      "archetype": "Floor Spacers",
+      "pca": [
+        1.682837835583309,
+        -1.6017626037557797,
+        -1.4968673451014063
+      ]
+    },
+    {
+      "player": "Daniel Gafford",
+      "player_id": "gaffoda01",
+      "team": "DAL",
+      "pos": "C",
+      "cluster": 5,
+      "archetype": "Rim-Protecting Bigs",
+      "pca": [
+        -5.76616417602888,
+        -1.285396800324357,
+        -0.2370099590090056
+      ]
+    },
+    {
+      "player": "Daniss Jenkins",
+      "player_id": "jenkida01",
+      "team": "DET",
+      "pos": "PG",
+      "cluster": 1,
+      "archetype": "Secondary Playmakers",
+      "pca": [
+        0.9145084838599116,
+        1.2631846772023638,
+        1.9931782914582554
+      ]
+    },
+    {
+      "player": "Danny Wolf",
+      "player_id": "wolfda01",
+      "team": "BRK",
+      "pos": "PF",
+      "cluster": 3,
+      "archetype": "Two-Way Frontcourt",
+      "pca": [
+        -0.2561388264920745,
+        -0.2901001708772157,
+        -0.2858460818396126
+      ]
+    },
+    {
+      "player": "Darius Garland",
+      "player_id": "garlada01",
+      "team": "CLE/LAC",
+      "pos": "PG",
+      "cluster": 4,
+      "archetype": "High-Volume Scorers",
+      "pca": [
+        2.165704238664937,
+        2.881177663674379,
+        0.6934712543708935
+      ]
+    },
+    {
+      "player": "Davion Mitchell",
+      "player_id": "mitchda01",
+      "team": "MIA",
+      "pos": "PG",
+      "cluster": 1,
+      "archetype": "Secondary Playmakers",
+      "pca": [
+        2.1708892909940243,
+        -0.9245966013200841,
+        3.1576166298091315
+      ]
+    },
+    {
+      "player": "Day'Ron Sharpe",
+      "player_id": "sharpda01",
+      "team": "BRK",
+      "pos": "C",
+      "cluster": 5,
+      "archetype": "Rim-Protecting Bigs",
+      "pca": [
+        -4.431733301882081,
+        -0.018419129293238433,
+        1.7459383346116355
+      ]
+    },
+    {
+      "player": "De'Aaron Fox",
+      "player_id": "foxde01",
+      "team": "SAS",
+      "pos": "PG",
+      "cluster": 1,
+      "archetype": "Secondary Playmakers",
+      "pca": [
+        1.2145661728908035,
+        2.128907661881044,
+        1.1792656248270446
+      ]
+    },
+    {
+      "player": "De'Andre Hunter",
+      "player_id": "huntede01",
+      "team": "CLE/SAC",
+      "pos": "SF",
+      "cluster": 4,
+      "archetype": "High-Volume Scorers",
+      "pca": [
+        0.5340447417372433,
+        0.8035127962536713,
+        -1.258245898068086
+      ]
+    },
+    {
+      "player": "De'Anthony Melton",
+      "player_id": "meltode01",
+      "team": "GSW",
+      "pos": "PG",
+      "cluster": 4,
+      "archetype": "High-Volume Scorers",
+      "pca": [
+        1.0687679171363724,
+        1.2554652731557812,
+        0.4908692130499067
+      ]
+    },
+    {
+      "player": "DeMar DeRozan",
+      "player_id": "derozde01",
+      "team": "SAC",
+      "pos": "PF",
+      "cluster": 1,
+      "archetype": "Secondary Playmakers",
+      "pca": [
+        -0.40843692090610545,
+        1.7211988216410115,
+        1.2849699485411243
+      ]
+    },
+    {
+      "player": "Dean Wade",
+      "player_id": "wadede01",
+      "team": "CLE",
+      "pos": "PF",
+      "cluster": 0,
+      "archetype": "Floor Spacers",
+      "pca": [
+        2.2483846608561913,
+        -3.0641807492959723,
+        1.6245567532954324
+      ]
+    },
+    {
+      "player": "Deandre Ayton",
+      "player_id": "aytonde01",
+      "team": "LAL",
+      "pos": "C",
+      "cluster": 5,
+      "archetype": "Rim-Protecting Bigs",
+      "pca": [
+        -3.721088360439348,
+        -1.6505302981335768,
+        -1.3017372881982099
+      ]
+    },
+    {
+      "player": "Deni Avdija",
+      "player_id": "avdijde01",
+      "team": "POR",
+      "pos": "SF",
+      "cluster": 6,
+      "archetype": "Primary Shot Creators",
+      "pca": [
+        -1.894687042668878,
+        5.151017465207738,
+        0.07977327486391143
+      ]
+    },
+    {
+      "player": "Dennis Schröder",
+      "player_id": "schrode01",
+      "team": "SAC/CLE",
+      "pos": "PG",
+      "cluster": 1,
+      "archetype": "Secondary Playmakers",
+      "pca": [
+        1.1051210417985249,
+        1.442227493624215,
+        1.9044519317516508
+      ]
+    },
+    {
+      "player": "Derik Queen",
+      "player_id": "queende01",
+      "team": "NOP",
+      "pos": "C",
+      "cluster": 3,
+      "archetype": "Two-Way Frontcourt",
+      "pca": [
+        -2.888860299556617,
+        0.9068713619551766,
+        1.5730462789623811
+      ]
+    },
+    {
+      "player": "Derrick Jones Jr.",
+      "player_id": "jonesde02",
+      "team": "LAC",
+      "pos": "SF",
+      "cluster": 2,
+      "archetype": "Defensive Specialists",
+      "pca": [
+        -0.2600364446994056,
+        -1.9375561976207802,
+        -0.5924709166799643
+      ]
+    },
+    {
+      "player": "Derrick White",
+      "player_id": "whitede01",
+      "team": "BOS",
+      "pos": "PG",
+      "cluster": 1,
+      "archetype": "Secondary Playmakers",
+      "pca": [
+        2.1141422592646646,
+        0.5844242530208069,
+        0.3335711072955722
+      ]
+    },
+    {
+      "player": "Desmond Bane",
+      "player_id": "banede01",
+      "team": "ORL",
+      "pos": "SG",
+      "cluster": 4,
+      "archetype": "High-Volume Scorers",
+      "pca": [
+        0.02028461744408735,
+        1.1727043913533528,
+        -0.16168030439169678
+      ]
+    },
+    {
+      "player": "Devin Booker",
+      "player_id": "bookede01",
+      "team": "PHO",
+      "pos": "SG",
+      "cluster": 6,
+      "archetype": "Primary Shot Creators",
+      "pca": [
+        -0.4786508502339914,
+        4.703358084494512,
+        -0.12241151426393941
+      ]
+    },
+    {
+      "player": "Devin Carter",
+      "player_id": "cartede02",
+      "team": "SAC",
+      "pos": "PG",
+      "cluster": 1,
+      "archetype": "Secondary Playmakers",
+      "pca": [
+        0.29217891457699324,
+        1.3720714761942439,
+        1.05909460680604
+      ]
+    },
+    {
+      "player": "Devin Vassell",
+      "player_id": "vassede01",
+      "team": "SAS",
+      "pos": "SG",
+      "cluster": 0,
+      "archetype": "Floor Spacers",
+      "pca": [
+        2.0862220398035527,
+        -0.5672895687348962,
+        -0.6844474767033326
+      ]
+    },
+    {
+      "player": "Dillon Brooks",
+      "player_id": "brookdi01",
+      "team": "PHO",
+      "pos": "SF",
+      "cluster": 4,
+      "archetype": "High-Volume Scorers",
+      "pca": [
+        0.748222313005247,
+        1.4247593687594098,
+        -1.6820829909230666
+      ]
+    },
+    {
+      "player": "Dominick Barlow",
+      "player_id": "barlodo01",
+      "team": "PHI",
+      "pos": "PF",
+      "cluster": 2,
+      "archetype": "Defensive Specialists",
+      "pca": [
+        -1.9209427175787668,
+        -2.283127680899546,
+        0.25448526681587724
+      ]
+    },
+    {
+      "player": "Donovan Clingan",
+      "player_id": "clingdo01",
+      "team": "POR",
+      "pos": "C",
+      "cluster": 5,
+      "archetype": "Rim-Protecting Bigs",
+      "pca": [
+        -3.786408043249904,
+        -1.429669743174878,
+        -1.003398933677816
+      ]
+    },
+    {
+      "player": "Donovan Mitchell",
+      "player_id": "mitchdo01",
+      "team": "CLE",
+      "pos": "SG",
+      "cluster": 4,
+      "archetype": "High-Volume Scorers",
+      "pca": [
+        0.7361968016317683,
+        4.344533283764852,
+        -0.5848130130619706
+      ]
+    },
+    {
+      "player": "Donte DiVincenzo",
+      "player_id": "divindo01",
+      "team": "MIN",
+      "pos": "SG",
+      "cluster": 0,
+      "archetype": "Floor Spacers",
+      "pca": [
+        2.679851477767547,
+        -0.8933695974972861,
+        0.04044099537478458
+      ]
+    },
+    {
+      "player": "Dorian Finney-Smith",
+      "player_id": "finnedo01",
+      "team": "HOU",
+      "pos": "PF",
+      "cluster": 2,
+      "archetype": "Defensive Specialists",
+      "pca": [
+        2.325363637622856,
+        -3.4940247089035052,
+        -0.1396898793728917
+      ]
+    },
+    {
+      "player": "Doug McDermott",
+      "player_id": "mcderdo01",
+      "team": "SAC",
+      "pos": "SF",
+      "cluster": 0,
+      "archetype": "Floor Spacers",
+      "pca": [
+        3.440532218734648,
+        -1.8584474103145596,
+        -2.4295515627440114
+      ]
+    },
+    {
+      "player": "Drake Powell",
+      "player_id": "poweldr01",
+      "team": "BRK",
+      "pos": "SG",
+      "cluster": 0,
+      "archetype": "Floor Spacers",
+      "pca": [
+        1.6026452302262364,
+        -1.5163237889979564,
+        -0.2472218839225807
+      ]
+    },
+    {
+      "player": "Draymond Green",
+      "player_id": "greendr01",
+      "team": "GSW",
+      "pos": "PF",
+      "cluster": 1,
+      "archetype": "Secondary Playmakers",
+      "pca": [
+        0.9045237135028691,
+        -0.47374503986980515,
+        1.5569122433280116
+      ]
+    },
+    {
+      "player": "Dru Smith",
+      "player_id": "smithdr01",
+      "team": "MIA",
+      "pos": "SG",
+      "cluster": 2,
+      "archetype": "Defensive Specialists",
+      "pca": [
+        0.4879269503582127,
+        -0.9071212877770966,
+        3.6628190490754
+      ]
+    },
+    {
+      "player": "Duncan Robinson",
+      "player_id": "robindu01",
+      "team": "DET",
+      "pos": "SG",
+      "cluster": 0,
+      "archetype": "Floor Spacers",
+      "pca": [
+        2.518570373876354,
+        -1.211174679229256,
+        -1.3046376651864624
+      ]
+    },
+    {
+      "player": "Dylan Cardwell",
+      "player_id": "cardwdy01",
+      "team": "SAC",
+      "pos": "C",
+      "cluster": 5,
+      "archetype": "Rim-Protecting Bigs",
+      "pca": [
+        -5.40684784581599,
+        -4.0589700326410645,
+        1.0653782601347452
+      ]
+    },
+    {
+      "player": "Dylan Harper",
+      "player_id": "harpedy01",
+      "team": "SAS",
+      "pos": "SG",
+      "cluster": 1,
+      "archetype": "Secondary Playmakers",
+      "pca": [
+        0.4053138693584992,
+        0.626067828310442,
+        1.3157194340426162
+      ]
+    },
+    {
+      "player": "Dyson Daniels",
+      "player_id": "daniedy01",
+      "team": "ATL",
+      "pos": "SG",
+      "cluster": 1,
+      "archetype": "Secondary Playmakers",
+      "pca": [
+        0.18921542666307475,
+        -0.8946200605156177,
+        3.4231596063454792
+      ]
+    },
+    {
+      "player": "Egor Dëmin",
+      "player_id": "demineg01",
+      "team": "BRK",
+      "pos": "PG",
+      "cluster": 0,
+      "archetype": "Floor Spacers",
+      "pca": [
+        2.426362855195884,
+        -0.21861898380394454,
+        -0.32776749811064515
+      ]
+    },
+    {
+      "player": "Elijah Harkless",
+      "player_id": "harklej01",
+      "team": "UTA",
+      "pos": "SG",
+      "cluster": 2,
+      "archetype": "Defensive Specialists",
+      "pca": [
+        1.476710074010243,
+        -0.40780009185464394,
+        2.2717075860567095
+      ]
+    },
+    {
+      "player": "Ethan Thompson",
+      "player_id": "thompet01",
+      "team": "IND",
+      "pos": "SG",
+      "cluster": 2,
+      "archetype": "Defensive Specialists",
+      "pca": [
+        1.5172858969051968,
+        -1.5123840320454214,
+        0.1987891408012676
+      ]
+    },
+    {
+      "player": "Evan Mobley",
+      "player_id": "mobleev01",
+      "team": "CLE",
+      "pos": "PF",
+      "cluster": 3,
+      "archetype": "Two-Way Frontcourt",
+      "pca": [
+        -2.675791460781192,
+        0.8281175626915619,
+        -0.4838244144194477
+      ]
+    },
+    {
+      "player": "Franz Wagner",
+      "player_id": "wagnefr01",
+      "team": "ORL",
+      "pos": "SF",
+      "cluster": 4,
+      "archetype": "High-Volume Scorers",
+      "pca": [
+        -0.8868246739788869,
+        2.5219669451248725,
+        -0.4757015445774221
+      ]
+    },
+    {
+      "player": "GG Jackson II",
+      "player_id": "jacksgg01",
+      "team": "MEM",
+      "pos": "PF",
+      "cluster": 3,
+      "archetype": "Two-Way Frontcourt",
+      "pca": [
+        -1.0247759730616652,
+        1.1674220564875117,
+        -1.6898537842615207
+      ]
+    },
+    {
+      "player": "Gabe Vincent",
+      "player_id": "vincega01",
+      "team": "LAL/ATL",
+      "pos": "PG",
+      "cluster": 0,
+      "archetype": "Floor Spacers",
+      "pca": [
+        3.4632170917230902,
+        -2.568877413008502,
+        0.38250990727316525
+      ]
+    },
+    {
+      "player": "Gary Payton II",
+      "player_id": "paytoga02",
+      "team": "GSW",
+      "pos": "SG",
+      "cluster": 2,
+      "archetype": "Defensive Specialists",
+      "pca": [
+        -0.7328607771018458,
+        -1.367152811114751,
+        0.8806315145072866
+      ]
+    },
+    {
+      "player": "Gary Trent Jr.",
+      "player_id": "trentga02",
+      "team": "MIL",
+      "pos": "SG",
+      "cluster": 0,
+      "archetype": "Floor Spacers",
+      "pca": [
+        3.5322010514624345,
+        -1.3574970475475927,
+        -1.3745640733232414
+      ]
+    },
+    {
+      "player": "Giannis Antetokounmpo",
+      "player_id": "antetgi01",
+      "team": "MIL",
+      "pos": "PF",
+      "cluster": 6,
+      "archetype": "Primary Shot Creators",
+      "pca": [
+        -5.120600787823195,
+        6.206824980311012,
+        0.25747371559332427
+      ]
+    },
+    {
+      "player": "Goga Bitadze",
+      "player_id": "bitadgo01",
+      "team": "ORL",
+      "pos": "C",
+      "cluster": 5,
+      "archetype": "Rim-Protecting Bigs",
+      "pca": [
+        -5.478931085679291,
+        -2.277197661659093,
+        0.7759186140953799
+      ]
+    },
+    {
+      "player": "Grant Williams",
+      "player_id": "willigr01",
+      "team": "CHO",
+      "pos": "PF",
+      "cluster": 0,
+      "archetype": "Floor Spacers",
+      "pca": [
+        0.1850864952146082,
+        -1.515235412292113,
+        -1.086814136447159
+      ]
+    },
+    {
+      "player": "Grayson Allen",
+      "player_id": "allengr01",
+      "team": "PHO",
+      "pos": "SG",
+      "cluster": 4,
+      "archetype": "High-Volume Scorers",
+      "pca": [
+        2.317654023184947,
+        1.345461108290569,
+        -0.39566252474391356
+      ]
+    },
+    {
+      "player": "Guerschon Yabusele",
+      "player_id": "yabusgu01",
+      "team": "NYK/CHI",
+      "pos": "C",
+      "cluster": 0,
+      "archetype": "Floor Spacers",
+      "pca": [
+        0.4989564545894351,
+        -1.3512542674068064,
+        -1.1489892425260426
+      ]
+    },
+    {
+      "player": "Gui Santos",
+      "player_id": "santogu01",
+      "team": "GSW",
+      "pos": "PF",
+      "cluster": 3,
+      "archetype": "Two-Way Frontcourt",
+      "pca": [
+        -0.3048393450397816,
+        -0.2073061204907054,
+        0.18550459277987205
+      ]
+    },
+    {
+      "player": "Harrison Barnes",
+      "player_id": "barneha02",
+      "team": "SAS",
+      "pos": "PF",
+      "cluster": 0,
+      "archetype": "Floor Spacers",
+      "pca": [
+        1.9194082807441524,
+        -1.158620628651061,
+        -0.7601186270963842
+      ]
+    },
+    {
+      "player": "Herbert Jones",
+      "player_id": "joneshe01",
+      "team": "NOP",
+      "pos": "SF",
+      "cluster": 2,
+      "archetype": "Defensive Specialists",
+      "pca": [
+        1.753882547912202,
+        -2.005969340106037,
+        1.2236763564599504
+      ]
+    },
+    {
+      "player": "Immanuel Quickley",
+      "player_id": "quickim01",
+      "team": "TOR",
+      "pos": "PG",
+      "cluster": 1,
+      "archetype": "Secondary Playmakers",
+      "pca": [
+        2.3564905186506286,
+        1.0074254433570617,
+        1.6076372128625087
+      ]
+    },
+    {
+      "player": "Isaac Okoro",
+      "player_id": "okorois01",
+      "team": "CHI",
+      "pos": "SG",
+      "cluster": 2,
+      "archetype": "Defensive Specialists",
+      "pca": [
+        0.6702016597531799,
+        -2.09520180025422,
+        -0.21470230386213024
+      ]
+    },
+    {
+      "player": "Isaiah Collier",
+      "player_id": "colliis01",
+      "team": "UTA",
+      "pos": "PG",
+      "cluster": 1,
+      "archetype": "Secondary Playmakers",
+      "pca": [
+        -0.23461955846353275,
+        2.1445826561913495,
+        3.7155533174756994
+      ]
+    },
+    {
+      "player": "Isaiah Hartenstein",
+      "player_id": "harteis01",
+      "team": "OKC",
+      "pos": "C",
+      "cluster": 5,
+      "archetype": "Rim-Protecting Bigs",
+      "pca": [
+        -4.249767917240089,
+        -0.8844028844382484,
+        1.9651703736103205
+      ]
+    },
+    {
+      "player": "Isaiah Jackson",
+      "player_id": "jacksis01",
+      "team": "IND/LAC",
+      "pos": "C",
+      "cluster": 5,
+      "archetype": "Rim-Protecting Bigs",
+      "pca": [
+        -5.685478882991813,
+        -1.811747247135811,
+        0.3751241414496917
+      ]
+    },
+    {
+      "player": "Isaiah Joe",
+      "player_id": "joeis01",
+      "team": "OKC",
+      "pos": "SG",
+      "cluster": 0,
+      "archetype": "Floor Spacers",
+      "pca": [
+        1.8717742128130632,
+        -0.4832208322713873,
+        -2.0085826402307294
+      ]
+    },
+    {
+      "player": "Isaiah Stewart",
+      "player_id": "stewais01",
+      "team": "DET",
+      "pos": "C",
+      "cluster": 5,
+      "archetype": "Rim-Protecting Bigs",
+      "pca": [
+        -3.298759886399609,
+        -1.5718916392777071,
+        -1.6108839416728147
+      ]
+    },
+    {
+      "player": "Ivica Zubac",
+      "player_id": "zubaciv01",
+      "team": "LAC/IND",
+      "pos": "C",
+      "cluster": 5,
+      "archetype": "Rim-Protecting Bigs",
+      "pca": [
+        -3.8517286376456985,
+        -0.5822662907028668,
+        -0.4918867127255418
+      ]
+    },
+    {
+      "player": "Ja'Kobe Walter",
+      "player_id": "walteja01",
+      "team": "TOR",
+      "pos": "SG",
+      "cluster": 2,
+      "archetype": "Defensive Specialists",
+      "pca": [
+        1.171082305242037,
+        -2.1978848824752846,
+        -0.09292560059712496
+      ]
+    },
+    {
+      "player": "Jabari Smith Jr.",
+      "player_id": "smithja05",
+      "team": "HOU",
+      "pos": "PF",
+      "cluster": 3,
+      "archetype": "Two-Way Frontcourt",
+      "pca": [
+        0.18353294602807554,
+        -0.8290102679263357,
+        -1.737168056219784
+      ]
+    },
+    {
+      "player": "Jaden Hardy",
+      "player_id": "hardyja02",
+      "team": "DAL/WAS",
+      "pos": "SG",
+      "cluster": 4,
+      "archetype": "High-Volume Scorers",
+      "pca": [
+        1.8202344604095646,
+        0.864987333101743,
+        -2.467942082197904
+      ]
+    },
+    {
+      "player": "Jaden Ivey",
+      "player_id": "iveyja01",
+      "team": "DET/CHI",
+      "pos": "SG",
+      "cluster": 0,
+      "archetype": "Floor Spacers",
+      "pca": [
+        1.051743616825003,
+        -0.12168422069622219,
+        -0.5661770486396103
+      ]
+    },
+    {
+      "player": "Jaden McDaniels",
+      "player_id": "mcdanja02",
+      "team": "MIN",
+      "pos": "PF",
+      "cluster": 3,
+      "archetype": "Two-Way Frontcourt",
+      "pca": [
+        -0.6598172695010522,
+        -0.738113536961559,
+        -0.2112252000393371
+      ]
+    },
+    {
+      "player": "Jahmai Mashack",
+      "player_id": "mashaja01",
+      "team": "MEM",
+      "pos": "SG",
+      "cluster": 2,
+      "archetype": "Defensive Specialists",
+      "pca": [
+        0.9444381851805138,
+        -1.4283360328445966,
+        1.6544767050012497
+      ]
+    },
+    {
+      "player": "Jaime Jaquez Jr.",
+      "player_id": "jaqueja01",
+      "team": "MIA",
+      "pos": "SF",
+      "cluster": 1,
+      "archetype": "Secondary Playmakers",
+      "pca": [
+        -0.16597139539718694,
+        1.3656427882298712,
+        0.9119350209807148
+      ]
+    },
+    {
+      "player": "Jake LaRavia",
+      "player_id": "laravja01",
+      "team": "LAL",
+      "pos": "PF",
+      "cluster": 2,
+      "archetype": "Defensive Specialists",
+      "pca": [
+        -0.12222905332798607,
+        -1.8857206102919588,
+        0.5085093928208582
+      ]
+    },
+    {
+      "player": "Jakob Poeltl",
+      "player_id": "poeltja01",
+      "team": "TOR",
+      "pos": "C",
+      "cluster": 5,
+      "archetype": "Rim-Protecting Bigs",
+      "pca": [
+        -3.9918595194473454,
+        -1.6473751182464826,
+        0.5279668171475467
+      ]
+    },
+    {
+      "player": "Jalen Brunson",
+      "player_id": "brunsja01",
+      "team": "NYK",
+      "pos": "PG",
+      "cluster": 4,
+      "archetype": "High-Volume Scorers",
+      "pca": [
+        1.305447205602738,
+        3.6373414094052,
+        0.1348786127618513
+      ]
+    },
+    {
+      "player": "Jalen Duren",
+      "player_id": "durenja01",
+      "team": "DET",
+      "pos": "C",
+      "cluster": 5,
+      "archetype": "Rim-Protecting Bigs",
+      "pca": [
+        -5.926221964526117,
+        1.560824869562554,
+        -0.7417753684985012
+      ]
+    },
+    {
+      "player": "Jalen Green",
+      "player_id": "greenja05",
+      "team": "PHO",
+      "pos": "SG",
+      "cluster": 4,
+      "archetype": "High-Volume Scorers",
+      "pca": [
+        1.9108308706304822,
+        3.0020315570987357,
+        -1.2120274601779468
+      ]
+    },
+    {
+      "player": "Jalen Johnson",
+      "player_id": "johnsja05",
+      "team": "ATL",
+      "pos": "SF",
+      "cluster": 6,
+      "archetype": "Primary Shot Creators",
+      "pca": [
+        -0.9294936610188949,
+        3.3783958920444594,
+        1.176859103604925
+      ]
+    },
+    {
+      "player": "Jalen Pickett",
+      "player_id": "pickeja02",
+      "team": "DEN",
+      "pos": "SG",
+      "cluster": 0,
+      "archetype": "Floor Spacers",
+      "pca": [
+        2.6109584590783212,
+        -1.2894495822279834,
+        0.8317094042588344
+      ]
+    },
+    {
+      "player": "Jalen Smith",
+      "player_id": "smithja04",
+      "team": "CHI",
+      "pos": "C",
+      "cluster": 3,
+      "archetype": "Two-Way Frontcourt",
+      "pca": [
+        -1.5720764684380368,
+        -0.8747272883184625,
+        -2.0558711679176924
+      ]
+    },
+    {
+      "player": "Jalen Suggs",
+      "player_id": "suggsja01",
+      "team": "ORL",
+      "pos": "PG",
+      "cluster": 1,
+      "archetype": "Secondary Playmakers",
+      "pca": [
+        1.4207651242664308,
+        1.2350464381328612,
+        1.6056602523865355
+      ]
+    },
+    {
+      "player": "Jalen Williams",
+      "player_id": "willija06",
+      "team": "OKC",
+      "pos": "SG",
+      "cluster": 1,
+      "archetype": "Secondary Playmakers",
+      "pca": [
+        -0.09635704665195619,
+        2.2197011436579124,
+        1.9073987939179593
+      ]
+    },
+    {
+      "player": "Jalen Wilson",
+      "player_id": "wilsoja03",
+      "team": "BRK",
+      "pos": "PF",
+      "cluster": 2,
+      "archetype": "Defensive Specialists",
+      "pca": [
+        0.6390867106208727,
+        -0.5816273178464139,
+        -0.9272489775331942
+      ]
+    },
+    {
+      "player": "Jamal Murray",
+      "player_id": "murraja01",
+      "team": "DEN",
+      "pos": "PG",
+      "cluster": 4,
+      "archetype": "High-Volume Scorers",
+      "pca": [
+        1.167856841427327,
+        3.2635695502798105,
+        0.14395171639958199
+      ]
+    },
+    {
+      "player": "Jamal Shead",
+      "player_id": "sheadja01",
+      "team": "TOR",
+      "pos": "PG",
+      "cluster": 1,
+      "archetype": "Secondary Playmakers",
+      "pca": [
+        2.599125503089235,
+        -0.3841359709681831,
+        3.6353861467217414
+      ]
+    },
+    {
+      "player": "James Harden",
+      "player_id": "hardeja01",
+      "team": "LAC/CLE",
+      "pos": "PG",
+      "cluster": 6,
+      "archetype": "Primary Shot Creators",
+      "pca": [
+        0.2948116178824888,
+        4.430808989711942,
+        0.46131787349564823
+      ]
+    },
+    {
+      "player": "Jamir Watkins",
+      "player_id": "watkija01",
+      "team": "WAS",
+      "pos": "SG",
+      "cluster": 2,
+      "archetype": "Defensive Specialists",
+      "pca": [
+        -0.24635443297348214,
+        -1.9196402745265821,
+        0.21617320872207066
+      ]
+    },
+    {
+      "player": "Jarace Walker",
+      "player_id": "walkeja02",
+      "team": "IND",
+      "pos": "PF",
+      "cluster": 3,
+      "archetype": "Two-Way Frontcourt",
+      "pca": [
+        0.5505937202798327,
+        0.518056465215112,
+        -0.5603735781362246
+      ]
+    },
+    {
+      "player": "Jared McCain",
+      "player_id": "mccaija01",
+      "team": "PHI/OKC",
+      "pos": "SG",
+      "cluster": 0,
+      "archetype": "Floor Spacers",
+      "pca": [
+        2.1257019744664576,
+        -0.2541473395316503,
+        -1.129569296893451
+      ]
+    },
+    {
+      "player": "Jaren Jackson Jr.",
+      "player_id": "jacksja02",
+      "team": "MEM/UTA",
+      "pos": "C",
+      "cluster": 3,
+      "archetype": "Two-Way Frontcourt",
+      "pca": [
+        -1.6653763112970952,
+        1.1438960864252654,
+        -1.3921095514274016
+      ]
+    },
+    {
+      "player": "Jarred Vanderbilt",
+      "player_id": "vandeja01",
+      "team": "LAL",
+      "pos": "PF",
+      "cluster": 2,
+      "archetype": "Defensive Specialists",
+      "pca": [
+        -0.7045689179709224,
+        -2.451431419593978,
+        0.8515547776430463
+      ]
+    },
+    {
+      "player": "Jarrett Allen",
+      "player_id": "allenja01",
+      "team": "CLE",
+      "pos": "C",
+      "cluster": 5,
+      "archetype": "Rim-Protecting Bigs",
+      "pca": [
+        -4.4226694395320205,
+        0.626573925890382,
+        -0.34438205152186874
+      ]
+    },
+    {
+      "player": "Javon Small",
+      "player_id": "smallja01",
+      "team": "MEM",
+      "pos": "PG",
+      "cluster": 1,
+      "archetype": "Secondary Playmakers",
+      "pca": [
+        0.667098567445543,
+        0.7178143571841491,
+        1.2089456602080473
+      ]
+    },
+    {
+      "player": "Javonte Green",
+      "player_id": "greenja02",
+      "team": "DET",
+      "pos": "SG",
+      "cluster": 2,
+      "archetype": "Defensive Specialists",
+      "pca": [
+        0.3211315208716494,
+        -1.5281488594980077,
+        -0.40157806770286536
+      ]
+    },
+    {
+      "player": "Jaxson Hayes",
+      "player_id": "hayesja02",
+      "team": "LAL",
+      "pos": "C",
+      "cluster": 5,
+      "archetype": "Rim-Protecting Bigs",
+      "pca": [
+        -4.831237569062354,
+        -1.6368939200676131,
+        -0.31738811745187806
+      ]
+    },
+    {
+      "player": "Jay Huff",
+      "player_id": "huffja01",
+      "team": "IND",
+      "pos": "C",
+      "cluster": 3,
+      "archetype": "Two-Way Frontcourt",
+      "pca": [
+        -0.8662141447979287,
+        -1.690750363375659,
+        -1.910380656624071
+      ]
+    },
+    {
+      "player": "Jaylen Brown",
+      "player_id": "brownja02",
+      "team": "BOS",
+      "pos": "SF",
+      "cluster": 6,
+      "archetype": "Primary Shot Creators",
+      "pca": [
+        -1.049622128090607,
+        4.9043829998739685,
+        -0.6781957023248143
+      ]
+    },
+    {
+      "player": "Jaylen Wells",
+      "player_id": "wellsja01",
+      "team": "MEM",
+      "pos": "SG",
+      "cluster": 0,
+      "archetype": "Floor Spacers",
+      "pca": [
+        1.177106646702418,
+        -0.329155576722107,
+        -1.0821940023996999
+      ]
+    },
+    {
+      "player": "Jaylin Williams",
+      "player_id": "willija07",
+      "team": "OKC",
+      "pos": "PF",
+      "cluster": 3,
+      "archetype": "Two-Way Frontcourt",
+      "pca": [
+        -0.09189007636501034,
+        -0.9963610173810463,
+        -0.4685480152060971
+      ]
+    },
+    {
+      "player": "Jaylon Tyson",
+      "player_id": "tysonja01",
+      "team": "CLE",
+      "pos": "SG",
+      "cluster": 3,
+      "archetype": "Two-Way Frontcourt",
+      "pca": [
+        0.04365166296911089,
+        -0.6485787497383301,
+        -0.8875335086516603
+      ]
+    },
+    {
+      "player": "Jerami Grant",
+      "player_id": "grantje01",
+      "team": "POR",
+      "pos": "PF",
+      "cluster": 4,
+      "archetype": "High-Volume Scorers",
+      "pca": [
+        -0.6470177031129306,
+        1.974030111222431,
+        -1.8313287458366072
+      ]
+    },
+    {
+      "player": "Jeremiah Fears",
+      "player_id": "fearsje01",
+      "team": "NOP",
+      "pos": "PG",
+      "cluster": 4,
+      "archetype": "High-Volume Scorers",
+      "pca": [
+        0.4560546161524608,
+        1.7519205079918012,
+        0.5990521452044606
+      ]
+    },
+    {
+      "player": "Jericho Sims",
+      "player_id": "simsje01",
+      "team": "MIL",
+      "pos": "C",
+      "cluster": 5,
+      "archetype": "Rim-Protecting Bigs",
+      "pca": [
+        -4.219157361657162,
+        -2.5877499414742853,
+        0.14710612366915107
+      ]
+    },
+    {
+      "player": "Jevon Carter",
+      "player_id": "carteje01",
+      "team": "CHI/ORL",
+      "pos": "PG",
+      "cluster": 0,
+      "archetype": "Floor Spacers",
+      "pca": [
+        3.283329949698846,
+        -1.1884515834792833,
+        -0.05923964266575463
+      ]
+    },
+    {
+      "player": "Jimmy Butler",
+      "player_id": "butleji01",
+      "team": "GSW",
+      "pos": "SF",
+      "cluster": 6,
+      "archetype": "Primary Shot Creators",
+      "pca": [
+        -1.977148790326447,
+        2.8615116367767857,
+        1.5168878043510794
+      ]
+    },
+    {
+      "player": "Jock Landale",
+      "player_id": "landajo01",
+      "team": "MEM/ATL",
+      "pos": "C",
+      "cluster": 3,
+      "archetype": "Two-Way Frontcourt",
+      "pca": [
+        -1.3846186368682134,
+        -1.1724120793828914,
+        -0.6022629995453781
+      ]
+    },
+    {
+      "player": "Joel Embiid",
+      "player_id": "embiijo01",
+      "team": "PHI",
+      "pos": "C",
+      "cluster": 6,
+      "archetype": "Primary Shot Creators",
+      "pca": [
+        -3.0393933316879758,
+        4.735142930416743,
+        -1.456761939318023
+      ]
+    },
+    {
+      "player": "John Collins",
+      "player_id": "collijo01",
+      "team": "LAC",
+      "pos": "PF",
+      "cluster": 3,
+      "archetype": "Two-Way Frontcourt",
+      "pca": [
+        -1.501244940534676,
+        -0.9579412171514716,
+        -1.5754210238235353
+      ]
+    },
+    {
+      "player": "John Konchar",
+      "player_id": "konchjo01",
+      "team": "MEM/UTA",
+      "pos": "SG",
+      "cluster": 2,
+      "archetype": "Defensive Specialists",
+      "pca": [
+        0.24713382901756153,
+        -2.959574283987481,
+        2.675965068221474
+      ]
+    },
+    {
+      "player": "Johnny Furphy",
+      "player_id": "furphjo01",
+      "team": "IND",
+      "pos": "SG",
+      "cluster": 2,
+      "archetype": "Defensive Specialists",
+      "pca": [
+        -0.3218597966532851,
+        -2.2677268641315877,
+        -0.0815608082817129
+      ]
+    },
+    {
+      "player": "Jonathan Kuminga",
+      "player_id": "kuminjo01",
+      "team": "GSW/ATL",
+      "pos": "PF",
+      "cluster": 3,
+      "archetype": "Two-Way Frontcourt",
+      "pca": [
+        -1.249505758720488,
+        1.5095765195361606,
+        -0.4465701050319475
+      ]
+    },
+    {
+      "player": "Jordan Clarkson",
+      "player_id": "clarkjo01",
+      "team": "NYK",
+      "pos": "SG",
+      "cluster": 0,
+      "archetype": "Floor Spacers",
+      "pca": [
+        1.0115794722584774,
+        -0.431568771928923,
+        -0.7909549484689868
+      ]
+    },
+    {
+      "player": "Jordan Goodwin",
+      "player_id": "goodwjo01",
+      "team": "PHO",
+      "pos": "PG",
+      "cluster": 2,
+      "archetype": "Defensive Specialists",
+      "pca": [
+        1.3854805749168513,
+        -1.5926272682873308,
+        1.020177219659746
+      ]
+    },
+    {
+      "player": "Jordan Miller",
+      "player_id": "millejo02",
+      "team": "LAC",
+      "pos": "SF",
+      "cluster": 1,
+      "archetype": "Secondary Playmakers",
+      "pca": [
+        -0.6670654104165988,
+        0.3801671212044822,
+        0.4214659885580942
+      ]
+    },
+    {
+      "player": "Jordan Poole",
+      "player_id": "poolejo01",
+      "team": "NOP",
+      "pos": "PG",
+      "cluster": 4,
+      "archetype": "High-Volume Scorers",
+      "pca": [
+        2.0622200550797745,
+        1.6962448345760297,
+        -1.159682562301222
+      ]
+    },
+    {
+      "player": "Jordan Walsh",
+      "player_id": "walshjo01",
+      "team": "BOS",
+      "pos": "PF",
+      "cluster": 2,
+      "archetype": "Defensive Specialists",
+      "pca": [
+        -1.0274315159499712,
+        -3.1151495648650447,
+        -0.33974812938960414
+      ]
+    },
+    {
+      "player": "Jose Alvarado",
+      "player_id": "alvarjo01",
+      "team": "NOP/NYK",
+      "pos": "PG",
+      "cluster": 1,
+      "archetype": "Secondary Playmakers",
+      "pca": [
+        2.7097828568418056,
+        -0.7940325185437521,
+        1.6106585287026436
+      ]
+    },
+    {
+      "player": "Josh Giddey",
+      "player_id": "giddejo01",
+      "team": "CHI",
+      "pos": "PG",
+      "cluster": 6,
+      "archetype": "Primary Shot Creators",
+      "pca": [
+        -0.057580306780076536,
+        3.278078334237086,
+        2.065706985401114
+      ]
+    },
+    {
+      "player": "Josh Green",
+      "player_id": "greenjo02",
+      "team": "CHO",
+      "pos": "SG",
+      "cluster": 0,
+      "archetype": "Floor Spacers",
+      "pca": [
+        1.4820462100015737,
+        -2.7814246991415423,
+        -0.9085147276536957
+      ]
+    },
+    {
+      "player": "Josh Hart",
+      "player_id": "hartjo01",
+      "team": "NYK",
+      "pos": "SF",
+      "cluster": 1,
+      "archetype": "Secondary Playmakers",
+      "pca": [
+        -0.097990843062555,
+        -0.414871762126729,
+        1.1762119143746959
+      ]
+    },
+    {
+      "player": "Josh Minott",
+      "player_id": "minotjo01",
+      "team": "BOS/BRK",
+      "pos": "PF",
+      "cluster": 2,
+      "archetype": "Defensive Specialists",
+      "pca": [
+        -0.3559941007275485,
+        -1.2579493246509224,
+        -1.1042070657917102
+      ]
+    },
+    {
+      "player": "Josh Okogie",
+      "player_id": "okogijo01",
+      "team": "HOU",
+      "pos": "SG",
+      "cluster": 2,
+      "archetype": "Defensive Specialists",
+      "pca": [
+        0.7726619619939417,
+        -2.733854056293403,
+        0.29361119267834274
+      ]
+    },
+    {
+      "player": "Jrue Holiday",
+      "player_id": "holidjr01",
+      "team": "POR",
+      "pos": "PG",
+      "cluster": 1,
+      "archetype": "Secondary Playmakers",
+      "pca": [
+        1.9789369167158914,
+        2.007120879555521,
+        0.6127539279728456
+      ]
+    },
+    {
+      "player": "Julian Champagnie",
+      "player_id": "champju02",
+      "team": "SAS",
+      "pos": "SF",
+      "cluster": 0,
+      "archetype": "Floor Spacers",
+      "pca": [
+        1.2220964619335886,
+        -1.3326952089459982,
+        -1.8005887502878803
+      ]
+    },
+    {
+      "player": "Julian Strawther",
+      "player_id": "strawju01",
+      "team": "DEN",
+      "pos": "SG",
+      "cluster": 0,
+      "archetype": "Floor Spacers",
+      "pca": [
+        0.8850564797542576,
+        -0.3818481084452271,
+        -0.9896893162337926
+      ]
+    },
+    {
+      "player": "Julius Randle",
+      "player_id": "randlju01",
+      "team": "MIN",
+      "pos": "PF",
+      "cluster": 6,
+      "archetype": "Primary Shot Creators",
+      "pca": [
+        -1.2198311629921665,
+        2.7801717722630177,
+        0.35833170180054447
+      ]
+    },
+    {
+      "player": "Justin Champagnie",
+      "player_id": "champju01",
+      "team": "WAS",
+      "pos": "SF",
+      "cluster": 3,
+      "archetype": "Two-Way Frontcourt",
+      "pca": [
+        -1.3372499471380626,
+        -1.6170422001287377,
+        -0.26948770846407194
+      ]
+    },
+    {
+      "player": "Justin Edwards",
+      "player_id": "edwarju01",
+      "team": "PHI",
+      "pos": "SF",
+      "cluster": 2,
+      "archetype": "Defensive Specialists",
+      "pca": [
+        1.9512158944832858,
+        -1.6392082706736197,
+        0.3723785410825034
+      ]
+    },
+    {
+      "player": "Jusuf Nurkić",
+      "player_id": "nurkiju01",
+      "team": "UTA",
+      "pos": "C",
+      "cluster": 3,
+      "archetype": "Two-Way Frontcourt",
+      "pca": [
+        -2.9013348146181293,
+        0.2621390835805302,
+        2.3362388280406994
+      ]
+    },
+    {
+      "player": "Kam Jones",
+      "player_id": "joneska03",
+      "team": "IND",
+      "pos": "SG",
+      "cluster": 1,
+      "archetype": "Secondary Playmakers",
+      "pca": [
+        3.1420244016488743,
+        -1.248970689686655,
+        2.639618898077749
+      ]
+    },
+    {
+      "player": "Karl-Anthony Towns",
+      "player_id": "townska01",
+      "team": "NYK",
+      "pos": "C",
+      "cluster": 3,
+      "archetype": "Two-Way Frontcourt",
+      "pca": [
+        -3.4555564686228735,
+        1.8087280775151127,
+        -0.9516022130068038
+      ]
+    },
+    {
+      "player": "Kasparas Jakučionis",
+      "player_id": "jakucka01",
+      "team": "MIA",
+      "pos": "PG",
+      "cluster": 2,
+      "archetype": "Defensive Specialists",
+      "pca": [
+        0.905014458878355,
+        -1.1482268219141405,
+        0.9509405492454542
+      ]
+    },
+    {
+      "player": "Kawhi Leonard",
+      "player_id": "leonaka01",
+      "team": "LAC",
+      "pos": "SF",
+      "cluster": 4,
+      "archetype": "High-Volume Scorers",
+      "pca": [
+        -0.2532847737890421,
+        4.059984003648353,
+        -1.076904883331952
+      ]
+    },
+    {
+      "player": "Kel'el Ware",
+      "player_id": "wareke01",
+      "team": "MIA",
+      "pos": "C",
+      "cluster": 3,
+      "archetype": "Two-Way Frontcourt",
+      "pca": [
+        -2.647497773614011,
+        -1.5742102577645243,
+        -2.035865685287545
+      ]
+    },
+    {
+      "player": "Keldon Johnson",
+      "player_id": "johnske04",
+      "team": "SAS",
+      "pos": "SF",
+      "cluster": 3,
+      "archetype": "Two-Way Frontcourt",
+      "pca": [
+        -0.7446153914157332,
+        -0.10450581533329494,
+        -1.3980811113209097
+      ]
+    },
+    {
+      "player": "Kelly Oubre Jr.",
+      "player_id": "oubreke01",
+      "team": "PHI",
+      "pos": "SF",
+      "cluster": 2,
+      "archetype": "Defensive Specialists",
+      "pca": [
+        0.05603412595782095,
+        -0.6870025773135423,
+        -0.8429068201111298
+      ]
+    },
+    {
+      "player": "Kenrich Williams",
+      "player_id": "willike04",
+      "team": "OKC",
+      "pos": "PF",
+      "cluster": 0,
+      "archetype": "Floor Spacers",
+      "pca": [
+        0.4530166565852904,
+        -0.7729441352749147,
+        -0.09084956941842964
+      ]
+    },
+    {
+      "player": "Kentavious Caldwell-Pope",
+      "player_id": "caldwke01",
+      "team": "MEM",
+      "pos": "SG",
+      "cluster": 1,
+      "archetype": "Secondary Playmakers",
+      "pca": [
+        1.8136648647042113,
+        -0.08447329317487008,
+        0.7685982505928335
+      ]
+    },
+    {
+      "player": "Keon Ellis",
+      "player_id": "elliske01",
+      "team": "SAC/CLE",
+      "pos": "SG",
+      "cluster": 2,
+      "archetype": "Defensive Specialists",
+      "pca": [
+        1.314201903548369,
+        -2.564379570851728,
+        -0.21195813814005518
+      ]
+    },
+    {
+      "player": "Kevin Durant",
+      "player_id": "duranke01",
+      "team": "HOU",
+      "pos": "SF",
+      "cluster": 4,
+      "archetype": "High-Volume Scorers",
+      "pca": [
+        -0.6760943086589295,
+        3.151616485124579,
+        -1.1756883698370615
+      ]
+    },
+    {
+      "player": "Kevin Huerter",
+      "player_id": "huertke01",
+      "team": "CHI/DET",
+      "pos": "SF",
+      "cluster": 0,
+      "archetype": "Floor Spacers",
+      "pca": [
+        1.7975218419301644,
+        -0.5430967829060912,
+        0.06718010967977742
+      ]
+    },
+    {
+      "player": "Kevin Love",
+      "player_id": "loveke01",
+      "team": "UTA",
+      "pos": "PF",
+      "cluster": 3,
+      "archetype": "Two-Way Frontcourt",
+      "pca": [
+        -0.02240523090358129,
+        -0.8862431063908243,
+        -0.8081951129598638
+      ]
+    },
+    {
+      "player": "Kevin Porter Jr.",
+      "player_id": "porteke02",
+      "team": "MIL",
+      "pos": "PG",
+      "cluster": 1,
+      "archetype": "Secondary Playmakers",
+      "pca": [
+        0.1616078684116789,
+        2.018351868014003,
+        2.8020331642465637
+      ]
+    },
+    {
+      "player": "Keyonte George",
+      "player_id": "georgke01",
+      "team": "UTA",
+      "pos": "PG",
+      "cluster": 6,
+      "archetype": "Primary Shot Creators",
+      "pca": [
+        0.1095742860991541,
+        4.12770965663051,
+        0.06014095792335377
+      ]
+    },
+    {
+      "player": "Khris Middleton",
+      "player_id": "middlkh01",
+      "team": "WAS/DAL",
+      "pos": "SF",
+      "cluster": 1,
+      "archetype": "Secondary Playmakers",
+      "pca": [
+        0.16228100524941333,
+        0.3238672586134859,
+        0.4721091995453531
+      ]
+    },
+    {
+      "player": "Klay Thompson",
+      "player_id": "thompkl01",
+      "team": "DAL",
+      "pos": "SF",
+      "cluster": 0,
+      "archetype": "Floor Spacers",
+      "pca": [
+        3.60331815660642,
+        0.1869541092814321,
+        -2.757384623654017
+      ]
+    },
+    {
+      "player": "Kobe Brown",
+      "player_id": "brownko01",
+      "team": "LAC/IND",
+      "pos": "PF",
+      "cluster": 0,
+      "archetype": "Floor Spacers",
+      "pca": [
+        0.16466583311888464,
+        -1.2637230503968373,
+        -0.6222749593281547
+      ]
+    },
+    {
+      "player": "Kobe Sanders",
+      "player_id": "sandeko01",
+      "team": "LAC",
+      "pos": "SG",
+      "cluster": 2,
+      "archetype": "Defensive Specialists",
+      "pca": [
+        0.7992522925403279,
+        -1.4199435362989732,
+        -0.204373857422531
+      ]
+    },
+    {
+      "player": "Kon Knueppel",
+      "player_id": "knuepko01",
+      "team": "CHO",
+      "pos": "SF",
+      "cluster": 4,
+      "archetype": "High-Volume Scorers",
+      "pca": [
+        1.0820816876097414,
+        1.0228969572107844,
+        -1.684958897064628
+      ]
+    },
+    {
+      "player": "Kris Dunn",
+      "player_id": "dunnkr01",
+      "team": "LAC",
+      "pos": "PG",
+      "cluster": 2,
+      "archetype": "Defensive Specialists",
+      "pca": [
+        1.2917865892967613,
+        -1.9879329279005062,
+        2.2389664618872813
+      ]
+    },
+    {
+      "player": "Kris Murray",
+      "player_id": "murrakr01",
+      "team": "POR",
+      "pos": "SF",
+      "cluster": 2,
+      "archetype": "Defensive Specialists",
+      "pca": [
+        0.4251824395302429,
+        -2.754850289617365,
+        0.4129978583499972
+      ]
+    },
+    {
+      "player": "Kristaps Porziņģis",
+      "player_id": "porzikr01",
+      "team": "ATL/GSW",
+      "pos": "C",
+      "cluster": 3,
+      "archetype": "Two-Way Frontcourt",
+      "pca": [
+        -1.9076296873181877,
+        1.9618203520339696,
+        -1.3425442564419323
+      ]
+    },
+    {
+      "player": "Kyle Anderson",
+      "player_id": "anderky01",
+      "team": "UTA/MEM/MIN",
+      "pos": "SF",
+      "cluster": 2,
+      "archetype": "Defensive Specialists",
+      "pca": [
+        -1.5802320214983125,
+        -1.5703613846462088,
+        3.295315288137715
+      ]
+    },
+    {
+      "player": "Kyle Filipowski",
+      "player_id": "filipky01",
+      "team": "UTA",
+      "pos": "C",
+      "cluster": 3,
+      "archetype": "Two-Way Frontcourt",
+      "pca": [
+        -2.186656402778565,
+        -0.00846510948585411,
+        0.29432168829918787
+      ]
+    },
+    {
+      "player": "Kyle Kuzma",
+      "player_id": "kuzmaky01",
+      "team": "MIL",
+      "pos": "PF",
+      "cluster": 3,
+      "archetype": "Two-Way Frontcourt",
+      "pca": [
+        -0.23077357775447638,
+        0.537341234736311,
+        -0.44272222417429075
+      ]
+    },
+    {
+      "player": "Kyshawn George",
+      "player_id": "georgky01",
+      "team": "WAS",
+      "pos": "SF",
+      "cluster": 3,
+      "archetype": "Two-Way Frontcourt",
+      "pca": [
+        -0.1211019610446632,
+        0.8507161396420337,
+        0.33795522073641027
+      ]
+    },
+    {
+      "player": "LaMelo Ball",
+      "player_id": "ballla01",
+      "team": "CHO",
+      "pos": "PG",
+      "cluster": 4,
+      "archetype": "High-Volume Scorers",
+      "pca": [
+        2.5211895860936187,
+        3.6800239854655534,
+        0.5001925880538169
+      ]
+    },
+    {
+      "player": "Landry Shamet",
+      "player_id": "shamela01",
+      "team": "NYK",
+      "pos": "SG",
+      "cluster": 0,
+      "archetype": "Floor Spacers",
+      "pca": [
+        2.382555652876844,
+        -1.279030256054308,
+        -1.1666057097541123
+      ]
+    },
+    {
+      "player": "Lauri Markkanen",
+      "player_id": "markkla01",
+      "team": "UTA",
+      "pos": "PF",
+      "cluster": 4,
+      "archetype": "High-Volume Scorers",
+      "pca": [
+        -0.46558570555920537,
+        2.5747603057296375,
+        -2.474777230162689
+      ]
+    },
+    {
+      "player": "LeBron James",
+      "player_id": "jamesle01",
+      "team": "LAL",
+      "pos": "SF",
+      "cluster": 6,
+      "archetype": "Primary Shot Creators",
+      "pca": [
+        -0.30625926907778644,
+        3.3567222521501208,
+        1.2391852175473783
+      ]
+    },
+    {
+      "player": "Leonard Miller",
+      "player_id": "millele01",
+      "team": "MIN/CHI",
+      "pos": "SF",
+      "cluster": 3,
+      "archetype": "Two-Way Frontcourt",
+      "pca": [
+        -1.2493310731460388,
+        -0.7999101399491487,
+        -1.6011793718761989
+      ]
+    },
+    {
+      "player": "Lonzo Ball",
+      "player_id": "balllo01",
+      "team": "CLE",
+      "pos": "PG",
+      "cluster": 1,
+      "archetype": "Secondary Playmakers",
+      "pca": [
+        3.1755305823774007,
+        -1.2801655714816622,
+        2.530337306325637
+      ]
+    },
+    {
+      "player": "Luguentz Dort",
+      "player_id": "dortlu01",
+      "team": "OKC",
+      "pos": "SF",
+      "cluster": 0,
+      "archetype": "Floor Spacers",
+      "pca": [
+        2.0078602302031796,
+        -2.5907308358115055,
+        -0.942617308086712
+      ]
+    },
+    {
+      "player": "Luka Dončić",
+      "player_id": "doncilu01",
+      "team": "LAL",
+      "pos": "PG",
+      "cluster": 6,
+      "archetype": "Primary Shot Creators",
+      "pca": [
+        -0.386429548804022,
+        6.792561773678982,
+        -0.3313820524716048
+      ]
+    },
+    {
+      "player": "Luka Garza",
+      "player_id": "garzalu01",
+      "team": "BOS",
+      "pos": "C",
+      "cluster": 5,
+      "archetype": "Rim-Protecting Bigs",
+      "pca": [
+        -2.94558314864265,
+        -1.5945362598723172,
+        -1.047802216071402
+      ]
+    },
+    {
+      "player": "Luke Kennard",
+      "player_id": "kennalu01",
+      "team": "ATL/LAL",
+      "pos": "SG",
+      "cluster": 0,
+      "archetype": "Floor Spacers",
+      "pca": [
+        1.5304246988536168,
+        -1.3996819163424288,
+        0.029865657034270448
+      ]
+    },
+    {
+      "player": "Luke Kornet",
+      "player_id": "kornelu01",
+      "team": "SAS",
+      "pos": "C",
+      "cluster": 5,
+      "archetype": "Rim-Protecting Bigs",
+      "pca": [
+        -3.5813255026041704,
+        -2.5641386146732525,
+        1.9923816968807642
+      ]
+    },
+    {
+      "player": "Malik Monk",
+      "player_id": "monkma01",
+      "team": "SAC",
+      "pos": "SG",
+      "cluster": 4,
+      "archetype": "High-Volume Scorers",
+      "pca": [
+        1.8765482447050936,
+        1.1742823039634394,
+        -0.5805523122979758
+      ]
+    },
+    {
+      "player": "Marcus Smart",
+      "player_id": "smartma01",
+      "team": "LAL",
+      "pos": "SG",
+      "cluster": 2,
+      "archetype": "Defensive Specialists",
+      "pca": [
+        1.4629073169597022,
+        -1.2134244436070727,
+        0.8031863948945822
+      ]
+    },
+    {
+      "player": "Mark Williams",
+      "player_id": "willima07",
+      "team": "PHO",
+      "pos": "C",
+      "cluster": 5,
+      "archetype": "Rim-Protecting Bigs",
+      "pca": [
+        -4.961181297304418,
+        -1.0543730831346,
+        -0.510711500043989
+      ]
+    },
+    {
+      "player": "Marvin Bagley III",
+      "player_id": "baglema01",
+      "team": "WAS/DAL",
+      "pos": "PF",
+      "cluster": 5,
+      "archetype": "Rim-Protecting Bigs",
+      "pca": [
+        -3.8991906902344855,
+        -0.6411967710780792,
+        -0.6303708972580558
+      ]
+    },
+    {
+      "player": "Matas Buzelis",
+      "player_id": "buzelma01",
+      "team": "CHI",
+      "pos": "PF",
+      "cluster": 3,
+      "archetype": "Two-Way Frontcourt",
+      "pca": [
+        -0.5958849426545102,
+        0.6405970090040162,
+        -2.111911112084995
+      ]
+    },
+    {
+      "player": "Matisse Thybulle",
+      "player_id": "thybuma01",
+      "team": "POR",
+      "pos": "SG",
+      "cluster": 2,
+      "archetype": "Defensive Specialists",
+      "pca": [
+        1.035678196711804,
+        -1.8946522986348637,
+        1.2638849603226527
+      ]
+    },
+    {
+      "player": "Max Christie",
+      "player_id": "chrisma02",
+      "team": "DAL",
+      "pos": "SG",
+      "cluster": 0,
+      "archetype": "Floor Spacers",
+      "pca": [
+        1.78525164399764,
+        -0.6286851413853504,
+        -1.6483060470941573
+      ]
+    },
+    {
+      "player": "Maxime Raynaud",
+      "player_id": "raynama01",
+      "team": "SAC",
+      "pos": "C",
+      "cluster": 3,
+      "archetype": "Two-Way Frontcourt",
+      "pca": [
+        -2.5638570000129963,
+        -0.8982288704771304,
+        -0.9352007746371084
+      ]
+    },
+    {
+      "player": "Micah Potter",
+      "player_id": "pottemi01",
+      "team": "IND",
+      "pos": "C",
+      "cluster": 3,
+      "archetype": "Two-Way Frontcourt",
+      "pca": [
+        -1.2391652908788897,
+        -0.18530424436347298,
+        -1.6918097213972096
+      ]
+    },
+    {
+      "player": "Michael Porter Jr.",
+      "player_id": "portemi01",
+      "team": "BRK",
+      "pos": "SF",
+      "cluster": 4,
+      "archetype": "High-Volume Scorers",
+      "pca": [
+        0.5567671987781834,
+        2.7413103174663456,
+        -2.174400341051505
+      ]
+    },
+    {
+      "player": "Mikal Bridges",
+      "player_id": "bridgmi01",
+      "team": "NYK",
+      "pos": "SF",
+      "cluster": 0,
+      "archetype": "Floor Spacers",
+      "pca": [
+        1.8859838449092032,
+        -1.0724688640693671,
+        0.9190658538634449
+      ]
+    },
+    {
+      "player": "Mike Conley",
+      "player_id": "conlemi01",
+      "team": "MIN",
+      "pos": "PG",
+      "cluster": 0,
+      "archetype": "Floor Spacers",
+      "pca": [
+        2.964394404434147,
+        -1.883942759098352,
+        2.490321792273097
+      ]
+    },
+    {
+      "player": "Miles Bridges",
+      "player_id": "bridgmi02",
+      "team": "CHO",
+      "pos": "PF",
+      "cluster": 4,
+      "archetype": "High-Volume Scorers",
+      "pca": [
+        0.6609103828134636,
+        0.8531315548547548,
+        -0.9231515020571956
+      ]
+    },
+    {
+      "player": "Miles McBride",
+      "player_id": "mcbrimi01",
+      "team": "NYK",
+      "pos": "SG",
+      "cluster": 0,
+      "archetype": "Floor Spacers",
+      "pca": [
+        3.062477411697428,
+        -0.7823600053174175,
+        -0.3202783116047071
+      ]
+    },
+    {
+      "player": "Mitchell Robinson",
+      "player_id": "robinmi01",
+      "team": "NYK",
+      "pos": "C",
+      "cluster": 5,
+      "archetype": "Rim-Protecting Bigs",
+      "pca": [
+        -6.618892403112527,
+        -3.2903059569998345,
+        0.5731515750474402
+      ]
+    },
+    {
+      "player": "Moses Moody",
+      "player_id": "moodymo01",
+      "team": "GSW",
+      "pos": "SG",
+      "cluster": 0,
+      "archetype": "Floor Spacers",
+      "pca": [
+        1.3844307364932358,
+        -0.7963121573746712,
+        -1.4795964911222126
+      ]
+    },
+    {
+      "player": "Mouhamed Gueye",
+      "player_id": "gueyemo02",
+      "team": "ATL",
+      "pos": "PF",
+      "cluster": 2,
+      "archetype": "Defensive Specialists",
+      "pca": [
+        -0.576312005945,
+        -2.9459501816473503,
+        0.7191776249423295
+      ]
+    },
+    {
+      "player": "Moussa Diabaté",
+      "player_id": "diabamo01",
+      "team": "CHO",
+      "pos": "C",
+      "cluster": 5,
+      "archetype": "Rim-Protecting Bigs",
+      "pca": [
+        -4.6429948717169305,
+        -2.2639983866938067,
+        0.8628030748075503
+      ]
+    },
+    {
+      "player": "Myles Turner",
+      "player_id": "turnemy01",
+      "team": "MIL",
+      "pos": "C",
+      "cluster": 3,
+      "archetype": "Two-Way Frontcourt",
+      "pca": [
+        -0.8059783919413842,
+        -1.1157854270634968,
+        -1.902072440893976
+      ]
+    },
+    {
+      "player": "Nae'Qwan Tomlin",
+      "player_id": "tomlina01",
+      "team": "CLE",
+      "pos": "PF",
+      "cluster": 2,
+      "archetype": "Defensive Specialists",
+      "pca": [
+        -0.7438809048919031,
+        -2.536114047152003,
+        0.10159378929760862
+      ]
+    },
+    {
+      "player": "Naji Marshall",
+      "player_id": "marshna01",
+      "team": "DAL",
+      "pos": "SF",
+      "cluster": 1,
+      "archetype": "Secondary Playmakers",
+      "pca": [
+        -0.42348243192275675,
+        0.9672325567988221,
+        0.45613818597903416
+      ]
+    },
+    {
+      "player": "Naz Reid",
+      "player_id": "reidna01",
+      "team": "MIN",
+      "pos": "C",
+      "cluster": 3,
+      "archetype": "Two-Way Frontcourt",
+      "pca": [
+        -0.005676114828588438,
+        -0.17136351309754938,
+        -1.2189452147048343
+      ]
+    },
+    {
+      "player": "Neemias Queta",
+      "player_id": "quetane01",
+      "team": "BOS",
+      "pos": "C",
+      "cluster": 5,
+      "archetype": "Rim-Protecting Bigs",
+      "pca": [
+        -4.707808418631754,
+        -2.0735130339173526,
+        0.1371497101632483
+      ]
+    },
+    {
+      "player": "Nic Claxton",
+      "player_id": "claxtni01",
+      "team": "BRK",
+      "pos": "C",
+      "cluster": 5,
+      "archetype": "Rim-Protecting Bigs",
+      "pca": [
+        -2.926034870300789,
+        -0.4181339920704301,
+        1.4224733157840568
+      ]
+    },
+    {
+      "player": "Nickeil Alexander-Walker",
+      "player_id": "alexani01",
+      "team": "ATL",
+      "pos": "SG",
+      "cluster": 4,
+      "archetype": "High-Volume Scorers",
+      "pca": [
+        1.192559873363355,
+        1.5720278885725878,
+        -1.036727874306559
+      ]
+    },
+    {
+      "player": "Nicolas Batum",
+      "player_id": "batumni01",
+      "team": "LAC",
+      "pos": "PF",
+      "cluster": 0,
+      "archetype": "Floor Spacers",
+      "pca": [
+        2.389342958581031,
+        -3.5415629057647493,
+        -1.0985627954654567
+      ]
+    },
+    {
+      "player": "Nikola Jokić",
+      "player_id": "jokicni01",
+      "team": "DEN",
+      "pos": "C",
+      "cluster": 6,
+      "archetype": "Primary Shot Creators",
+      "pca": [
+        -2.9006329670197215,
+        4.866123955995434,
+        1.9374562790122807
+      ]
+    },
+    {
+      "player": "Nikola Jović",
+      "player_id": "jovicni01",
+      "team": "MIA",
+      "pos": "PF",
+      "cluster": 1,
+      "archetype": "Secondary Playmakers",
+      "pca": [
+        0.5833803967448009,
+        0.9766394682430674,
+        0.09439500482888494
+      ]
+    },
+    {
+      "player": "Nikola Vučević",
+      "player_id": "vucevni01",
+      "team": "CHI/BOS",
+      "pos": "C",
+      "cluster": 3,
+      "archetype": "Two-Way Frontcourt",
+      "pca": [
+        -0.22890477659334746,
+        -0.09088493884265063,
+        -0.38055898996218246
+      ]
+    },
+    {
+      "player": "Nique Clifford",
+      "player_id": "cliffni01",
+      "team": "SAC",
+      "pos": "SG",
+      "cluster": 2,
+      "archetype": "Defensive Specialists",
+      "pca": [
+        0.898650918461408,
+        -1.1101045579409579,
+        0.537242276986839
+      ]
+    },
+    {
+      "player": "Noah Clowney",
+      "player_id": "clownno01",
+      "team": "BRK",
+      "pos": "PF",
+      "cluster": 3,
+      "archetype": "Two-Way Frontcourt",
+      "pca": [
+        0.13207786017784798,
+        0.0017293875805064712,
+        -1.5528598082959744
+      ]
+    },
+    {
+      "player": "Nolan Traoré",
+      "player_id": "traorno01",
+      "team": "BRK",
+      "pos": "PG",
+      "cluster": 1,
+      "archetype": "Secondary Playmakers",
+      "pca": [
+        1.4450136780953746,
+        0.8380282386291225,
+        1.4927398336377944
+      ]
+    },
+    {
+      "player": "Norman Powell",
+      "player_id": "powelno01",
+      "team": "MIA",
+      "pos": "SG",
+      "cluster": 4,
+      "archetype": "High-Volume Scorers",
+      "pca": [
+        0.3185819281394958,
+        2.850852948164429,
+        -1.7739906875733298
+      ]
+    },
+    {
+      "player": "OG Anunoby",
+      "player_id": "anunoog01",
+      "team": "NYK",
+      "pos": "PF",
+      "cluster": 3,
+      "archetype": "Two-Way Frontcourt",
+      "pca": [
+        0.00660809516256882,
+        -0.06713902356572207,
+        -1.0501423747811878
+      ]
+    },
+    {
+      "player": "Ochai Agbaji",
+      "player_id": "agbajoc01",
+      "team": "TOR/BRK",
+      "pos": "SG",
+      "cluster": 2,
+      "archetype": "Defensive Specialists",
+      "pca": [
+        0.7270609134003113,
+        -2.399412189432005,
+        -0.5917995966243945
+      ]
+    },
+    {
+      "player": "Olivier-Maxence Prosper",
+      "player_id": "prospol01",
+      "team": "MEM",
+      "pos": "PF",
+      "cluster": 3,
+      "archetype": "Two-Way Frontcourt",
+      "pca": [
+        -1.0691302826578135,
+        -0.12635092253538427,
+        -1.356237003739714
+      ]
+    },
+    {
+      "player": "Onyeka Okongwu",
+      "player_id": "okongon01",
+      "team": "ATL",
+      "pos": "C",
+      "cluster": 3,
+      "archetype": "Two-Way Frontcourt",
+      "pca": [
+        -0.9173847322300918,
+        -0.42242753160548463,
+        -0.4074902290195142
+      ]
+    },
+    {
+      "player": "Oscar Tshiebwe",
+      "player_id": "tshieos01",
+      "team": "UTA",
+      "pos": "C",
+      "cluster": 5,
+      "archetype": "Rim-Protecting Bigs",
+      "pca": [
+        -4.261219908356348,
+        -1.0109728169322234,
+        0.43186609245797836
+      ]
+    },
+    {
+      "player": "Oso Ighodaro",
+      "player_id": "ighodos01",
+      "team": "PHO",
+      "pos": "PF",
+      "cluster": 5,
+      "archetype": "Rim-Protecting Bigs",
+      "pca": [
+        -3.0640732969726194,
+        -2.1990027578903852,
+        1.677179211461922
+      ]
+    },
+    {
+      "player": "Ousmane Dieng",
+      "player_id": "diengou01",
+      "team": "OKC/MIL",
+      "pos": "PF",
+      "cluster": 0,
+      "archetype": "Floor Spacers",
+      "pca": [
+        1.47773354719602,
+        -0.3910358267038884,
+        0.011624853317236278
+      ]
+    },
+    {
+      "player": "P.J. Washington",
+      "player_id": "washipj01",
+      "team": "DAL",
+      "pos": "PF",
+      "cluster": 3,
+      "archetype": "Two-Way Frontcourt",
+      "pca": [
+        -0.9134809846642994,
+        -0.2175261564527081,
+        -1.036386210271595
+      ]
+    },
+    {
+      "player": "Paolo Banchero",
+      "player_id": "banchpa01",
+      "team": "ORL",
+      "pos": "PF",
+      "cluster": 6,
+      "archetype": "Primary Shot Creators",
+      "pca": [
+        -2.016294090064474,
+        3.6854945486345434,
+        -0.0750984827393764
+      ]
+    },
+    {
+      "player": "Pascal Siakam",
+      "player_id": "siakapa01",
+      "team": "IND",
+      "pos": "PF",
+      "cluster": 4,
+      "archetype": "High-Volume Scorers",
+      "pca": [
+        -0.7923009553829246,
+        2.9512320508914023,
+        -0.5635085667719564
+      ]
+    },
+    {
+      "player": "Pat Spencer",
+      "player_id": "spencpa01",
+      "team": "GSW",
+      "pos": "PG",
+      "cluster": 1,
+      "archetype": "Secondary Playmakers",
+      "pca": [
+        1.9761410752805932,
+        0.036815342916225686,
+        2.048347554899794
+      ]
+    },
+    {
+      "player": "Patrick Williams",
+      "player_id": "willipa01",
+      "team": "CHI",
+      "pos": "PF",
+      "cluster": 0,
+      "archetype": "Floor Spacers",
+      "pca": [
+        1.713388471409595,
+        -1.2301235854338193,
+        -0.5377328535163037
+      ]
+    },
+    {
+      "player": "Paul George",
+      "player_id": "georgpa01",
+      "team": "PHI",
+      "pos": "PF",
+      "cluster": 4,
+      "archetype": "High-Volume Scorers",
+      "pca": [
+        1.14639940159093,
+        1.0061880682672584,
+        -0.04897107375919032
+      ]
+    },
+    {
+      "player": "Payton Pritchard",
+      "player_id": "pritcpa01",
+      "team": "BOS",
+      "pos": "PG",
+      "cluster": 0,
+      "archetype": "Floor Spacers",
+      "pca": [
+        2.734511969605886,
+        0.5839488722980238,
+        0.41444395174668447
+      ]
+    },
+    {
+      "player": "Pelle Larsson",
+      "player_id": "larsspe01",
+      "team": "MIA",
+      "pos": "SG",
+      "cluster": 1,
+      "archetype": "Secondary Playmakers",
+      "pca": [
+        -0.4281766595518568,
+        0.23108010329943218,
+        0.6899298949317102
+      ]
+    },
+    {
+      "player": "Pete Nance",
+      "player_id": "nancepe01",
+      "team": "MIL",
+      "pos": "PF",
+      "cluster": 0,
+      "archetype": "Floor Spacers",
+      "pca": [
+        1.0215855159151654,
+        -2.5024398493185473,
+        -1.3156146639206976
+      ]
+    },
+    {
+      "player": "Peyton Watson",
+      "player_id": "watsope01",
+      "team": "DEN",
+      "pos": "SF",
+      "cluster": 3,
+      "archetype": "Two-Way Frontcourt",
+      "pca": [
+        -1.2009470910743707,
+        0.04556809852658567,
+        -0.8990273607265473
+      ]
+    },
+    {
+      "player": "Precious Achiuwa",
+      "player_id": "achiupr01",
+      "team": "SAC",
+      "pos": "C",
+      "cluster": 3,
+      "archetype": "Two-Way Frontcourt",
+      "pca": [
+        -1.8884539615874514,
+        -1.3782348607471615,
+        0.00968181518945982
+      ]
+    },
+    {
+      "player": "Quentin Grimes",
+      "player_id": "grimequ01",
+      "team": "PHI",
+      "pos": "SG",
+      "cluster": 1,
+      "archetype": "Secondary Playmakers",
+      "pca": [
+        0.6858275759727664,
+        0.378190311294988,
+        -0.31086346129855613
+      ]
+    },
+    {
+      "player": "Quenton Jackson",
+      "player_id": "jacksqu01",
+      "team": "IND",
+      "pos": "PG",
+      "cluster": 1,
+      "archetype": "Secondary Playmakers",
+      "pca": [
+        -0.02655525221554645,
+        1.1040680833827305,
+        0.9877462831345638
+      ]
+    },
+    {
+      "player": "Quinten Post",
+      "player_id": "postqu01",
+      "team": "GSW",
+      "pos": "PF",
+      "cluster": 3,
+      "archetype": "Two-Way Frontcourt",
+      "pca": [
+        0.6660151551551677,
+        -1.317673435741349,
+        -1.4590565236417747
+      ]
+    },
+    {
+      "player": "RJ Barrett",
+      "player_id": "barrerj01",
+      "team": "TOR",
+      "pos": "SF",
+      "cluster": 4,
+      "archetype": "High-Volume Scorers",
+      "pca": [
+        -0.4392497224192353,
+        1.876287366357845,
+        -0.7539411392091866
+      ]
+    },
+    {
+      "player": "Rayan Rupert",
+      "player_id": "ruperra01",
+      "team": "POR/MEM",
+      "pos": "SG",
+      "cluster": 2,
+      "archetype": "Defensive Specialists",
+      "pca": [
+        0.5497670509860278,
+        -2.0503430577495405,
+        0.6219790659369212
+      ]
+    },
+    {
+      "player": "Reed Sheppard",
+      "player_id": "sheppre01",
+      "team": "HOU",
+      "pos": "SG",
+      "cluster": 0,
+      "archetype": "Floor Spacers",
+      "pca": [
+        2.4892242844494756,
+        0.13702046219306196,
+        0.0403026525311971
+      ]
+    },
+    {
+      "player": "Robert Williams",
+      "player_id": "williro04",
+      "team": "POR",
+      "pos": "C",
+      "cluster": 5,
+      "archetype": "Rim-Protecting Bigs",
+      "pca": [
+        -5.320516703026878,
+        -2.4619820320224806,
+        -0.820354671667988
+      ]
+    },
+    {
+      "player": "Ron Holland",
+      "player_id": "hollaro01",
+      "team": "DET",
+      "pos": "SF",
+      "cluster": 2,
+      "archetype": "Defensive Specialists",
+      "pca": [
+        -0.7369898210041563,
+        -0.8410161165679436,
+        0.39759464449539034
+      ]
+    },
+    {
+      "player": "Royce O'Neale",
+      "player_id": "onealro01",
+      "team": "PHO",
+      "pos": "SF",
+      "cluster": 0,
+      "archetype": "Floor Spacers",
+      "pca": [
+        2.342186863490677,
+        -1.883929445418826,
+        -0.7353683425432613
+      ]
+    },
+    {
+      "player": "Rudy Gobert",
+      "player_id": "goberru01",
+      "team": "MIN",
+      "pos": "C",
+      "cluster": 5,
+      "archetype": "Rim-Protecting Bigs",
+      "pca": [
+        -5.8124456258714154,
+        -1.4588982699550115,
+        -0.2007379559369435
+      ]
+    },
+    {
+      "player": "Rui Hachimura",
+      "player_id": "hachiru01",
+      "team": "LAL",
+      "pos": "PF",
+      "cluster": 0,
+      "archetype": "Floor Spacers",
+      "pca": [
+        1.0486433946286897,
+        -1.896348094693306,
+        -1.8244066197325368
+      ]
+    },
+    {
+      "player": "Russell Westbrook",
+      "player_id": "westbru01",
+      "team": "SAC",
+      "pos": "SF",
+      "cluster": 1,
+      "archetype": "Secondary Playmakers",
+      "pca": [
+        1.1017929320395246,
+        2.445960606416131,
+        1.7057597385330485
+      ]
+    },
+    {
+      "player": "Ryan Dunn",
+      "player_id": "dunnry01",
+      "team": "PHO",
+      "pos": "SF",
+      "cluster": 2,
+      "archetype": "Defensive Specialists",
+      "pca": [
+        0.2540657284588847,
+        -2.538052421658996,
+        0.5041597103475722
+      ]
+    },
+    {
+      "player": "Ryan Kalkbrenner",
+      "player_id": "kalkbry01",
+      "team": "CHO",
+      "pos": "C",
+      "cluster": 5,
+      "archetype": "Rim-Protecting Bigs",
+      "pca": [
+        -4.993905935975504,
+        -2.406962229711347,
+        -1.2000174390839313
+      ]
+    },
+    {
+      "player": "Ryan Nembhard",
+      "player_id": "nembhry01",
+      "team": "DAL",
+      "pos": "PG",
+      "cluster": 1,
+      "archetype": "Secondary Playmakers",
+      "pca": [
+        2.657763691925697,
+        0.1627204771003833,
+        3.3024536588223277
+      ]
+    },
+    {
+      "player": "Ryan Rollins",
+      "player_id": "rolliry01",
+      "team": "MIL",
+      "pos": "PG",
+      "cluster": 1,
+      "archetype": "Secondary Playmakers",
+      "pca": [
+        1.2590668786690098,
+        1.2013119013122961,
+        0.8106669186642853
+      ]
+    },
+    {
+      "player": "Saddiq Bey",
+      "player_id": "beysa01",
+      "team": "NOP",
+      "pos": "SF",
+      "cluster": 4,
+      "archetype": "High-Volume Scorers",
+      "pca": [
+        0.7348027601055642,
+        0.8237187083255818,
+        -0.6465652510258193
+      ]
+    },
+    {
+      "player": "Sam Hauser",
+      "player_id": "hausesa01",
+      "team": "BOS",
+      "pos": "PF",
+      "cluster": 0,
+      "archetype": "Floor Spacers",
+      "pca": [
+        3.226711892210997,
+        -2.18589477089823,
+        -1.3186903839461945
+      ]
+    },
+    {
+      "player": "Sam Merrill",
+      "player_id": "merrisa01",
+      "team": "CLE",
+      "pos": "SG",
+      "cluster": 0,
+      "archetype": "Floor Spacers",
+      "pca": [
+        2.589419306056682,
+        -0.9413288568541424,
+        -1.1744850268764238
+      ]
+    },
+    {
+      "player": "Sandro Mamukelashvili",
+      "player_id": "mamuksa01",
+      "team": "TOR",
+      "pos": "C",
+      "cluster": 3,
+      "archetype": "Two-Way Frontcourt",
+      "pca": [
+        -0.49238734287536134,
+        -0.5105851920606047,
+        -0.6313153965964726
+      ]
+    },
+    {
+      "player": "Santi Aldama",
+      "player_id": "aldamsa01",
+      "team": "MEM",
+      "pos": "PF",
+      "cluster": 3,
+      "archetype": "Two-Way Frontcourt",
+      "pca": [
+        -0.08707198248306633,
+        0.18984730814041068,
+        -0.38870567924456884
+      ]
+    },
+    {
+      "player": "Scoot Henderson",
+      "player_id": "hendesc01",
+      "team": "POR",
+      "pos": "PG",
+      "cluster": 4,
+      "archetype": "High-Volume Scorers",
+      "pca": [
+        0.6351249789392666,
+        2.0153564513345787,
+        0.161648788909282
+      ]
+    },
+    {
+      "player": "Scottie Barnes",
+      "player_id": "barnesc01",
+      "team": "TOR",
+      "pos": "PF",
+      "cluster": 3,
+      "archetype": "Two-Way Frontcourt",
+      "pca": [
+        -1.4580599729750208,
+        1.1651002391197838,
+        1.4093347447168159
+      ]
+    },
+    {
+      "player": "Shaedon Sharpe",
+      "player_id": "sharpsh01",
+      "team": "POR",
+      "pos": "SG",
+      "cluster": 4,
+      "archetype": "High-Volume Scorers",
+      "pca": [
+        0.6491449843623904,
+        3.0931646286196726,
+        -0.8919880280190029
+      ]
+    },
+    {
+      "player": "Shai Gilgeous-Alexander",
+      "player_id": "gilgesh01",
+      "team": "OKC",
+      "pos": "PG",
+      "cluster": 6,
+      "archetype": "Primary Shot Creators",
+      "pca": [
+        -1.3061697734225743,
+        5.256933097639921,
+        0.41902715617750275
+      ]
+    },
+    {
+      "player": "Sharife Cooper",
+      "player_id": "coopesh01",
+      "team": "WAS",
+      "pos": "PG",
+      "cluster": 1,
+      "archetype": "Secondary Playmakers",
+      "pca": [
+        0.18409617231717432,
+        0.9111598851732835,
+        0.954452024426973
+      ]
+    },
+    {
+      "player": "Sidy Cissoko",
+      "player_id": "cissosi01",
+      "team": "POR",
+      "pos": "SF",
+      "cluster": 2,
+      "archetype": "Defensive Specialists",
+      "pca": [
+        0.6620449536501706,
+        -2.3845062061821483,
+        0.4558532051850392
+      ]
+    },
+    {
+      "player": "Simone Fontecchio",
+      "player_id": "fontesi01",
+      "team": "MIA",
+      "pos": "SF",
+      "cluster": 0,
+      "archetype": "Floor Spacers",
+      "pca": [
+        1.5146504768971683,
+        -0.10389849225335804,
+        -1.3296490294956393
+      ]
+    },
+    {
+      "player": "Sion James",
+      "player_id": "jamessi01",
+      "team": "CHO",
+      "pos": "SG",
+      "cluster": 2,
+      "archetype": "Defensive Specialists",
+      "pca": [
+        1.2717013381214959,
+        -2.276112458323793,
+        0.5843601614785551
+      ]
+    },
+    {
+      "player": "Spencer Jones",
+      "player_id": "jonessp01",
+      "team": "DEN",
+      "pos": "SF",
+      "cluster": 2,
+      "archetype": "Defensive Specialists",
+      "pca": [
+        -0.1346819029812588,
+        -3.7794546721522315,
+        -0.31183987030928917
+      ]
+    },
+    {
+      "player": "Stephen Curry",
+      "player_id": "curryst01",
+      "team": "GSW",
+      "pos": "PG",
+      "cluster": 4,
+      "archetype": "High-Volume Scorers",
+      "pca": [
+        1.6378822315613923,
+        4.536828747848331,
+        -1.9903404618206482
+      ]
+    },
+    {
+      "player": "Stephon Castle",
+      "player_id": "castlst01",
+      "team": "SAS",
+      "pos": "PG",
+      "cluster": 6,
+      "archetype": "Primary Shot Creators",
+      "pca": [
+        -1.2078243512136568,
+        3.0258183050502123,
+        2.376296888818954
+      ]
+    },
+    {
+      "player": "Steven Adams",
+      "player_id": "adamsst01",
+      "team": "HOU",
+      "pos": "C",
+      "cluster": 5,
+      "archetype": "Rim-Protecting Bigs",
+      "pca": [
+        -4.741656137483252,
+        -2.034917169251275,
+        1.2463711341066623
+      ]
+    },
+    {
+      "player": "Svi Mykhailiuk",
+      "player_id": "mykhasv01",
+      "team": "UTA",
+      "pos": "SF",
+      "cluster": 0,
+      "archetype": "Floor Spacers",
+      "pca": [
+        2.496315336474087,
+        -1.420020445282866,
+        -1.175222935111888
+      ]
+    },
+    {
+      "player": "T.J. McConnell",
+      "player_id": "mccontj01",
+      "team": "IND",
+      "pos": "PG",
+      "cluster": 1,
+      "archetype": "Secondary Playmakers",
+      "pca": [
+        1.6481944699925453,
+        1.3698229250931286,
+        4.620016013345756
+      ]
+    },
+    {
+      "player": "Tari Eason",
+      "player_id": "easonta01",
+      "team": "HOU",
+      "pos": "PF",
+      "cluster": 2,
+      "archetype": "Defensive Specialists",
+      "pca": [
+        0.25964179153421363,
+        -1.4298294555916424,
+        -0.44057808338238574
+      ]
+    },
+    {
+      "player": "Taurean Prince",
+      "player_id": "princta02",
+      "team": "MIL",
+      "pos": "SF",
+      "cluster": 0,
+      "archetype": "Floor Spacers",
+      "pca": [
+        2.341267565187491,
+        -1.5539893245974632,
+        -1.6128439676830324
+      ]
+    },
+    {
+      "player": "Taylor Hendricks",
+      "player_id": "hendrta01",
+      "team": "UTA/MEM",
+      "pos": "PF",
+      "cluster": 2,
+      "archetype": "Defensive Specialists",
+      "pca": [
+        -0.03797448047431094,
+        -1.60241288555052,
+        -0.8328489312733122
+      ]
+    },
+    {
+      "player": "Terance Mann",
+      "player_id": "mannte01",
+      "team": "BRK",
+      "pos": "SG",
+      "cluster": 2,
+      "archetype": "Defensive Specialists",
+      "pca": [
+        0.6624903935311048,
+        -1.8421766830672632,
+        1.2949319057842237
+      ]
+    },
+    {
+      "player": "Tidjane Salaün",
+      "player_id": "salauti01",
+      "team": "CHO",
+      "pos": "PF",
+      "cluster": 3,
+      "archetype": "Two-Way Frontcourt",
+      "pca": [
+        -0.8321947404384169,
+        -1.526180252377305,
+        -1.4681216621855993
+      ]
+    },
+    {
+      "player": "Tim Hardaway Jr.",
+      "player_id": "hardati02",
+      "team": "DEN",
+      "pos": "SG",
+      "cluster": 0,
+      "archetype": "Floor Spacers",
+      "pca": [
+        2.300785619321841,
+        -0.21580576586709338,
+        -2.0644652941532953
+      ]
+    },
+    {
+      "player": "Tobias Harris",
+      "player_id": "harrito02",
+      "team": "DET",
+      "pos": "PF",
+      "cluster": 0,
+      "archetype": "Floor Spacers",
+      "pca": [
+        0.2869486239517518,
+        -0.18756146471053575,
+        0.018574341610306487
+      ]
+    },
+    {
+      "player": "Toumani Camara",
+      "player_id": "camarto01",
+      "team": "POR",
+      "pos": "PF",
+      "cluster": 0,
+      "archetype": "Floor Spacers",
+      "pca": [
+        1.3581307307303978,
+        -1.219359894493038,
+        -1.0469096598483778
+      ]
+    },
+    {
+      "player": "Tre Johnson",
+      "player_id": "johnstr03",
+      "team": "WAS",
+      "pos": "SG",
+      "cluster": 0,
+      "archetype": "Floor Spacers",
+      "pca": [
+        1.653912202961715,
+        0.26196968849610036,
+        -1.296655022082265
+      ]
+    },
+    {
+      "player": "Tre Jones",
+      "player_id": "jonestr01",
+      "team": "CHI",
+      "pos": "PG",
+      "cluster": 1,
+      "archetype": "Secondary Playmakers",
+      "pca": [
+        0.13787117029306242,
+        1.3926526153286845,
+        2.5352807389011542
+      ]
+    },
+    {
+      "player": "Trendon Watford",
+      "player_id": "watfotr01",
+      "team": "PHI",
+      "pos": "PF",
+      "cluster": 3,
+      "archetype": "Two-Way Frontcourt",
+      "pca": [
+        -1.6056708275721687,
+        -0.3457863811990155,
+        1.2195794608558057
+      ]
+    },
+    {
+      "player": "Trey Murphy III",
+      "player_id": "murphtr02",
+      "team": "NOP",
+      "pos": "SF",
+      "cluster": 4,
+      "archetype": "High-Volume Scorers",
+      "pca": [
+        1.1962597472400567,
+        1.2085082004025918,
+        -0.9149626975908144
+      ]
+    },
+    {
+      "player": "Tristan Da Silva",
+      "player_id": "dasiltr01",
+      "team": "ORL",
+      "pos": "SF",
+      "cluster": 0,
+      "archetype": "Floor Spacers",
+      "pca": [
+        1.3109693870641073,
+        -1.2892352265482308,
+        -0.7115501434369944
+      ]
+    },
+    {
+      "player": "Tyler Herro",
+      "player_id": "herroty01",
+      "team": "MIA",
+      "pos": "SG",
+      "cluster": 4,
+      "archetype": "High-Volume Scorers",
+      "pca": [
+        1.0406448345798127,
+        1.9791117721971074,
+        -1.0558962386993207
+      ]
+    },
+    {
+      "player": "Tyrese Martin",
+      "player_id": "martity01",
+      "team": "BRK/PHI",
+      "pos": "SG",
+      "cluster": 0,
+      "archetype": "Floor Spacers",
+      "pca": [
+        2.592508555067767,
+        -0.7640967411388906,
+        -0.25560837660255714
+      ]
+    },
+    {
+      "player": "Tyrese Maxey",
+      "player_id": "maxeyty01",
+      "team": "PHI",
+      "pos": "PG",
+      "cluster": 4,
+      "archetype": "High-Volume Scorers",
+      "pca": [
+        1.1592166643544948,
+        3.3119025166015432,
+        0.2503916689483275
+      ]
+    },
+    {
+      "player": "VJ Edgecombe",
+      "player_id": "edgecvj01",
+      "team": "PHI",
+      "pos": "SG",
+      "cluster": 1,
+      "archetype": "Secondary Playmakers",
+      "pca": [
+        0.9473699474088626,
+        -0.25531694633941193,
+        0.5991400515900411
+      ]
+    },
+    {
+      "player": "Victor Wembanyama",
+      "player_id": "wembavi01",
+      "team": "SAS",
+      "pos": "C",
+      "cluster": 6,
+      "archetype": "Primary Shot Creators",
+      "pca": [
+        -4.868680813411801,
+        3.574889788464164,
+        -2.237724154035356
+      ]
+    },
+    {
+      "player": "Vince Williams Jr.",
+      "player_id": "willivi01",
+      "team": "MEM/UTA",
+      "pos": "SG",
+      "cluster": 1,
+      "archetype": "Secondary Playmakers",
+      "pca": [
+        1.6332800546186572,
+        0.16433713364275093,
+        1.5611299804359904
+      ]
+    },
+    {
+      "player": "Vít Krejčí",
+      "player_id": "krejcvi01",
+      "team": "ATL/POR",
+      "pos": "PG",
+      "cluster": 0,
+      "archetype": "Floor Spacers",
+      "pca": [
+        2.2720925735404727,
+        -1.917086926239895,
+        -0.8887905115812501
+      ]
+    },
+    {
+      "player": "Walter Clayton",
+      "player_id": "claytwa01",
+      "team": "UTA/MEM",
+      "pos": "PG",
+      "cluster": 1,
+      "archetype": "Secondary Playmakers",
+      "pca": [
+        1.619239103027309,
+        0.5786703608518242,
+        1.5777090925007224
+      ]
+    },
+    {
+      "player": "Wendell Carter Jr.",
+      "player_id": "cartewe01",
+      "team": "ORL",
+      "pos": "C",
+      "cluster": 3,
+      "archetype": "Two-Way Frontcourt",
+      "pca": [
+        -2.2132834274413877,
+        -1.2331280496623915,
+        -0.4512896690699247
+      ]
+    },
+    {
+      "player": "Will Richard",
+      "player_id": "richawi02",
+      "team": "GSW",
+      "pos": "SG",
+      "cluster": 2,
+      "archetype": "Defensive Specialists",
+      "pca": [
+        1.30622008198787,
+        -2.414111066218779,
+        0.344546477679928
+      ]
+    },
+    {
+      "player": "Will Riley",
+      "player_id": "rileywi01",
+      "team": "WAS",
+      "pos": "SF",
+      "cluster": 1,
+      "archetype": "Secondary Playmakers",
+      "pca": [
+        0.7335249145235901,
+        0.4894756440116929,
+        -0.29992293432639305
+      ]
+    },
+    {
+      "player": "Yves Missi",
+      "player_id": "missiyv01",
+      "team": "NOP",
+      "pos": "C",
+      "cluster": 5,
+      "archetype": "Rim-Protecting Bigs",
+      "pca": [
+        -4.298724180940217,
+        -2.7027085744589177,
+        0.26554348826686164
+      ]
+    },
+    {
+      "player": "Zaccharie Risacher",
+      "player_id": "risacza01",
+      "team": "ATL",
+      "pos": "SF",
+      "cluster": 2,
+      "archetype": "Defensive Specialists",
+      "pca": [
+        0.3578209157741911,
+        -1.4839174669549549,
+        -0.9306872927137398
+      ]
+    },
+    {
+      "player": "Zach LaVine",
+      "player_id": "lavinza01",
+      "team": "SAC",
+      "pos": "SG",
+      "cluster": 4,
+      "archetype": "High-Volume Scorers",
+      "pca": [
+        0.9456520183695711,
+        1.3291617049481161,
+        -1.9290745576386343
+      ]
+    },
+    {
+      "player": "Ziaire Williams",
+      "player_id": "willizi02",
+      "team": "BRK",
+      "pos": "SF",
+      "cluster": 2,
+      "archetype": "Defensive Specialists",
+      "pca": [
+        0.6124906796815559,
+        -0.5726288646854393,
+        -0.7200978667814879
+      ]
+    },
+    {
+      "player": "Zion Williamson",
+      "player_id": "willizi01",
+      "team": "NOP",
+      "pos": "PF",
+      "cluster": 6,
+      "archetype": "Primary Shot Creators",
+      "pca": [
+        -3.7657299516267084,
+        2.897539157648109,
+        0.23923758087623467
+      ]
+    }
+  ],
+  "selected_k_comparison": {
+    "kmeans": {
+      "k": 7,
+      "silhouette": 0.1393462175015066,
+      "calinski_harabasz": 55.329711637337816,
+      "davies_bouldin": 1.7093231800155368
+    },
+    "agglomerative": {
+      "k": 7,
+      "silhouette": 0.09948530890085219,
+      "calinski_harabasz": 48.33466814946267,
+      "davies_bouldin": 1.8649530913528864
+    },
+    "gmm": {
+      "k": 7,
+      "silhouette": 0.10660443247577676,
+      "calinski_harabasz": 47.12279644967395,
+      "davies_bouldin": 2.13273111650175
+    }
+  }
+}
